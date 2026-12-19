@@ -24,7 +24,7 @@ button{cursor:pointer;border:0;background:none}
 .plan{background:var(--sup);border:1px solid var(--line);border-radius:20px;padding:18px 16px 16px}
 .plan h2{font-size:30px}.plan p{margin:2px 0 0;font-size:15px}
 .dias{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
-.dias a{background:var(--pan);color:var(--ink);text-decoration:none;border-radius:10px;padding:12px 14px;min-height:74px;display:flex;flex-direction:column;justify-content:space-between}
+.dias a{background:var(--pan);color:var(--ink);text-decoration:none;border-radius:10px;padding:12px 14px;min-height:74px;display:flex;flex-direction:column;gap:6px}
 .dias b{color:var(--az);font:700 24px/1.05 "Barlow Condensed","Arial Narrow",sans-serif}.dias span{font-size:15px;color:var(--soft)}
 /* dia */
 .top{padding-block:10px 18px}
@@ -60,7 +60,12 @@ button{cursor:pointer;border:0;background:none}
 .op [aria-pressed=true]{background:var(--c);border-color:var(--c);color:#fff}
 .dosis{display:flex;flex-wrap:wrap;align-items:center;gap:8px 18px;margin:16px 0}
 .dos{font-size:40px}.dosis span{color:var(--soft);font-size:15px}
-.cr{margin-left:auto;background:var(--ink);color:var(--bg);border-radius:10px;min-height:52px;padding:0 18px;font-weight:600;font-variant-numeric:tabular-nums}
+.reloj{background:#0a1020;color:#fff;border-radius:16px;padding:16px;margin:16px 0;text-align:center;--l:#5b9dff}.reloj[data-e=desc]{--l:#ffb84d}.reloj[data-e=fin]{--l:#4cd787}
+.reloj .fase{font:700 24px/1.1 "Barlow Condensed","Arial Narrow",sans-serif;color:var(--l);min-height:27px}
+.reloj .num{display:flex;justify-content:center;gap:clamp(6px,2.4vw,12px);margin:12px 0 8px}.reloj .num svg{height:clamp(84px,25vw,120px);width:auto;display:block;flex:none;fill:#1a2338}.reloj .num .on,.reloj .num .dp{fill:var(--l)}
+.reloj .pie2{font-size:15px;color:#b4bfd6;min-height:23px}
+.rb{display:grid;grid-template-columns:1.6fr 1fr;gap:8px;margin-top:10px}.rb button{min-height:50px;border-radius:10px;font-weight:600;border:2px solid #3a4663}.rb .ini{background:#fff;color:#0a1020;border-color:#fff}.reloj :focus-visible{outline-color:#fff}
+.sigd{margin-top:28px;background:var(--c);color:#fff}.sigd+.bt.lin{margin-top:10px}
 .vt{font-size:15px;color:var(--soft);margin:0}.vt a{display:inline-block;padding:10px 0}
 .fi h2{font-size:24px;margin:26px 0 8px}.fi ol{margin:0;padding-left:1.4em}.fi li{padding:4px 0}.fi li::marker{font-weight:600}
 dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 16px;margin:26px 0 0}dt{color:var(--soft)}dd{margin:0;font-weight:500}
@@ -73,20 +78,26 @@ nav .no{visibility:hidden}
 .pie{color:var(--soft);font-size:15px;padding-block:22px 40px}
 .barra{display:flex;justify-content:space-between;gap:12px}.barra .vol:last-child{padding:0}
 </style></head><body><main id="app"></main>
-<script src="ejercicios.js"></script><script src="rutinas.js"></script><script src="videos.js"></script><script src="clips.js"></script>
+<script src="ejercicios.js"></script><script src="rutinas.js"></script><script src="videos.js"></script><script src="clips.js"></script><script src="reloj.js"></script>
 <script>{
 const $=document.getElementById('app'),foto=(e,q='mq')=>CLIP[e.k]?`clips/${e.k}.jpg`:`https://i.ytimg.com/vi/${e.v}/${q}${e.t||2}.jpg`;
 const E=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 const quieto=matchMedia('(prefers-reduced-motion: reduce)').matches;
 let hechos={};try{hechos=JSON.parse(localStorage.getItem('rutinas-hechos'))||{}}catch{}
 const guardar=()=>{try{localStorage.setItem('rutinas-hechos',JSON.stringify(hechos))}catch{}};
-Object.keys(EJ).forEach(k=>EJ[k].k=k);const DIA={};PLANES.forEach(p=>p.dias.forEach(d=>{d.plan=p;d.filas=[];d.b.forEach((b,i)=>b[2].forEach((r,j)=>r&&d.filas.push({k:`b${i+1}-${j+1}`,r,b})));DIA[d.id]=d}));
+Object.keys(EJ).forEach(k=>EJ[k].k=k);const DIA={},DIAS=[];PLANES.forEach(p=>p.dias.forEach(d=>{d.plan=p;d.num=DIAS.push(d);d.hoja=d.t;d.t='Día '+d.num;if(/Semana/.test(d.hoja))d.s=d.hoja+' · '+d.s;d.filas=[];d.b.forEach((b,i)=>b[2].forEach((r,j)=>r&&d.filas.push({k:`b${i+1}-${j+1}`,r,b})));DIA[d.id]=d}));
 const esta=(d,k)=>(hechos[d.id]||[]).includes(k);
 const marcar=(d,k)=>{const s=new Set(hechos[d.id]||[]);s.has(k)?s.delete(k):s.add(k);hechos[d.id]=[...s];guardar()};
 const explica=x=>/^(\d+)-\1\b/.test(x)?`${x.split('-')[0]} de cada lado`:/^3-4/.test(x)?'entre 3 y 4 repeticiones':/c\/p$/.test(x)?'con cada pierna':/c\/perfil/.test(x)?'de cada lado':/x pie/.test(x)?'con cada pie':/^\d+$/.test(x)?'la hoja pone solo el número':'';
-const titulo=d=>d.t+(d.s?': '+d.s.toLowerCase():'');
-let opcion=0,tic=0;
-const parar=()=>{clearInterval(tic);tic=0};
+const titulo=d=>d.t+(d.s?': '+d.s[0].toLowerCase()+d.s.slice(1):'');
+let opcion=0;
+const parar=()=>reloj.parar(),nom=r=>r.slice(2).map(x=>EJ[x].n).join(' o ');
+const deFila=f=>{const x=f.r[1]||f.b[1],m=/^(\d+) (seg|min)/.exec(x);if(!m)return;const s=m[1]*(m[2]=='min'?60:1);
+ if(/15X15/.test(f.r[0]))return[Array.from({length:s/15},(_,i)=>[i%2?'Suave':'Fuerte',15,i%2,`Vuelta ${(i>>1)+1} de ${s/30}`]),'8 minutos: 15 s fuerte y 15 s suave'];
+ if(/x pie/.test(x))return[[['Primer pie',s],['Cambiá de pie',5,1],['Segundo pie',s]],`${s} segundos con cada pie`];
+ return[[['Tiempo',s]],'']};
+const deBloque=b=>{if(/Tabata/.test(b[0])){const R=b[2].filter(Boolean),n=parseInt(b[1]),F=[];for(let v=1;v<=n;v++)R.forEach((r,j)=>{F.push([nom(r),20,0,`Ronda ${v} de ${n} · ejercicio ${j+1} de ${R.length}`]);if(v<n||j<R.length-1)F.push(['Descanso',20,1])});return[F,`${n} rondas de ${R.length} ejercicios: 20 s de trabajo y 20 s de descanso`]}
+ const m=/^(\d+) min/.exec(b[1]);return m&&[[[b[0].replace(/^Bloque \d+: /,''),m[1]*60]],'']};
 
 const inicio=()=>{
  $.innerHTML=`<div class="hero band"><div class="in"><div><h1>Mis rutinas</h1><p>Elegí el plan y el día de hoy.</p></div></div></div>`+
@@ -94,19 +105,20 @@ const inicio=()=>{
  `<div class="in pie">Si un ejercicio te da dolor, pará y consultá con el profe. Los videos son de YouTube: se necesita internet para verlos.</div>`};
 
 const dia=d=>{const n=d.filas.filter(f=>esta(d,f.k)).length;
- $.innerHTML=`<div class="band top"><div class="in"><a class="vol" href="#inicio">‹ Planes</a><h1>${titulo(d)}</h1><p>${d.plan.n}</p><div class="av" role="img" aria-label="${n} de ${d.filas.length} hechos"><i style="width:${n/d.filas.length*100}%"></i></div></div></div><div class="in">${d.nota?`<p class="pie" style="padding-block:16px 0;margin:0">${d.nota}</p>`:''}`+
- d.b.map((b,i)=>`<section class="blo"><header><h2>${E(b[0])}</h2><span>${b[1]}</span></header>${b[3]?`<p class="n">${b[3]}</p>`:''}${b[2].length?'':'<p class="n">La hoja no detalla ejercicios en este bloque.</p>'}${b[2].map((r,j)=>{if(!r)return'<div class="sep"></div>';const k=`b${i+1}-${j+1}`,e=r.slice(2).map(x=>EJ[x]);
+ $.innerHTML=`<div class="band top"><div class="in"><a class="vol" href="#inicio">‹ Planes</a><h1>${titulo(d)}</h1><p>${d.plan.n} · En la hoja: ${d.hoja}</p><div class="av" role="img" aria-label="${n} de ${d.filas.length} hechos"><i style="width:${n/d.filas.length*100}%"></i></div></div></div><div class="in">${d.nota?`<p class="pie" style="padding-block:16px 0;margin:0">${d.nota}</p>`:''}`+
+ d.b.map((b,i)=>`<section class="blo"><header><h2>${E(b[0])}</h2><span>${b[1]}</span></header>${deBloque(b)?`<div data-rb="${i}"></div>`:''}${b[3]?`<p class="n">${b[3]}</p>`:''}${b[2].length?'':'<p class="n">La hoja no detalla ejercicios en este bloque.</p>'}${b[2].map((r,j)=>{if(!r)return'<div class="sep"></div>';const k=`b${i+1}-${j+1}`,e=r.slice(2).map(x=>EJ[x]);
   return`<div class="fila ${esta(d,k)?'hecha':''}"><a href="#${d.id}-${k}"><img src="${foto(e[0])}" alt="" loading="lazy" width="104" height="78"><div><h3>${e.map(x=>E(x.n)).join(' <small style="display:inline;font-size:17px">o</small> ')}</h3><small>${r[1]?`<span class="d">${r[1]}</span> · `:''}${E(e[0].m)}</small></div></a><button class="ck" data-k="${k}" aria-pressed="${esta(d,k)}" aria-label="Marcar como hecho"><i></i></button></div>`}).join('')}</section>`).join('')+
- `<button class="bt lin" id="cero">Desmarcar todo el día</button></div>`;
+ `${DIAS[d.num]?`<a class="bt sigd" href="#${DIAS[d.num].id}">Seguir con el ${titulo(DIAS[d.num])}</a>`:''}<button class="bt lin" id="cero">Desmarcar todo el día</button></div>`;
  $.querySelectorAll('.ck').forEach(c=>c.onclick=()=>{marcar(d,c.dataset.k);const s=esta(d,c.dataset.k);c.setAttribute('aria-pressed',s);c.parentNode.classList.toggle('hecha',s);$.querySelector('.av i').style.width=d.filas.filter(f=>esta(d,f.k)).length/d.filas.length*100+'%'});
- document.getElementById('cero').onclick=()=>{delete hechos[d.id];guardar();dia(d)}};
+ $.querySelectorAll('[data-rb]').forEach(x=>reloj(x,...deBloque(d.b[x.dataset.rb])));
+ document.getElementById('cero').onclick=()=>{delete hechos[d.id];guardar();parar();dia(d)}};
 
-const ficha=(d,i)=>{const f=d.filas[i],ks=f.r.slice(2),e=EJ[ks[opcion]||ks[0]],v=e.v&&VID[e.v],do_=f.r[1],ant=d.filas[i-1],sig=d.filas[i+1],seg=/^(\d+) seg/.exec(do_),s=seg&&+seg[1];
+const ficha=(d,i)=>{const f=d.filas[i],ks=f.r.slice(2),e=EJ[ks[opcion]||ks[0]],v=e.v&&VID[e.v],do_=f.r[1],ant=d.filas[i-1],sig=d.filas[i+1],cr=deFila(f);
  
  $.innerHTML=`<div class="esc"><div class="in">${CLIP[e.k]?`<div class="rep"><video src="clips/${e.k}.mp4" poster="clips/${e.k}.jpg" autoplay muted loop playsinline controls controlslist="nodownload" aria-label="${E(e.n)}"></video></div>`:`<button class="rep" id="rep" aria-label="Ver el video: ${E(e.n)}"><img src="${foto(e,'hq720_').replace(/hq720_\d/,'maxres'+(e.t||2))}" alt=""><b></b></button>`}<div class="volv"><a href="#${d.id}">Volver</a><a href="#inicio">Volver al principio</a></div></div></div><div class="in fi">
  ${ks.length>1?`<div class="op" role="group" aria-label="Elegí una opción">${ks.map((k,j)=>`<button data-o="${j}" aria-pressed="${j==opcion}">${E(EJ[k].n)}</button>`).join('')}</div>`:''}
  <h1>${E(e.n)}</h1><p class="hoja">En la hoja: ${E(f.r[0])}</p>
- <div class="dosis">${do_?`<div><div class="dos">${do_}</div><span>${explica(do_)}</span></div>`:''}${f.b[1]?`<div><div class="dos">${f.b[1]}</div><span>${explica(do_)?'&nbsp;':''}</span></div>`:''}${s?`<button class="cr" id="cr">Cronómetro ${s} s</button>`:''}</div>
+ <div class="dosis">${do_?`<div><div class="dos">${do_}</div><span>${explica(do_)}</span></div>`:''}${f.b[1]?`<div><div class="dos">${f.b[1]}</div><span>${explica(do_)?'&nbsp;':''}</span></div>`:''}</div>${cr?'<div id="cr"></div>':''}
  ${CLIP[e.k]?`<p class="vt">Video: ${E(CLIP[e.k][0])}, <a href="${E(CLIP[e.k][1])}" target="_blank" rel="noopener">${E(CLIP[e.k][2])}</a>${CLIP[e.k][3]?`. Licencia ${E(CLIP[e.k][3])}; recortado a 5 segundos y sin sonido`:``}</p>`:`<p class="vt">Video: ${E(v[0])} · ${E(v[1])}<br><a href="https://www.youtube.com/watch?v=${e.v}" target="_blank" rel="noopener">Si no se ve, abrilo en YouTube</a></p>`}
  <h2>Cómo se hace</h2><ol>${e.p.map(x=>`<li>${E(x)}</li>`).join('')}</ol>
  <h2>Error común</h2><div>${E(e.x)}</div>
@@ -117,8 +129,7 @@ const ficha=(d,i)=>{const f=d.filas[i],ks=f.r.slice(2),e=EJ[ks[opcion]||ks[0]],v
  rep.onclick=()=>{const m=document.createElement('div');m.className='rep';m.innerHTML=`<iframe src="https://www.youtube-nocookie.com/embed/${e.v}?autoplay=1&playsinline=1&rel=0&loop=1&playlist=${e.v}&hl=es" title="${E(v[0])}" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>`;rep.replaceWith(m)}}
  $.querySelectorAll('[data-o]').forEach(b=>b.onclick=()=>{opcion=+b.dataset.o;parar();ficha(d,i)});
  const ok=document.getElementById('ok');ok.onclick=()=>{marcar(d,f.k);const h=esta(d,f.k);ok.setAttribute('aria-pressed',h);ok.textContent=h?'Hecho':'Marcar hecho'};
- const cr=document.getElementById('cr');if(cr)cr.onclick=()=>{if(tic){clearInterval(tic);tic=0;cr.textContent=`Cronómetro ${s} s`;return}
-  const fin=Date.now()+(s+3)*1000;const ver=()=>{const q=Math.ceil((fin-Date.now())/1000);if(q<=0){clearInterval(tic);tic=0;cr.textContent='Listo. Otra vez';try{navigator.vibrate&&navigator.vibrate([200,100,200])}catch{}}else cr.textContent=q>s?`Preparate ${q-s}`:`Quedan ${q} s`};ver();tic=setInterval(ver,200)}};
+ if(cr)reloj(document.getElementById('cr'),...cr)};
 
 const ir=()=>{parar();const h=location.hash.slice(1),m=/^(.+?)-(b\d+-\d+)(?:-([vo])(\d))?$/.exec(h);opcion=m&&m[4]?+m[4]:0;
  if(m&&DIA[m[1]]){const d=DIA[m[1]],i=d.filas.findIndex(f=>f.k==m[2]);i<0?dia(d):ficha(d,i)}else if(DIA[h])dia(DIA[h]);else inicio();
