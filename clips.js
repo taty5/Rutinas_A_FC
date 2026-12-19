@@ -40,5 +40,17 @@ const CLIP={
 "https://commons.wikimedia.org/wiki/File:Shoulder_press_-_exercise_demonstration_video.webm",
 "Wikimedia Commons",
 "CC BY 3.0"
+],
+"curlbarra": [
+"Colossus Fitness",
+"https://commons.wikimedia.org/wiki/File:Video_of_EZ_Bar_Curl_and_Straight_Bar_Curl.webm",
+"Wikimedia Commons",
+"CC BY 3.0"
+],
+"pressmanc": [
+"Gantner626",
+"https://commons.wikimedia.org/wiki/File:Video_showing_how_to_perform_the_dumbbell_bench_press_and_the_dumbbell_incline_bench_press.webm",
+"Wikimedia Commons",
+"CC BY-SA 4.0"
 ]
 };
