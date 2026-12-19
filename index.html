@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Mis rutinas</title>
+<title>RutinaEjercicioJP</title>
 <meta name="claude:search" content="App de rutinas de entrenamiento para el celular. Se elige un plan y un día, y cada ejercicio abre una ficha con el video de una persona, pasos, error común, explicación en video y cronómetro. Planes de fuerza, explosiva, metabólico, tren inferior y coordinación, en azul y blanco.">
 <meta name="robots" content="noindex"><meta name="theme-color" content="#0062ff"><link rel="manifest" href="manifest.json"><link rel="icon" href="icono.png"><link rel="apple-touch-icon" href="icono.png">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700&display=swap">
@@ -112,7 +112,7 @@ const deBloque=b=>{if(/Tabata/.test(b[0])){const R=b[2].filter(Boolean),n=parseI
  const m=/^(\d+) min/.exec(b[1]);return m&&[[[b[0].replace(/^Bloque \d+: /,''),m[1]*60]],'']};
 
 const inicio=()=>{
- $.innerHTML=`<div class="hero band"><div class="in"><div><h1>Mis rutinas</h1><p>Elegí el plan y el día de hoy.</p></div></div></div>`+
+ $.innerHTML=`<div class="hero band"><div class="in"><div><h1>RutinaEjercicioJP</h1><p>Elegí el plan y el día de hoy.</p></div></div></div>`+
 `<div class="in planes">`+PLANES.map(p=>`<section class="plan"><h2>${p.n}</h2>${p.nota?`<p>${p.nota}</p>`:''}<div class="dias">${p.dias.map(d=>{const h=d.filas.filter(f=>esta(d,f.k)).length;return`<a href="#${d.id}"><b>${d.t}</b><span>${d.s?d.s+' · ':''}${h?`${h} de ${d.filas.length} hechos`:d.filas.length+' ejercicios'}</span></a>`}).join('')}</div></section>`).join('')+'</div>'+
  `<div class="in pie">Si un ejercicio te da dolor, pará y consultá con el profe. Los videos son de YouTube: se necesita internet para verlos.</div>`};
 
