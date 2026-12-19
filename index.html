@@ -1,11 +1,11 @@
 <!DOCTYPE html>
 <html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Mis rutinas</title>
-<meta name="claude:search" content="App de rutinas de entrenamiento para el celular. Se elige un plan y un día, y cada ejercicio abre una ficha con el video de una persona, pasos, error común, explicación en video y cronómetro. Planes de fuerza, explosiva, metabólico, tren inferior y coordinación, en rojo, azul y blanco.">
-<meta name="robots" content="noindex"><meta name="theme-color" content="#c8172a"><link rel="manifest" href="manifest.json"><link rel="icon" href="icono.png"><link rel="apple-touch-icon" href="icono.png">
+<meta name="claude:search" content="App de rutinas de entrenamiento para el celular. Se elige un plan y un día, y cada ejercicio abre una ficha con el video de una persona, pasos, error común, explicación en video y cronómetro. Planes de fuerza, explosiva, metabólico, tren inferior y coordinación, en azul y blanco.">
+<meta name="robots" content="noindex"><meta name="theme-color" content="#0062ff"><link rel="manifest" href="manifest.json"><link rel="icon" href="icono.png"><link rel="apple-touch-icon" href="icono.png">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600&display=swap">
 <style>
-:root{color-scheme:light dark;--rojo:#c8172a;--azul:#17357f;--bg:light-dark(#fff,#0b1531);--ink:light-dark(#0f1d45,#f3f5fb);--soft:light-dark(#55607f,#aab4d0);--line:light-dark(#d5dbea,#2b3a66);--pan:light-dark(#e9edf6,#1a2850);--c:#c8172a}
+:root{color-scheme:light dark;--c:#0062ff;--bg:light-dark(#f4f5f6,#0f1512);--sup:light-dark(#fff,#161d19);--ink:light-dark(#16211b,#e7eee9);--soft:light-dark(#5f6b64,#94a19a);--line:light-dark(#dde3e1,#28332c);--pan:light-dark(#e3edff,#15233c);--az:light-dark(#004fd6,#7fb3ff)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 Barlow,system-ui,sans-serif;overflow-x:clip}
@@ -16,16 +16,16 @@ button{cursor:pointer;border:0;background:none}
 .in{max-width:760px;margin:auto;padding-inline:16px}
 .band{background:var(--c);color:#fff}
 .band :focus-visible{outline-color:#fff}
-.mitad{background:linear-gradient(90deg,var(--rojo) 50%,var(--azul) 50%);color:#fff}
 /* inicio */
 .hero .in{padding-block:30px 22px}
 .hero h1{font-size:clamp(36px,10vw,60px);padding-bottom:12px}
 .hero p{margin:0;font-size:16px}
-.plan{padding-block:20px 22px}
+.planes{display:grid;gap:14px;padding-block:16px 0}
+.plan{background:var(--sup);border:1px solid var(--line);border-radius:20px;padding:18px 16px 16px}
 .plan h2{font-size:30px}.plan p{margin:2px 0 0;font-size:15px}
 .dias{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
-.dias a{background:#fff;color:#0f1d45;text-decoration:none;border-radius:10px;padding:12px 14px;min-height:74px;display:flex;flex-direction:column;justify-content:space-between}
-.dias b{font:700 24px/1.05 "Barlow Condensed","Arial Narrow",sans-serif}.dias span{font-size:15px;color:#4a5573}
+.dias a{background:var(--pan);color:var(--ink);text-decoration:none;border-radius:10px;padding:12px 14px;min-height:74px;display:flex;flex-direction:column;justify-content:space-between}
+.dias b{color:var(--az);font:700 24px/1.05 "Barlow Condensed","Arial Narrow",sans-serif}.dias span{font-size:15px;color:var(--soft)}
 /* dia */
 .top{padding-block:10px 18px}
 .vol{display:inline-flex;align-items:center;min-height:44px;padding:0 12px 0 0;text-decoration:none;font-weight:600}
@@ -48,10 +48,10 @@ button{cursor:pointer;border:0;background:none}
 .bt{display:block;width:100%;min-height:52px;border-radius:10px;font-weight:600;text-align:center;text-decoration:none;padding:13px 16px}
 .bt.lin{border:2px solid var(--line);margin-block:28px}
 /* ficha */
-.esc{background:linear-gradient(90deg,var(--rojo) 50%,var(--azul) 50%);padding-block:0 12px}.esc .in{padding:0}
+.esc{background:var(--c);padding-block:0 12px}.esc .in{padding:0}
 .rep{position:relative;display:block;width:100%;padding:0;aspect-ratio:16/9;background:#000;overflow:hidden}.rep img,.rep iframe{position:absolute;inset:0;width:100%;height:100%;border:0;object-fit:cover}
-.rep b{position:absolute;inset:0;margin:auto;width:84px;height:84px;border-radius:50%;background:#c8172a;border:4px solid #fff;display:grid;place-items:center}.rep b::after{content:"";margin-left:7px;border:solid transparent;border-width:17px 0 17px 27px;border-left-color:#fff}
-.volv{display:grid;grid-template-columns:1fr 1.4fr;gap:8px;padding:12px 16px 0}.volv a{min-height:50px;display:grid;place-items:center;background:#fff;color:#0f1d45;border-radius:10px;text-decoration:none;font-weight:600}
+.rep b{position:absolute;inset:0;margin:auto;width:84px;height:84px;border-radius:50%;background:var(--c);border:4px solid #fff;display:grid;place-items:center}.rep b::after{content:"";margin-left:7px;border:solid transparent;border-width:17px 0 17px 27px;border-left-color:#fff}
+.volv{display:grid;grid-template-columns:1fr 1.4fr;gap:8px;padding:12px 16px 0}.volv a{min-height:50px;display:grid;place-items:center;background:#fff;color:#004fd6;border-radius:10px;text-decoration:none;font-weight:600}
 .fi{padding-block:18px 120px}
 .fi h1{font-size:clamp(32px,8.5vw,44px)}
 .hoja{color:var(--soft);font-size:15px;margin:4px 0 0}
@@ -65,10 +65,10 @@ button{cursor:pointer;border:0;background:none}
 .fi h2{font-size:24px;margin:26px 0 8px}.fi ol{margin:0;padding-left:1.4em}.fi li{padding:4px 0}.fi li::marker{font-weight:600}
 dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 16px;margin:26px 0 0}dt{color:var(--soft)}dd{margin:0;font-weight:500}
 .du{border:2px dashed var(--soft);border-radius:10px;padding:12px 14px;margin-top:26px}.du b{display:block}
-nav{position:fixed;inset:auto 0 0;background:var(--bg);border-top:1px solid var(--line);padding:10px 0 calc(10px + env(safe-area-inset-bottom,0px))}
+nav{position:fixed;inset:auto 0 0;background:var(--sup);border-top:1px solid var(--line);padding:10px 0 calc(10px + env(safe-area-inset-bottom,0px))}
 nav .in{display:grid;grid-template-columns:1fr 1.5fr 1fr;gap:8px}
 nav a,nav button{min-height:50px;border-radius:10px;border:2px solid var(--line);display:grid;place-items:center;text-decoration:none;font-weight:600;font-size:16px}
-nav button{background:var(--ink);color:var(--bg);border-color:var(--ink)}nav button[aria-pressed=true]{background:var(--c);border-color:var(--c);color:#fff}
+nav button{background:var(--c);color:#fff;border-color:var(--c)}nav button[aria-pressed=true]{background:#1f7a44;border-color:#1f7a44}
 nav .no{visibility:hidden}
 .pie{color:var(--soft);font-size:15px;padding-block:22px 40px}
 .barra{display:flex;justify-content:space-between;gap:12px}.barra .vol:last-child{padding:0}
@@ -80,7 +80,7 @@ const E=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 const quieto=matchMedia('(prefers-reduced-motion: reduce)').matches;
 let hechos={};try{hechos=JSON.parse(localStorage.getItem('rutinas-hechos'))||{}}catch{}
 const guardar=()=>{try{localStorage.setItem('rutinas-hechos',JSON.stringify(hechos))}catch{}};
-const DIA={};PLANES.forEach((p,i)=>{p.c=i%2?'#17357f':'#c8172a'});PLANES.forEach(p=>p.dias.forEach(d=>{d.plan=p;d.filas=[];d.b.forEach((b,i)=>b[2].forEach((r,j)=>r&&d.filas.push({k:`b${i+1}-${j+1}`,r,b})));DIA[d.id]=d}));
+const DIA={};PLANES.forEach(p=>p.dias.forEach(d=>{d.plan=p;d.filas=[];d.b.forEach((b,i)=>b[2].forEach((r,j)=>r&&d.filas.push({k:`b${i+1}-${j+1}`,r,b})));DIA[d.id]=d}));
 const esta=(d,k)=>(hechos[d.id]||[]).includes(k);
 const marcar=(d,k)=>{const s=new Set(hechos[d.id]||[]);s.has(k)?s.delete(k):s.add(k);hechos[d.id]=[...s];guardar()};
 const explica=x=>/^(\d+)-\1\b/.test(x)?`${x.split('-')[0]} de cada lado`:/^3-4/.test(x)?'entre 3 y 4 repeticiones':/c\/p$/.test(x)?'con cada pierna':/c\/perfil/.test(x)?'de cada lado':/x pie/.test(x)?'con cada pie':/^\d+$/.test(x)?'la hoja pone solo el número':'';
@@ -89,11 +89,11 @@ let opcion=0,tic=0;
 const parar=()=>{clearInterval(tic);tic=0};
 
 const inicio=()=>{
- $.innerHTML=`<div class="hero mitad"><div class="in"><div><h1>Mis rutinas</h1><p>Elegí el plan y el día de hoy.</p></div></div></div>`+
- PLANES.map(p=>`<section class="band plan" style="--c:${p.c}"><div class="in"><h2>${p.n}</h2>${p.nota?`<p>${p.nota}</p>`:''}<div class="dias">${p.dias.map(d=>{const h=d.filas.filter(f=>esta(d,f.k)).length;return`<a href="#${d.id}"><b>${d.t}</b><span>${d.s?d.s+' · ':''}${h?`${h} de ${d.filas.length} hechos`:d.filas.length+' ejercicios'}</span></a>`}).join('')}</div></div></section>`).join('')+
+ $.innerHTML=`<div class="hero band"><div class="in"><div><h1>Mis rutinas</h1><p>Elegí el plan y el día de hoy.</p></div></div></div>`+
+`<div class="in planes">`+PLANES.map(p=>`<section class="plan"><h2>${p.n}</h2>${p.nota?`<p>${p.nota}</p>`:''}<div class="dias">${p.dias.map(d=>{const h=d.filas.filter(f=>esta(d,f.k)).length;return`<a href="#${d.id}"><b>${d.t}</b><span>${d.s?d.s+' · ':''}${h?`${h} de ${d.filas.length} hechos`:d.filas.length+' ejercicios'}</span></a>`}).join('')}</div></section>`).join('')+'</div>'+
  `<div class="in pie">Si un ejercicio te da dolor, pará y consultá con el profe. Los videos son de YouTube: se necesita internet para verlos.</div>`};
 
-const dia=d=>{const n=d.filas.filter(f=>esta(d,f.k)).length;document.body.style.setProperty('--c',d.plan.c);
+const dia=d=>{const n=d.filas.filter(f=>esta(d,f.k)).length;
  $.innerHTML=`<div class="band top"><div class="in"><a class="vol" href="#inicio">‹ Planes</a><h1>${titulo(d)}</h1><p>${d.plan.n}</p><div class="av" role="img" aria-label="${n} de ${d.filas.length} hechos"><i style="width:${n/d.filas.length*100}%"></i></div></div></div><div class="in">${d.nota?`<p class="pie" style="padding-block:16px 0;margin:0">${d.nota}</p>`:''}`+
  d.b.map((b,i)=>`<section class="blo"><header><h2>${E(b[0])}</h2><span>${b[1]}</span></header>${b[3]?`<p class="n">${b[3]}</p>`:''}${b[2].length?'':'<p class="n">La hoja no detalla ejercicios en este bloque.</p>'}${b[2].map((r,j)=>{if(!r)return'<div class="sep"></div>';const k=`b${i+1}-${j+1}`,e=r.slice(2).map(x=>EJ[x]);
   return`<div class="fila ${esta(d,k)?'hecha':''}"><a href="#${d.id}-${k}"><img src="${foto(e[0])}" alt="" loading="lazy" width="104" height="78"><div><h3>${e.map(x=>E(x.n)).join(' <small style="display:inline;font-size:17px">o</small> ')}</h3><small>${r[1]?`<span class="d">${r[1]}</span> · `:''}${E(e[0].m)}</small></div></a><button class="ck" data-k="${k}" aria-pressed="${esta(d,k)}" aria-label="Marcar como hecho"><i></i></button></div>`}).join('')}</section>`).join('')+
@@ -102,7 +102,7 @@ const dia=d=>{const n=d.filas.filter(f=>esta(d,f.k)).length;document.body.style.
  document.getElementById('cero').onclick=()=>{delete hechos[d.id];guardar();dia(d)}};
 
 const ficha=(d,i)=>{const f=d.filas[i],ks=f.r.slice(2),e=EJ[ks[opcion]||ks[0]],v=e.v&&VID[e.v],do_=f.r[1],ant=d.filas[i-1],sig=d.filas[i+1],seg=/^(\d+) seg/.exec(do_),s=seg&&+seg[1];
- document.body.style.setProperty('--c',d.plan.c);
+ 
  $.innerHTML=`<div class="esc"><div class="in"><button class="rep" id="rep" aria-label="Ver el video: ${E(e.n)}"><img src="${foto(e,'hq720_').replace(/hq720_\d/,'maxres'+(e.t||2))}" alt=""><b></b></button><div class="volv"><a href="#${d.id}">Volver</a><a href="#inicio">Volver al principio</a></div></div></div><div class="in fi">
  ${ks.length>1?`<div class="op" role="group" aria-label="Elegí una opción">${ks.map((k,j)=>`<button data-o="${j}" aria-pressed="${j==opcion}">${E(EJ[k].n)}</button>`).join('')}</div>`:''}
  <h1>${E(e.n)}</h1><p class="hoja">En la hoja: ${E(f.r[0])}</p>
