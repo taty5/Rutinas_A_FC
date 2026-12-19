@@ -1,0 +1,1 @@
+{"name": "Mis rutinas", "short_name": "Rutinas", "lang": "es", "start_url": "./", "display": "standalone", "background_color": "#ffffff", "theme_color": "#c8172a", "icons": [{"src": "icono.png", "sizes": "512x512", "type": "image/png"}]}

@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mis rutinas</title>
+<meta name="claude:search" content="App de rutinas de entrenamiento para el celular. Se elige un plan y un día, y cada ejercicio abre una ficha con el video de una persona, pasos, error común, explicación en video y cronómetro. Planes de fuerza, explosiva, metabólico, tren inferior y coordinación, en rojo, azul y blanco.">
+<meta name="robots" content="noindex"><meta name="theme-color" content="#c8172a"><link rel="manifest" href="manifest.json"><link rel="icon" href="icono.png"><link rel="apple-touch-icon" href="icono.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600&display=swap">
+<style>
+:root{color-scheme:light dark;--rojo:#c8172a;--azul:#17357f;--bg:light-dark(#fff,#0b1531);--ink:light-dark(#0f1d45,#f3f5fb);--soft:light-dark(#55607f,#aab4d0);--line:light-dark(#d5dbea,#2b3a66);--pan:light-dark(#e9edf6,#1a2850);--c:#c8172a}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 Barlow,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,.dos{font-family:"Barlow Condensed","Arial Narrow",sans-serif;font-weight:700;line-height:1.05;margin:0;text-wrap:balance}
+button,a{font:inherit;color:inherit;-webkit-tap-highlight-color:transparent}
+button{cursor:pointer;border:0;background:none}
+:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+.in{max-width:760px;margin:auto;padding-inline:16px}
+.band{background:var(--c);color:#fff}
+.band :focus-visible{outline-color:#fff}
+.mitad{background:linear-gradient(90deg,var(--rojo) 50%,var(--azul) 50%);color:#fff}
+/* inicio */
+.hero .in{padding-block:30px 22px}
+.hero h1{font-size:clamp(36px,10vw,60px);padding-bottom:12px}
+.hero p{margin:0;font-size:16px}
+.plan{padding-block:20px 22px}
+.plan h2{font-size:30px}.plan p{margin:2px 0 0;font-size:15px}
+.dias{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
+.dias a{background:#fff;color:#0f1d45;text-decoration:none;border-radius:10px;padding:12px 14px;min-height:74px;display:flex;flex-direction:column;justify-content:space-between}
+.dias b{font:700 24px/1.05 "Barlow Condensed","Arial Narrow",sans-serif}.dias span{font-size:15px;color:#4a5573}
+/* dia */
+.top{padding-block:10px 18px}
+.vol{display:inline-flex;align-items:center;min-height:44px;padding:0 12px 0 0;text-decoration:none;font-weight:600}
+.top h1{font-size:clamp(34px,9vw,48px)}.top p{margin:4px 0 0}
+.av{height:8px;border-radius:4px;background:#fff4;margin-top:14px;overflow:hidden}.av i{display:block;height:100%;background:#fff}
+.blo{padding-top:26px}
+.blo header{display:flex;justify-content:space-between;align-items:baseline;gap:12px;border-bottom:3px solid var(--c);padding-bottom:6px}
+.blo h2{font-size:24px}.blo header span{flex:none;font-weight:600}
+.blo .n{color:var(--soft);font-size:15px;margin:10px 0 0}
+.fila{display:grid;grid-template-columns:minmax(0,1fr) 52px;align-items:center;border-bottom:1px solid var(--line)}
+.fila>a{display:grid;grid-template-columns:104px minmax(0,1fr);gap:12px;align-items:center;text-decoration:none;padding:10px 0}
+.fila img{display:block;width:104px;height:78px;object-fit:cover;background:var(--pan);border-radius:8px}
+.fila h3{font-size:21px}.fila small{font-size:15px;color:var(--soft);display:block}
+.fila .d{font-weight:600}
+.sep{height:18px}
+.ck{width:52px;height:52px;display:grid;place-items:center}
+.ck i{width:30px;height:30px;border:2.5px solid var(--soft);border-radius:50%;display:grid;place-items:center}
+.ck[aria-pressed=true] i{background:var(--c);border-color:var(--c)}.ck[aria-pressed=true] i::after{content:"";width:7px;height:13px;border:solid #fff;border-width:0 3px 3px 0;transform:rotate(45deg) translate(-1px,-2px)}
+.hecha h3{color:var(--soft);text-decoration:line-through}
+.bt{display:block;width:100%;min-height:52px;border-radius:10px;font-weight:600;text-align:center;text-decoration:none;padding:13px 16px}
+.bt.lin{border:2px solid var(--line);margin-block:28px}
+/* ficha */
+.esc{background:linear-gradient(90deg,var(--rojo) 50%,var(--azul) 50%);padding-block:0 12px}.esc .in{padding:0}
+.rep{position:relative;display:block;width:100%;padding:0;aspect-ratio:16/9;background:#000;overflow:hidden}.rep img,.rep iframe{position:absolute;inset:0;width:100%;height:100%;border:0;object-fit:cover}
+.rep b{position:absolute;inset:0;margin:auto;width:84px;height:84px;border-radius:50%;background:#c8172a;border:4px solid #fff;display:grid;place-items:center}.rep b::after{content:"";margin-left:7px;border:solid transparent;border-width:17px 0 17px 27px;border-left-color:#fff}
+.volv{display:grid;grid-template-columns:1fr 1.4fr;gap:8px;padding:12px 16px 0}.volv a{min-height:50px;display:grid;place-items:center;background:#fff;color:#0f1d45;border-radius:10px;text-decoration:none;font-weight:600}
+.fi{padding-block:18px 120px}
+.fi h1{font-size:clamp(32px,8.5vw,44px)}
+.hoja{color:var(--soft);font-size:15px;margin:4px 0 0}
+.op{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:0 0 16px}
+.op button{min-height:48px;border:2px solid var(--line);border-radius:10px;padding:6px 10px;font-weight:600;font-size:15px;line-height:1.2}
+.op [aria-pressed=true]{background:var(--c);border-color:var(--c);color:#fff}
+.dosis{display:flex;flex-wrap:wrap;align-items:center;gap:8px 18px;margin:16px 0}
+.dos{font-size:40px}.dosis span{color:var(--soft);font-size:15px}
+.cr{margin-left:auto;background:var(--ink);color:var(--bg);border-radius:10px;min-height:52px;padding:0 18px;font-weight:600;font-variant-numeric:tabular-nums}
+.vt{font-size:15px;color:var(--soft);margin:0}.vt a{display:inline-block;padding:10px 0}
+.fi h2{font-size:24px;margin:26px 0 8px}.fi ol{margin:0;padding-left:1.4em}.fi li{padding:4px 0}.fi li::marker{font-weight:600}
+dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 16px;margin:26px 0 0}dt{color:var(--soft)}dd{margin:0;font-weight:500}
+.du{border:2px dashed var(--soft);border-radius:10px;padding:12px 14px;margin-top:26px}.du b{display:block}
+nav{position:fixed;inset:auto 0 0;background:var(--bg);border-top:1px solid var(--line);padding:10px 0 calc(10px + env(safe-area-inset-bottom,0px))}
+nav .in{display:grid;grid-template-columns:1fr 1.5fr 1fr;gap:8px}
+nav a,nav button{min-height:50px;border-radius:10px;border:2px solid var(--line);display:grid;place-items:center;text-decoration:none;font-weight:600;font-size:16px}
+nav button{background:var(--ink);color:var(--bg);border-color:var(--ink)}nav button[aria-pressed=true]{background:var(--c);border-color:var(--c);color:#fff}
+nav .no{visibility:hidden}
+.pie{color:var(--soft);font-size:15px;padding-block:22px 40px}
+.barra{display:flex;justify-content:space-between;gap:12px}.barra .vol:last-child{padding:0}
+</style></head><body><main id="app"></main>
+<script src="ejercicios.js"></script><script src="rutinas.js"></script><script src="videos.js"></script>
+<script>{
+const $=document.getElementById('app'),foto=(e,q='mq')=>`https://i.ytimg.com/vi/${e.v}/${q}${e.t||2}.jpg`;
+const E=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const quieto=matchMedia('(prefers-reduced-motion: reduce)').matches;
+let hechos={};try{hechos=JSON.parse(localStorage.getItem('rutinas-hechos'))||{}}catch{}
+const guardar=()=>{try{localStorage.setItem('rutinas-hechos',JSON.stringify(hechos))}catch{}};
+const DIA={};PLANES.forEach((p,i)=>{p.c=i%2?'#17357f':'#c8172a'});PLANES.forEach(p=>p.dias.forEach(d=>{d.plan=p;d.filas=[];d.b.forEach((b,i)=>b[2].forEach((r,j)=>r&&d.filas.push({k:`b${i+1}-${j+1}`,r,b})));DIA[d.id]=d}));
+const esta=(d,k)=>(hechos[d.id]||[]).includes(k);
+const marcar=(d,k)=>{const s=new Set(hechos[d.id]||[]);s.has(k)?s.delete(k):s.add(k);hechos[d.id]=[...s];guardar()};
+const explica=x=>/^(\d+)-\1\b/.test(x)?`${x.split('-')[0]} de cada lado`:/^3-4/.test(x)?'entre 3 y 4 repeticiones':/c\/p$/.test(x)?'con cada pierna':/c\/perfil/.test(x)?'de cada lado':/x pie/.test(x)?'con cada pie':/^\d+$/.test(x)?'la hoja pone solo el número':'';
+const titulo=d=>d.t+(d.s?': '+d.s.toLowerCase():'');
+let opcion=0,tic=0;
+const parar=()=>{clearInterval(tic);tic=0};
+
+const inicio=()=>{
+ $.innerHTML=`<div class="hero mitad"><div class="in"><div><h1>Mis rutinas</h1><p>Elegí el plan y el día de hoy.</p></div></div></div>`+
+ PLANES.map(p=>`<section class="band plan" style="--c:${p.c}"><div class="in"><h2>${p.n}</h2>${p.nota?`<p>${p.nota}</p>`:''}<div class="dias">${p.dias.map(d=>{const h=d.filas.filter(f=>esta(d,f.k)).length;return`<a href="#${d.id}"><b>${d.t}</b><span>${d.s?d.s+' · ':''}${h?`${h} de ${d.filas.length} hechos`:d.filas.length+' ejercicios'}</span></a>`}).join('')}</div></div></section>`).join('')+
+ `<div class="in pie">Si un ejercicio te da dolor, pará y consultá con el profe. Los videos son de YouTube: se necesita internet para verlos.</div>`};
+
+const dia=d=>{const n=d.filas.filter(f=>esta(d,f.k)).length;document.body.style.setProperty('--c',d.plan.c);
+ $.innerHTML=`<div class="band top"><div class="in"><a class="vol" href="#inicio">‹ Planes</a><h1>${titulo(d)}</h1><p>${d.plan.n}</p><div class="av" role="img" aria-label="${n} de ${d.filas.length} hechos"><i style="width:${n/d.filas.length*100}%"></i></div></div></div><div class="in">${d.nota?`<p class="pie" style="padding-block:16px 0;margin:0">${d.nota}</p>`:''}`+
+ d.b.map((b,i)=>`<section class="blo"><header><h2>${E(b[0])}</h2><span>${b[1]}</span></header>${b[3]?`<p class="n">${b[3]}</p>`:''}${b[2].length?'':'<p class="n">La hoja no detalla ejercicios en este bloque.</p>'}${b[2].map((r,j)=>{if(!r)return'<div class="sep"></div>';const k=`b${i+1}-${j+1}`,e=r.slice(2).map(x=>EJ[x]);
+  return`<div class="fila ${esta(d,k)?'hecha':''}"><a href="#${d.id}-${k}"><img src="${foto(e[0])}" alt="" loading="lazy" width="104" height="78"><div><h3>${e.map(x=>E(x.n)).join(' <small style="display:inline;font-size:17px">o</small> ')}</h3><small>${r[1]?`<span class="d">${r[1]}</span> · `:''}${E(e[0].m)}</small></div></a><button class="ck" data-k="${k}" aria-pressed="${esta(d,k)}" aria-label="Marcar como hecho"><i></i></button></div>`}).join('')}</section>`).join('')+
+ `<button class="bt lin" id="cero">Desmarcar todo el día</button></div>`;
+ $.querySelectorAll('.ck').forEach(c=>c.onclick=()=>{marcar(d,c.dataset.k);const s=esta(d,c.dataset.k);c.setAttribute('aria-pressed',s);c.parentNode.classList.toggle('hecha',s);$.querySelector('.av i').style.width=d.filas.filter(f=>esta(d,f.k)).length/d.filas.length*100+'%'});
+ document.getElementById('cero').onclick=()=>{delete hechos[d.id];guardar();dia(d)}};
+
+const ficha=(d,i)=>{const f=d.filas[i],ks=f.r.slice(2),e=EJ[ks[opcion]||ks[0]],v=e.v&&VID[e.v],do_=f.r[1],ant=d.filas[i-1],sig=d.filas[i+1],seg=/^(\d+) seg/.exec(do_),s=seg&&+seg[1];
+ document.body.style.setProperty('--c',d.plan.c);
+ $.innerHTML=`<div class="esc"><div class="in"><button class="rep" id="rep" aria-label="Ver el video: ${E(e.n)}"><img src="${foto(e,'hq720_').replace(/hq720_\d/,'maxres'+(e.t||2))}" alt=""><b></b></button><div class="volv"><a href="#${d.id}">Volver</a><a href="#inicio">Volver al principio</a></div></div></div><div class="in fi">
+ ${ks.length>1?`<div class="op" role="group" aria-label="Elegí una opción">${ks.map((k,j)=>`<button data-o="${j}" aria-pressed="${j==opcion}">${E(EJ[k].n)}</button>`).join('')}</div>`:''}
+ <h1>${E(e.n)}</h1><p class="hoja">En la hoja: ${E(f.r[0])}</p>
+ <div class="dosis">${do_?`<div><div class="dos">${do_}</div><span>${explica(do_)}</span></div>`:''}${f.b[1]?`<div><div class="dos">${f.b[1]}</div><span>${explica(do_)?'&nbsp;':''}</span></div>`:''}${s?`<button class="cr" id="cr">Cronómetro ${s} s</button>`:''}</div>
+ <p class="vt">Video: ${E(v[0])} · ${E(v[1])}<br><a href="https://www.youtube.com/watch?v=${e.v}" target="_blank" rel="noopener">Si no se ve, abrilo en YouTube</a></p>
+ <h2>Cómo se hace</h2><ol>${e.p.map(x=>`<li>${E(x)}</li>`).join('')}</ol>
+ <h2>Error común</h2><div>${E(e.x)}</div>
+ <dl><dt>Trabaja</dt><dd>${E(e.m)}</dd><dt>Material</dt><dd>${E(e.q)}</dd></dl>
+ ${e.d?`<div class="du"><b>Para tener en cuenta</b>${E(e.d)}</div>`:''}</div>
+ <nav aria-label="Ejercicios"><div class="in">${ant?`<a href="#${d.id}-${ant.k}">Anterior</a>`:'<a class="no">.</a>'}<button id="ok" aria-pressed="${esta(d,f.k)}">${esta(d,f.k)?'Hecho':'Marcar hecho'}</button>${sig?`<a href="#${d.id}-${sig.k}">Siguiente</a>`:`<a href="#${d.id}">Terminar</a>`}</div></nav>`;
+ const rep=document.getElementById('rep'),im=rep.firstChild;im.onerror=im.onload=()=>{if(im.naturalWidth<200&&!im.dataset.b){im.dataset.b=1;im.src=foto(e)}};
+ rep.onclick=()=>{const m=document.createElement('div');m.className='rep';m.innerHTML=`<iframe src="https://www.youtube-nocookie.com/embed/${e.v}?autoplay=1&playsinline=1&rel=0&loop=1&playlist=${e.v}&hl=es" title="${E(v[0])}" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>`;rep.replaceWith(m)};
+ $.querySelectorAll('[data-o]').forEach(b=>b.onclick=()=>{opcion=+b.dataset.o;parar();ficha(d,i)});
+ const ok=document.getElementById('ok');ok.onclick=()=>{marcar(d,f.k);const h=esta(d,f.k);ok.setAttribute('aria-pressed',h);ok.textContent=h?'Hecho':'Marcar hecho'};
+ const cr=document.getElementById('cr');if(cr)cr.onclick=()=>{if(tic){clearInterval(tic);tic=0;cr.textContent=`Cronómetro ${s} s`;return}
+  const fin=Date.now()+(s+3)*1000;const ver=()=>{const q=Math.ceil((fin-Date.now())/1000);if(q<=0){clearInterval(tic);tic=0;cr.textContent='Listo. Otra vez';try{navigator.vibrate&&navigator.vibrate([200,100,200])}catch{}}else cr.textContent=q>s?`Preparate ${q-s}`:`Quedan ${q} s`};ver();tic=setInterval(ver,200)}};
+
+const ir=()=>{parar();const h=location.hash.slice(1),m=/^(.+?)-(b\d+-\d+)(?:-([vo])(\d))?$/.exec(h);opcion=m&&m[4]?+m[4]:0;
+ if(m&&DIA[m[1]]){const d=DIA[m[1]],i=d.filas.findIndex(f=>f.k==m[2]);i<0?dia(d):ficha(d,i)}else if(DIA[h])dia(DIA[h]);else inicio();
+ const y=DIA[h]&&ir.y&&ir.y[0]==h?ir.y[1]:0;scrollTo(0,y)};
+addEventListener('click',e=>{const a=e.target.closest&&e.target.closest('.fila>a');if(a)ir.y=[location.hash.slice(1),scrollY]},true);
+addEventListener('hashchange',ir);ir();
+}</script></body></html>
