@@ -52,5 +52,17 @@ const CLIP={
 "https://commons.wikimedia.org/wiki/File:Video_showing_how_to_perform_the_dumbbell_bench_press_and_the_dumbbell_incline_bench_press.webm",
 "Wikimedia Commons",
 "CC BY-SA 4.0"
+],
+"hip": [
+"FitnessScape",
+"https://commons.wikimedia.org/wiki/File:Using_a_Power_Rack_in_bodybuilding,_powerlifting,_strength_training,_resistance_exercise.webm",
+"Wikimedia Commons",
+"CC BY 3.0"
+],
+"domsupino": [
+"FitnessScape",
+"https://commons.wikimedia.org/wiki/File:Using_a_Power_Rack_in_bodybuilding,_powerlifting,_strength_training,_resistance_exercise.webm",
+"Wikimedia Commons",
+"CC BY 3.0"
 ]
 };
