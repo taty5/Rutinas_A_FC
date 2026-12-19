@@ -93,7 +93,7 @@ nav .no{visibility:hidden}
 .pie{color:var(--soft);font-size:15px;padding-block:22px 40px}
 .barra{display:flex;justify-content:space-between;gap:12px}.barra .vol:last-child{padding:0}
 </style></head><body><main id="app"></main>
-<script src="ejercicios.js"></script><script src="rutinas.js"></script><script src="videos.js"></script><script src="clips.js"></script><script src="reloj.js"></script>
+<script src="ejercicios.js"></script><script src="rutinas.js"></script><script src="videos.js"></script><script src="clips.js"></script><script src="tramos.js"></script><script src="reloj.js"></script>
 <script>{
 const $=document.getElementById('app'),foto=(e,q='mq')=>CLIP[e.k]?`clips/${e.k}.jpg`:`https://i.ytimg.com/vi/${e.v}/${q}${e.t||2}.jpg`;
 const E=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
@@ -140,6 +140,13 @@ const dia=d=>{
  $.querySelectorAll('.av2').forEach(c=>avance(c,d,c.dataset.k,()=>{document.getElementById('bar').innerHTML=`${barras(d)}<small>${texto(d)}</small>`}));
  document.getElementById('cero').onclick=()=>{delete hechos[d.id];delete ron[d.id];poner(d,d.filas[0].k,0);parar();dia(d)}};
 
+const YT='https://www.youtube-nocookie.com';let oir=null;
+const tramo=(f,a,z)=>{const di=o=>f.contentWindow&&f.contentWindow.postMessage(JSON.stringify(o),YT),orden=(func,...args)=>di({event:'command',func,args});let ult=0;
+ f.onload=()=>di({event:'listening',id:1});
+ if(oir)removeEventListener('message',oir);
+ oir=m=>{if(m.origin!=YT||m.source!=f.contentWindow)return;let x;try{x=JSON.parse(m.data).info}catch{return}
+  if(x&&(x.playerState===0||x.currentTime>=z)&&Date.now()-ult>1500){ult=Date.now();orden('seekTo',a,true);orden('playVideo')}};
+ addEventListener('message',oir)};
 const ficha=(d,i)=>{const f=d.filas[i],ks=f.r.slice(2),e=EJ[ks[opcion]||ks[0]],v=e.v&&VID[e.v],do_=f.r[1],ant=d.filas[i-1],sig=d.filas[i+1],cr=deBloque(f.b,f.r)||deFila(f);
  
  $.innerHTML=`${arriba(d.id,1)}<div class="in fi">
@@ -155,7 +162,7 @@ const ficha=(d,i)=>{const f=d.filas[i],ks=f.r.slice(2),e=EJ[ks[opcion]||ks[0]],v
  ${e.d?`<div class="du"><b>Para tener en cuenta</b>${E(e.d)}</div>`:''}<a class="bt lin" data-v href="#${d.id}">Volver</a></div>
  <nav aria-label="Ejercicios"><div class="in">${ant?`<a href="#${d.id}-${ant.k}" aria-label="Ejercicio anterior">${IZQ}</a>`:'<a class="no">.</a>'}<button id="ok"></button>${sig?`<a href="#${d.id}-${sig.k}" aria-label="Ejercicio siguiente">${DER}</a>`:`<a href="#${d.id}" aria-label="Terminar y volver al día">${TILDE}</a>`}</div></nav>`;
  const rep=document.getElementById('rep');if(rep){const im=rep.firstChild;im.onerror=im.onload=()=>{if(im.naturalWidth<200&&!im.dataset.b){im.dataset.b=1;im.src=foto(e)}};
- rep.onclick=()=>{const m=document.createElement('div');m.className='rep';m.innerHTML=`<iframe src="https://www.youtube-nocookie.com/embed/${e.v}?autoplay=1&playsinline=1&rel=0&loop=1&playlist=${e.v}&hl=es" title="${E(v[0])}" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>`;rep.replaceWith(m)}}
+ rep.onclick=()=>{const[a,z]=TRAMO[e.k]||[0,15],m=document.createElement('div');m.className='rep';m.innerHTML=`<iframe src="https://www.youtube-nocookie.com/embed/${e.v}?autoplay=1&playsinline=1&rel=0&start=${a}&end=${z}&enablejsapi=1&origin=${location.origin}&hl=es" title="${E(v[0])}" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>`;rep.replaceWith(m);tramo(m.firstChild,a,z)}}
  $.querySelectorAll('[data-v]').forEach(b=>b.onclick=()=>{ir.k=f.k});
  $.querySelectorAll('[data-o]').forEach(b=>b.onclick=()=>{opcion=+b.dataset.o;parar();ficha(d,i)});
  const ok=document.getElementById('ok'),av=document.getElementById('av'),n=tot(f.b);

@@ -1,4 +1,12 @@
 const VID={
+"K-6DG1hcHzU": [
+"Sentadilla Búlgara / Bulgarian Split Squat",
+"Karen Zárate"
+],
+"1sbf6JS5GMw": [
+"Lateral Start - Crossover",
+"SMC Strength"
+],
 "-9WbULJ9Ktw": [
 "Ali Shuffle",
 "XCELER8 Athletics"
