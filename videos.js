@@ -255,6 +255,10 @@ const VID={
 "TRX Chest Fly — (GREAT TRX CHEST WORKOUT)",
 "Fit Father Project - Fitness For Busy Fathers"
 ],
+"Vlk9Mc6Cgw4": [
+"574. Plancha con apoyo de antebrazos",
+"Proet Ejercicio Terapéutico "
+],
 "WIdjSjzNS2A": [
 "Serratus Wall Slides",
 "The Active Life"
@@ -406,10 +410,6 @@ const VID={
 "kW3mLx54b5M": [
 "How To Do A PARTNER RESISTANCE BAND SPRINT | Exercise Demonstration Video and Guide",
 "Live Lean TV Daily Exercises"
-],
-"kpZg8IIM-to": [
-"Plancha Frontal - ABDOMEN - TÉCNICA CORRECTA",
-"Manuel Escalera"
 ],
 "l2xL1A6p7_Q": [
 "Pasada por escalera dentro y fuera con pies alternados( dentro dentro - fuera fuera)",
