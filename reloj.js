@@ -9,7 +9,7 @@ const prender=async()=>{try{son=son||new(window.AudioContext||window.webkitAudio
 const apagar=()=>{clearInterval(tic);tic=0;if(luz){luz.release().catch(()=>{});luz=null}};
 const armar=(el,fases,pie='')=>{
  const F=[['Preparate',3,1],...fases];let i=0,queda=F[0][1]*1000,fin=0,ult=0,estado='listo';
- el.className='reloj';
+ el.className='reloj'+(pie?' con':'');
  el.innerHTML=`<div class="fase" aria-live="polite"></div><div class="num" role="timer">${cifra}${cifra}${dos}${cifra}${cifra}</div><div class="pie2"></div><div class="rb"><button class="ini"></button><button class="cero">Reiniciar</button></div>`;
  const q=s=>el.querySelector(s),C=[...el.querySelectorAll('.num svg:not(.dp)')],anda=()=>estado=='anda';
  const pinta=()=>{
