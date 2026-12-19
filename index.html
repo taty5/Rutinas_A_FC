@@ -56,7 +56,7 @@ button{cursor:pointer;border:0;background:none}
 .esc{background:var(--c);padding-block:0 12px}.esc .in{padding:0}
 .rep{position:relative;display:block;width:100%;padding:0;aspect-ratio:16/9;background:#000;overflow:hidden}.rep video,.rep img,.rep iframe{position:absolute;inset:0;width:100%;height:100%;border:0;object-fit:cover}.rep video{object-fit:contain}
 .rep b{position:absolute;inset:0;margin:auto;width:84px;height:84px;border-radius:50%;background:var(--c);border:4px solid #fff;display:grid;place-items:center}.rep b::after{content:"";margin-left:7px;border:solid transparent;border-width:17px 0 17px 27px;border-left-color:#fff}
-.volv{display:grid;grid-template-columns:1fr 1.4fr;gap:8px;padding:12px 16px 0}.volv a{min-height:50px;display:grid;place-items:center;background:#fff;color:#004fd6;text-decoration:none}
+.volv{display:grid;grid-template-columns:1fr 1.4fr;gap:8px;padding:12px 16px 0}.fi .rep{border-radius:12px;margin-bottom:6px}.fi .lin{margin-block:28px 0}.volv a{min-height:50px;display:grid;place-items:center;background:#fff;color:#004fd6;text-decoration:none}
 .fi{padding-block:18px 120px}
 .fi h1{font-size:clamp(32px,8.5vw,44px)}
 .hoja{color:var(--soft);font-size:15px;margin:4px 0 0}
@@ -127,18 +127,21 @@ const dia=d=>{const n=d.filas.filter(f=>esta(d,f.k)).length;
 
 const ficha=(d,i)=>{const f=d.filas[i],ks=f.r.slice(2),e=EJ[ks[opcion]||ks[0]],v=e.v&&VID[e.v],do_=f.r[1],ant=d.filas[i-1],sig=d.filas[i+1],cr=deFila(f);
  
- $.innerHTML=`<div class="esc"><div class="in">${CLIP[e.k]?`<div class="rep"><video src="clips/${e.k}.mp4" poster="clips/${e.k}.jpg" autoplay muted loop playsinline controls controlslist="nodownload" aria-label="${E(e.n)}"></video></div>`:`<button class="rep" id="rep" aria-label="Ver el video: ${E(e.n)}"><img src="${foto(e,'hq720_').replace(/hq720_\d/,'maxres'+(e.t||2))}" alt=""><b></b></button>`}<div class="volv"><a href="#${d.id}">Volver</a><a href="#inicio">Volver al principio</a></div></div></div><div class="in fi">
+ $.innerHTML=`<div class="esc"><div class="in"><div class="volv"><a data-v href="#${d.id}">Volver</a><a href="#inicio">Volver al principio</a></div></div></div><div class="in fi">
  ${ks.length>1?`<div class="op" role="group" aria-label="Elegí una opción">${ks.map((k,j)=>`<button data-o="${j}" aria-pressed="${j==opcion}">${E(EJ[k].n)}</button>`).join('')}</div>`:''}
  <h1>${E(e.n)}</h1><p class="hoja">En la hoja: ${E(f.r[0])}</p>
- <div class="dosis">${do_?`<div><div class="dos">${do_}</div><span>${explica(do_)}</span></div>`:''}${f.b[1]?`<div><div class="dos">${f.b[1]}</div><span>${explica(do_)?'&nbsp;':''}</span></div>`:''}</div><div class="av2" id="av" role="group" aria-label="Tu avance"></div>${cr?'<div id="cr"></div>':''}
+ <div class="dosis">${do_?`<div><div class="dos">${do_}</div><span>${explica(do_)}</span></div>`:''}${f.b[1]?`<div><div class="dos">${f.b[1]}</div><span>${explica(do_)?'&nbsp;':''}</span></div>`:''}</div>
+ ${CLIP[e.k]?`<div class="rep"><video src="clips/${e.k}.mp4" poster="clips/${e.k}.jpg" autoplay muted loop playsinline controls controlslist="nodownload" aria-label="${E(e.n)}"></video></div>`:`<button class="rep" id="rep" aria-label="Ver el video: ${E(e.n)}"><img src="${foto(e,'hq720_').replace(/hq720_\d/,'maxres'+(e.t||2))}" alt=""><b></b></button>`}
  ${CLIP[e.k]?`<p class="vt">Video: ${E(CLIP[e.k][0])}, <a href="${E(CLIP[e.k][1])}" target="_blank" rel="noopener">${E(CLIP[e.k][2])}</a>${CLIP[e.k][3]?`. Licencia ${E(CLIP[e.k][3])}; recortado a 5 segundos y sin sonido`:``}</p>`:`<p class="vt">Video: ${E(v[0])} · ${E(v[1])}<br><a href="https://www.youtube.com/watch?v=${e.v}" target="_blank" rel="noopener">Si no se ve, abrilo en YouTube</a></p>`}
+ <div class="av2" id="av" role="group" aria-label="Tu avance"></div>${cr?'<div id="cr"></div>':''}
  <h2>Cómo se hace</h2><ol>${e.p.map(x=>`<li>${E(x)}</li>`).join('')}</ol>
  <h2>Error común</h2><div>${E(e.x)}</div>
  <dl><dt>Trabaja</dt><dd>${E(e.m)}</dd><dt>Material</dt><dd>${E(e.q)}</dd></dl>
- ${e.d?`<div class="du"><b>Para tener en cuenta</b>${E(e.d)}</div>`:''}</div>
+ ${e.d?`<div class="du"><b>Para tener en cuenta</b>${E(e.d)}</div>`:''}<a class="bt lin" data-v href="#${d.id}">Volver</a></div>
  <nav aria-label="Ejercicios"><div class="in">${ant?`<a href="#${d.id}-${ant.k}">Anterior</a>`:'<a class="no">.</a>'}<button id="ok"></button>${sig?`<a href="#${d.id}-${sig.k}">Siguiente</a>`:`<a href="#${d.id}">Terminar</a>`}</div></nav>`;
  const rep=document.getElementById('rep');if(rep){const im=rep.firstChild;im.onerror=im.onload=()=>{if(im.naturalWidth<200&&!im.dataset.b){im.dataset.b=1;im.src=foto(e)}};
  rep.onclick=()=>{const m=document.createElement('div');m.className='rep';m.innerHTML=`<iframe src="https://www.youtube-nocookie.com/embed/${e.v}?autoplay=1&playsinline=1&rel=0&loop=1&playlist=${e.v}&hl=es" title="${E(v[0])}" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>`;rep.replaceWith(m)}}
+ $.querySelectorAll('[data-v]').forEach(b=>b.onclick=()=>{ir.k=f.k});
  $.querySelectorAll('[data-o]').forEach(b=>b.onclick=()=>{opcion=+b.dataset.o;parar();ficha(d,i)});
  const ok=document.getElementById('ok'),av=document.getElementById('av'),n=tot(f.b);
  const ver=()=>{const v=van(d,f.k);ok.className=v==n?'fin':'';ok.textContent=v==n?'Listo':n==1?'Marcar':`Marcar ${uni(f.b)[1]} ${v+1}`};
@@ -147,7 +150,8 @@ const ficha=(d,i)=>{const f=d.filas[i],ks=f.r.slice(2),e=EJ[ks[opcion]||ks[0]],v
 
 const ir=()=>{parar();const h=location.hash.slice(1),m=/^(.+?)-(b\d+-\d+)(?:-([vo])(\d))?$/.exec(h);opcion=m&&m[4]?+m[4]:0;
  if(m&&DIA[m[1]]){const d=DIA[m[1]],i=d.filas.findIndex(f=>f.k==m[2]);i<0?dia(d):ficha(d,i)}else if(DIA[h])dia(DIA[h]);else inicio();
- const y=DIA[h]&&ir.y&&ir.y[0]==h?ir.y[1]:0;scrollTo(0,y)};
+ const y=DIA[h]&&ir.y&&ir.y[0]==h?ir.y[1]:0;scrollTo(0,y);
+ const c=DIA[h]&&ir.k&&$.querySelector(`.av2[data-k="${ir.k}"]`);ir.k=0;if(c)scrollTo(0,c.parentNode.getBoundingClientRect().top+scrollY-90)};
 addEventListener('click',e=>{const a=e.target.closest&&e.target.closest('.fila>a');if(a)ir.y=[location.hash.slice(1),scrollY]},true);
 addEventListener('hashchange',ir);ir();
 }</script></body></html>
