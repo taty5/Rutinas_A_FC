@@ -1,1 +1,1 @@
-{"name": "Rutinas AFC", "short_name": "Rutinas AFC", "lang": "es", "start_url": "./", "display": "standalone", "background_color": "#f4f5f6", "theme_color": "#0062ff", "icons": [{"src": "icono.png", "sizes": "512x512", "type": "image/png"}]}
+{"name": "Rutinas AFC", "short_name": "Rutinas AFC", "lang": "es", "start_url": "./", "display": "standalone", "background_color": "#070c16", "theme_color": "#070c16", "icons": [{"src": "icono.png", "sizes": "512x512", "type": "image/png"}]}
