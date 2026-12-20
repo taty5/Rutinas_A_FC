@@ -64,7 +64,980 @@ nav .bs{display:grid;grid-template-columns:58px 1fr 58px;gap:10px}nav .bs>*{disp
 @media(hover:hover){.dd:hover::before{background:rgba(5,10,22,.55)}.fila:hover,.arr a:hover,.lin:hover,nav .bs a:hover{background:#2b3b59}.sigd:hover,nav .bs button:not(.fin):hover,.rb .ini:hover{background:#004fd6}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style></head><body><main id="app"></main>
-<script src="ejercicios.js"></script><script src="rutinas.js"></script><script src="videos.js"></script><script src="clips.js"></script><script src="tramos.js"></script><script src="reloj.js"></script>
+<script>
+/* clave: n nombre, m musculos, q material, p pasos, x error comun, f dibujo, v video de YouTube, d aclaracion para confirmar con el profe */
+const EJ = {
+automasaje:{n:'Automasaje con rodillo',m:'Espalda alta, zona dorsal e isquios',q:'Rodillo',f:'rodillo',v:'34Z-0h_XQwE',p:['Espalda alta: acostate con el rodillo debajo de los omóplatos y las manos detrás de la cabeza.','Levantá apenas la cadera y rodá despacio, de la mitad de la espalda hacia los hombros.','Isquios: sentate con el rodillo debajo del muslo y rodá de la rodilla al glúteo, una pierna por vez.','Si encontrás un punto sensible, quedate ahí respirando unos segundos.'],x:'Rodar rápido o apoyar el rodillo directo en la zona lumbar.'},
+dorsorodar:{n:'Liberación dorso-lumbar (rodar hacia atrás)',m:'Espalda baja, dorsales e isquios',q:'Colchoneta',f:'rollover',v:'gzrwD5BcHpg',p:['Acostate boca arriba con los brazos al costado del cuerpo.','Llevá las piernas juntas por encima de la cabeza, despegando la cadera.','Hacé una pausa corta con los pies lejos, sin forzar el cuello.','Volvé despacio, apoyando la espalda vértebra por vértebra.'],x:'Cargar el peso en el cuello. El apoyo va en los hombros.'},
+dorsoabrazo:{n:'Liberación dorso-lumbar (rodillas al pecho)',m:'Zona lumbar y glúteos',q:'Colchoneta',f:'abrazo',v:'T7lDL4ZDcWA',p:['Boca arriba, llevá las dos rodillas al pecho y abrazalas.','Después hacé lo mismo con una sola pierna, dejando la otra estirada. Cambiá.','Terminá arrodillado, sentado sobre los talones, con los brazos estirados adelante.'],x:'Tirar de golpe o levantar los hombros del piso.'},
+rotrezo:{n:'Rotación de tórax arrodillado',m:'Espalda alta y dorsales',q:'Colchoneta',f:'rezo',v:'iWxGRsCGURM',p:['Ponete en cuatro apoyos y llevá la cadera un poco hacia atrás.','Estirá un brazo adelante y pasá el otro por debajo del cuerpo.','Bajá el hombro hacia el piso, girando el pecho y no la cintura.','Volvé al centro y cambiá de lado.'],x:'Girar desde la cadera en vez de la espalda alta.',d:'El video es de la rotación en cuatro apoyos. En la foto de la hoja se hace pasando el brazo por debajo del cuerpo.'},
+manguito:{n:'Manguito rotador y serrato en pared',m:'Manguito rotador y serrato anterior',q:'Pared, rodillo o banda elástica',f:'paredsube',v:'WIdjSjzNS2A',p:['Parate frente a la pared con los antebrazos apoyados, codos a la altura del hombro.','Empujá suave la pared, separando los omóplatos.','Deslizá los brazos hacia arriba sin perder ese empuje.','Bajá despacio hasta el punto de partida.'],x:'Subir los hombros hacia las orejas o arquear la cintura.',d:'La hoja dice «(SB)», que parece ser superbanda, y no explica el gesto. Confirmá con el profe qué versión quiere.'},
+baston:{n:'Movilidad de hombro con bastón',m:'Hombros y pecho',q:'Bastón o palo',f:'baston',v:'ui1HviYWqHc',p:['Agarrá el bastón bien abierto, con los brazos estirados.','Subilo por delante hasta pasar por encima de la cabeza.','Seguí hacia atrás solo hasta donde llegues sin doblar los codos.','Volvé por el mismo camino.'],x:'Agarrar muy cerrado: si se doblan los codos, abrí más las manos.'},
+rodpecho:{n:'Rodilla al pecho',m:'Glúteos y zona lumbar',q:'Colchoneta',f:'rodpecho',v:'RJlykGcn5bo',p:['Acostate boca arriba con las piernas estiradas.','Llevá una rodilla al pecho y ayudate con las manos.','Mantené la otra pierna apoyada en el piso.','Soltá despacio y cambiá de pierna.'],x:'Levantar la cabeza y tensar el cuello.'},
+noventa:{n:'Rotación de cadera 90/90 sentado',m:'Cadera: rotación interna y externa',q:'Colchoneta',f:'noventa',v:'SzEJ5ubXTQc',p:['Sentate con las rodillas dobladas a 90° y las manos atrás.','Dejá caer las dos rodillas hacia un lado.','Sin mover los pies de lugar, pasalas al otro lado.','Mantené el pecho alto durante todo el giro.'],x:'Tirarse para atrás o mover los pies para llegar al piso.'},
+noventatumb:{n:'Cadera 90/90 acostado',m:'Cadera: rotación interna y externa',q:'Colchoneta',f:'noventatumb',v:'vNDQzuDI1So',p:['Boca arriba, brazos en cruz, rodillas dobladas y pies más abiertos que la cadera.','Dejá caer las dos rodillas hacia un lado.','Hacé una pausa, volvé al centro y andá al otro lado.'],x:'Despegar los hombros del piso.'},
+tijerainv:{n:'Liberación lumbar con piernas en tijera',m:'Zona lumbar, flexores de cadera e isquios',q:'Colchoneta',f:'tijerainv',v:'Kov4i9E6S3M',p:['Boca arriba, subí la cadera y sostenela con las manos.','Estirá una pierna hacia adelante y la otra hacia atrás, en tijera.','Cambiá de pierna despacio, sin mover el tronco.','Para bajar, doblá las rodillas y apoyá la espalda de a poco.'],x:'Apoyar el peso en el cuello o girar la cabeza estando arriba.',d:'Si molesta el cuello, no lo hagas sin el profe.'},
+cruzo:{n:'Cruzo de pierna con rotación',m:'Zona lumbar, glúteos y espalda alta',q:'Colchoneta',f:'cruzo',v:'uxAXs2Vyc7k',p:['Boca arriba, brazos en cruz.','Doblá una pierna y cruzala por encima de la otra.','Dejá que la rodilla baje hacia el piso girando la cintura.','Mirá hacia el lado contrario, volvé y cambiá.'],x:'Despegar el hombro contrario para que la rodilla llegue al piso.'},
+fitplancha:{t:1,n:'Isométrico ventral en fitball',m:'Abdomen completo',q:'Fitball',f:'fitplancha',v:'2yenA3JNh5Q',p:['Apoyá los antebrazos en la pelota y estirá las piernas.','Alineá cabeza, espalda, cadera y talones.','Apretá abdomen y glúteos y mantené el tiempo indicado, respirando.'],x:'Dejar caer la cadera o aguantar la respiración.',d:'«C.V. calambre ventral» es un nombre propio de la hoja. Lo interpreté como plancha sobre la pelota. Confirmalo con el profe.'},
+planchatoques:{n:'Plancha alta con toques',m:'Abdomen y hombros',q:'Colchoneta',f:'planchaalta',v:'7o-EHYhFcl8',p:['Ponete en plancha con los brazos estirados y los pies separados.','Levantá una mano y tocá el hombro contrario.','Apoyala y repetí con la otra.','Que la cadera quede quieta todo el tiempo.'],x:'Balancear la cadera. Abrí más los pies para estabilizarte.'},
+lateral:{n:'Plancha lateral',m:'Oblicuos y cadera',q:'Colchoneta',f:'lateral',v:'45t3tTcRcKE',p:['De costado, apoyá el antebrazo con el codo debajo del hombro.','Levantá la cadera hasta quedar en línea recta.','Mantené el tiempo indicado y cambiá de lado.'],x:'Dejar caer la cadera o adelantarla.'},
+plancha:{n:'Plancha frontal',m:'Abdomen completo',q:'Colchoneta',f:'plancha',v:'Vlk9Mc6Cgw4',p:['Apoyá los antebrazos con los codos debajo de los hombros.','Estirá las piernas y levantá la cadera.','Apretá abdomen y glúteos, y respirá normal.'],x:'Hundir la cintura o levantar demasiado la cola.'},
+superman:{n:'Superman',m:'Zona lumbar, glúteos y espalda',q:'Colchoneta',f:'superman',v:'DaYR0koIz64',p:['Boca abajo, estirá los brazos adelante.','Levantá brazos, pecho y piernas a la vez, unos centímetros.','Hacé una pausa corta arriba y bajá con control.'],x:'Subir con impulso o mirar hacia adelante tensando el cuello.'},
+supermanalt:{n:'Superman alternado',m:'Zona lumbar, glúteos y hombros',q:'Colchoneta',f:'supermanalt',v:'DE92ODZS9gs',p:['Boca abajo con los brazos estirados adelante.','Levantá un brazo y la pierna contraria.','Bajá y repetí con el otro lado.'],x:'Girar la cadera para subir más la pierna.'},
+bicho:{n:'Bicho muerto',m:'Abdomen profundo',q:'Colchoneta',f:'bicho',v:'XkTtXA3-IqU',p:['Boca arriba, brazos al techo y rodillas a 90°.','Pegá la zona lumbar al piso.','Bajá un brazo hacia atrás y estirá la pierna contraria.','Volvé y cambiá de lado.'],x:'Despegar la cintura del piso. Si pasa, bajá menos.'},
+pressplano:{t:1,n:'Press de pecho plano con barra',m:'Pecho, tríceps y hombro',q:'Banco plano y barra',f:'pressbanco',v:'fqsTgdTPRQU',p:['Acostate con los pies firmes y los omóplatos juntos.','Bajá la barra controlada hasta la mitad del pecho.','Empujá hasta estirar los brazos sin despegar la espalda alta.'],x:'Abrir los codos en cruz o rebotar la barra en el pecho.'},
+pressmanc:{t:1,n:'Press de pecho con mancuernas',m:'Pecho, tríceps y hombro',q:'Banco plano y mancuernas',f:'pressbancodb',v:'jWnGhz1f5D4',p:['Acostado, sostené las mancuernas arriba del pecho.','Bajá hasta que los codos pasen apenas la línea del banco.','Subí juntando las mancuernas sin golpearlas.'],x:'Bajar de golpe o dejar las muñecas dobladas.'},
+fondos:{t:1,n:'Fondos entre bancos',m:'Tríceps, pecho y hombro',q:'Dos bancos',f:'fondos',v:'bR9d6yRH3iA',p:['Apoyá las manos en un banco y los talones en el otro.','Bajá doblando los codos hacia atrás, con la cola cerca del banco.','Llegá hasta unos 90° y empujá hasta arriba.'],x:'Bajar de más o alejar el cuerpo del banco: carga el hombro.'},
+lagcerrada:{t:1,n:'Lagartijas cerradas',m:'Tríceps y pecho',q:'Colchoneta',f:'lagartija',v:'F1Lq9LnyvVc',p:['En plancha alta, poné las manos a menos del ancho de hombros.','Bajá con los codos pegados al cuerpo.','Empujá manteniendo el cuerpo en línea.'],x:'Abrir los codos o hundir la cadera.'},
+pressincl:{n:'Press de pecho inclinado con barra',m:'Parte alta del pecho, hombro y tríceps',q:'Banco inclinado y barra',f:'inclinado',v:'7Bz_S3mwlTg',p:['Poné el banco a unos 30°.','Bajá la barra a la parte alta del pecho.','Empujá hacia arriba sin despegar la espalda.'],x:'Inclinar demasiado el banco: pasa a ser un press de hombro.'},
+pressinclmanc:{n:'Press inclinado con mancuernas',m:'Parte alta del pecho, hombro y tríceps',q:'Banco inclinado y mancuernas',f:'inclinadodb',v:'DT8AmFY7lEQ',p:['Con el banco inclinado, llevá las mancuernas a los hombros.','Empujá hacia arriba hasta casi estirar los brazos.','Bajá lento hasta sentir estirado el pecho.'],x:'Arquear la cintura para empujar.'},
+trasnuca:{n:'Tríceps con disco tras nuca',m:'Tríceps',q:'Disco',f:'trasnuca',v:'dlp3tVkBF1U',p:['De pie o sentado, sostené el disco con las dos manos arriba de la cabeza.','Doblá los codos y bajalo por detrás de la nuca.','Estirá los brazos sin mover los codos de lugar.'],x:'Abrir los codos o arquear la cintura.'},
+apertura:{n:'Aperturas con mancuernas',m:'Pecho',q:'Banco plano y mancuernas',f:'apertura',v:'OrlXQdNwNwM',p:['Acostado, mancuernas arriba del pecho con los codos apenas doblados.','Abrí los brazos en arco hasta la altura del pecho.','Cerrá como si abrazaras un árbol.'],x:'Estirar del todo los codos o usar demasiado peso.'},
+aperturatrx:{n:'Aperturas en TRX',m:'Pecho y abdomen',q:'TRX',f:'trxabre',v:'VeiB4nfSpeQ',p:['De espaldas al anclaje, inclinate adelante con los brazos estirados.','Abrí los brazos en cruz mientras el cuerpo baja.','Cerralos para volver, con el cuerpo en línea.'],x:'Quebrar la cadera. Para hacerlo más fácil, parate más derecho.'},
+militar:{n:'Press militar con barra',m:'Hombros y tríceps',q:'Barra',f:'militar',v:'xM2FGQuhZAY',p:['De pie, barra a la altura de las clavículas.','Apretá abdomen y glúteos.','Empujá la barra hacia arriba pasando cerca de la cara.','Bajá con control al punto de partida.'],x:'Arquear la espalda para terminar la repetición.'},
+pressbosu:{n:'Press de hombros con mancuernas en bosu',m:'Hombros, abdomen y equilibrio',q:'Mancuernas y bosu',f:'pressbosu',v:'G2pUoaYnaZE',p:['Subite al bosu con los pies separados y las rodillas flojas.','Llevá las mancuernas a la altura de los hombros.','Empujá hacia arriba sin perder el equilibrio y bajá lento.'],x:'Usar el mismo peso que en el piso. Bajá la carga.'},
+pullover:{n:'Pull over con mancuerna',m:'Dorsales y pecho',q:'Banco y mancuerna',f:'pullover',v:'jQjWlIwG4sI',p:['Acostado, sostené una mancuerna con las dos manos sobre el pecho.','Llevala hacia atrás de la cabeza con los codos apenas doblados.','Volvé arriba cuando sientas el estiramiento.'],x:'Levantar la cintura del banco para bajar más.'},
+vuelos:{n:'Vuelos laterales',m:'Hombro lateral',q:'Mancuernas',f:'vuelos',v:'hgLpdwMtEEs',p:['De pie, mancuernas al costado del cuerpo.','Subí los brazos hacia los lados hasta la altura de los hombros.','Bajá lento, sin dejar caer el peso.'],x:'Balancear el cuerpo o subir los hombros a las orejas.'},
+menton:{t:1,n:'Remo al mentón',m:'Hombros y trapecio',q:'Barra',f:'menton',v:'yeEpuAVwPaU',p:['Agarrá la barra al ancho de hombros, delante de los muslos.','Subila pegada al cuerpo, guiando con los codos.','Llegá hasta la altura del pecho y bajá con control.'],x:'Agarre muy cerrado o subir los codos por arriba del hombro.'},
+trxremo:{n:'Remo en TRX',m:'Espalda y bíceps',q:'TRX',f:'trxremo',v:'8JpbSPIIk9g',p:['Agarrá las manijas e inclinate hacia atrás con el cuerpo en línea.','Tirá llevando los codos hacia atrás, pegados al cuerpo.','Juntá los omóplatos y volvé despacio.'],x:'Quebrar la cadera o subir los hombros.'},
+domprono:{n:'Dominadas pronas',m:'Dorsales y bíceps',q:'Barra fija',f:'dominada',v:'ZZbQ8x9BW4U',p:['Colgate con las palmas mirando hacia adelante.','Bajá los hombros y tirá llevando los codos hacia abajo.','Subí hasta pasar el mentón y bajá con control.'],x:'Balancearse o no bajar del todo. Si no salen, usá banda de ayuda.'},
+domsupino:{n:'Dominadas supinas',m:'Dorsales y bíceps',q:'Barra fija',f:'dominada',v:'SG_gvhrRokw',p:['Colgate con las palmas mirando hacia vos, al ancho de hombros.','Tirá con los codos hacia abajo y adelante del cuerpo.','Pasá el mentón y bajá lento.'],x:'Encorvar los hombros arriba.'},
+domparalelo:{n:'Dominadas con agarre paralelo',m:'Dorsales, bíceps y antebrazo',q:'Barra con agarre paralelo',f:'dominada',v:'bopiqkzI12U',p:['Agarrá las manijas con las palmas enfrentadas.','Tirá llevando el pecho hacia las manos.','Bajá con control hasta estirar los brazos.'],x:'Cortar el recorrido abajo.'},
+curl:{n:'Curl de bíceps con mancuernas',m:'Bíceps',q:'Mancuernas',f:'curl',v:'rqy0oxx__sU',p:['De pie, mancuernas con las palmas hacia adelante.','Doblá los codos sin separarlos del cuerpo.','Apretá arriba y bajá lento.'],x:'Balancear la espalda para subir el peso.'},
+martillo:{t:1,n:'Bíceps martillo',m:'Bíceps y antebrazo',q:'Mancuernas',f:'curl',v:'yjP-_KkLwys',p:['Agarrá las mancuernas con las palmas enfrentadas.','Subí sin girar la muñeca.','Bajá con control.'],x:'Adelantar los codos.'},
+remobarra:{n:'Remo parado con barra',m:'Espalda y bíceps',q:'Barra',f:'remobarra',v:'3uiWjik2yEQ',p:['Incliná el tronco con la espalda derecha y las rodillas flojas.','Llevá la barra hacia el ombligo, con los codos atrás.','Bajá lento hasta estirar los brazos.'],x:'Redondear la espalda o levantar el tronco en cada repetición.'},
+serrucho:{n:'Remo serrucho',m:'Dorsales y bíceps',q:'Mancuerna y banco',f:'serrucho',v:'6sP06AxKAzU',p:['Apoyá una mano y la rodilla en el banco.','Llevá la mancuerna hacia la cadera, con el codo pegado.','Bajá estirando el brazo sin girar el tronco.','Completá las repeticiones y cambiá de lado.'],x:'Rotar la espalda para ayudarse.'},
+pajaros:{n:'Vuelos dorsales',m:'Hombro posterior y espalda alta',q:'Mancuernas',f:'pajaros',v:'24z3h_bZ7Zo',p:['Incliná el tronco con la espalda derecha.','Abrí los brazos hacia los lados con los codos apenas doblados.','Juntá los omóplatos y bajá lento.'],x:'Usar impulso o demasiado peso.'},
+trxt:{n:'Apertura en T en TRX',m:'Hombro posterior y espalda alta',q:'TRX',f:'trxt',v:'eCu-wLNpdkk',p:['Inclinate hacia atrás con los brazos estirados adelante.','Abrí los brazos en T: el cuerpo sube mientras abrís.','Volvé despacio a la posición inicial.'],x:'Doblar los codos y convertirlo en un remo.'},
+remobanda:{n:'Remo horizontal con mega banda',m:'Espalda y bíceps',q:'Mega banda',f:'remobanda',v:'KmpDowjBY2A',p:['Sentado, piernas estiradas y banda enganchada adelante.','Con la espalda derecha, llevá las manos al abdomen.','Volvé sin que la banda te tire los hombros.'],x:'Tirarse hacia atrás con el tronco.'},
+remoinv:{n:'Remo invertido',m:'Espalda, bíceps y abdomen',q:'Barra baja',f:'remoinv',v:'GUJ8lC8aA7w',p:['Colgate debajo de la barra con el cuerpo en línea.','Tirá llevando el pecho hacia la barra.','Bajá con control hasta estirar los brazos.'],x:'Dejar caer la cadera.'},
+curlbarra:{n:'Bíceps con barra',m:'Bíceps',q:'Barra',f:'curlbarra',v:'PY9QylAMtyE',p:['De pie, agarrá la barra al ancho de hombros.','Subila sin despegar los codos del cuerpo.','Bajá lento hasta estirar los brazos.'],x:'Echar el cuerpo hacia atrás.'},
+gato:{n:'Lomo de gato',m:'Toda la columna',q:'Colchoneta',f:'gato',v:'phzYLMOBxjc',p:['En cuatro apoyos, manos debajo de los hombros.','Soltá el aire y redondeá la espalda hacia el techo.','Tomá aire y hundí la espalda levantando la mirada.'],x:'Mover solo el cuello. Tiene que moverse toda la espalda.'},
+ranas:{n:'Rana con rotación de tórax',m:'Cadera, tobillos y espalda alta',q:'Sin material',f:'ranas',v:'enThal66tUs',p:['Bajá a una sentadilla profunda con los talones apoyados.','Apoyá una mano en el piso, por dentro del pie.','Llevá el otro brazo al techo y seguilo con la mirada.','Cambiá de lado sin levantarte.'],x:'Despegar los talones o cerrar las rodillas.'},
+tobillo:{n:'Dorsiflexión de tobillo',m:'Tobillo y pantorrilla',q:'Pared',f:'tobillo',v:'DkKpTBlx-ME',p:['Poné un pie adelante, cerca de la pared.','Llevá la rodilla hacia la pared sin despegar el talón.','Volvé y repetí. Después cambiá de pie.'],x:'Levantar el talón o meter la rodilla hacia adentro.'},
+aductor:{n:'Aductores semiarrodillado',m:'Aductores',q:'Colchoneta',f:'aductor',v:'AvvRaNQbblU',p:['En cuatro apoyos, estirá una pierna hacia el costado.','Con la espalda derecha, llevá la cadera hacia atrás.','Hacé una pausa al sentir el estiramiento y volvé.'],x:'Redondear la espalda al ir hacia atrás.'},
+crunch:{t:3,n:'Abdominales cortos',m:'Abdomen',q:'Colchoneta',f:'crunch',v:'DbIGb2cQGHw',p:['Boca arriba con las rodillas dobladas.','Despegá los omóplatos soltando el aire.','Bajá lento sin apoyar del todo la cabeza.'],x:'Tirar del cuello con las manos.'},
+twist:{t:1,n:'Twist con disco',m:'Oblicuos',q:'Disco',f:'twist',v:'GaS6v-9Rs2k',p:['Sentado, tronco inclinado atrás y espalda derecha.','Sostené el disco con las dos manos.','Girá el tronco y llevá el disco a un lado y al otro.'],x:'Mover solo los brazos sin girar el pecho.'},
+escuadra:{n:'Isométrico a un pie',m:'Glúteo, isquios y abdomen',q:'Colchoneta',f:'puente1',v:'Mege8_sbT6M',p:['Boca arriba, apoyá un pie y estirá la otra pierna.','Subí la cadera hasta alinear tronco y muslo.','Mantené el tiempo indicado y cambiá de pie.'],x:'Dejar caer la cadera del lado de la pierna estirada.',d:'La hoja dice «isométrico escuadra 1 pie». Lo interpreté como puente a una pierna. Confirmalo con el profe.'},
+isolumbar:{n:'Isométrico lumbar',m:'Zona lumbar y glúteos',q:'Banco romano o colchoneta',f:'lumbar',v:'rqrH1SuNLbg',p:['Acomodá la cadera en el borde del banco y trabá los pies.','Subí el tronco hasta quedar en línea con las piernas.','Mantené la posición apretando glúteos.'],x:'Pasarse de la línea y arquear la espalda.'},
+vallas:{n:'Frecuencia en vallas',m:'Coordinación y velocidad de pies',q:'Vallas bajas',f:'vallas',v:'w3VtH2HRUks',p:['Poné las vallas en fila, a un paso corto de distancia.','Pasalas con las rodillas altas y apoyos rápidos.','Apoyá la punta del pie y acompañá con los brazos.'],x:'Pisar con todo el pie o mirar el piso.'},
+carioca:{t:3,n:'Carnavalito',m:'Coordinación y cadera',q:'Espacio libre',f:'carioca',v:'CEYAefegfVo',p:['Desplazate de costado con los brazos abiertos.','Cruzá una pierna por delante y la siguiente vez por detrás.','Girá la cadera y dejá los hombros mirando al frente.'],x:'Girar todo el cuerpo en lugar de la cadera.',d:'Lo tomé como el paso cruzado lateral, también llamado carioca. Confirmalo con el profe.'},
+carioca2:{n:'Carnavalito a dos apoyos',m:'Coordinación y cadera',q:'Escalera o espacio libre',f:'carioca',v:'YwLa7igzt6U',p:['Hacé el mismo paso cruzado lateral del carnavalito.','Marcá dos apoyos rápidos antes de cada cruce.','Mantené los hombros al frente y la punta del pie activa.'],x:'Perder el ritmo por ir demasiado rápido.',d:'Lo tomé como carioca marcando dos apoyos por espacio. Confirmalo con el profe.'},
+recobro:{t:3,n:'Recobro marcando talón',m:'Isquios y técnica de carrera',q:'Espacio libre',f:'recobro',v:'OdoXnT4szpA',p:['Trotá en el lugar o avanzando.','Llevá el talón hacia el glúteo, rápido.','Bajá el pie debajo del cuerpo y cambiá de pierna.'],x:'Inclinar el tronco hacia adelante.'},
+patapalo:{n:'Pata de palo',m:'Isquios, glúteos y tobillo',q:'Espacio libre',f:'patapalo',v:'NWL6Oo8VheA',p:['Avanzá con las piernas casi estiradas y la punta del pie arriba.','Llevá el pie hacia abajo y atrás, como raspando el piso.','Usá apoyos cortos y rebotados, con el tronco derecho.'],x:'Tirarse para atrás o doblar las rodillas.',d:'Lo tomé como carrera con piernas rectas. Confirmalo con el profe.'},
+slam:{n:'Slam con balón medicinal',m:'Dorsales, abdomen y hombros',q:'Balón medicinal',f:'slam',v:'QxYhFwMd1Ks',p:['Llevá el balón arriba de la cabeza, estirándote.','Tiralo contra el piso con toda la fuerza, bajando la cadera.','Agarralo y volvé a empezar.'],x:'Doblar solo la espalda sin usar las piernas.',d:'La hoja agrega «lanzamiento vertical». El slam va contra el piso; si el profe lo quiere hacia arriba, es otro ejercicio. Confirmalo.'},
+medvert:{n:'Lanzamiento vertical de balón medicinal',m:'Piernas, glúteos y hombros',q:'Balón medicinal',f:'medvert',v:'n_fE-6Xv2bM',p:['Balón al pecho, bajá a media sentadilla.','Extendé piernas y brazos a la vez y lanzá hacia arriba.','Dejá que el balón caiga al piso antes de agarrarlo.'],x:'Empujar solo con los brazos.'},
+medlat:{n:'Lanzamiento lateral de balón medicinal',m:'Oblicuos y cadera',q:'Balón medicinal y pared',f:'medlat',v:'o9BC7lgN1bo',p:['Parate de costado a la pared con las rodillas flojas.','Cargá el balón hacia la cadera de atrás.','Girá cadera y tronco y lanzá contra la pared.','Hacé todas y cambiá de lado.'],x:'Lanzar con los brazos sin girar la cadera.'},
+envion:{t:1,n:'Envión en tijera',m:'Cuerpo completo: piernas y hombros',q:'Barra olímpica',f:'envion',v:'2GPA-cjUFnA',p:['Barra apoyada en los hombros, codos adelante.','Hacé una flexión corta de rodillas y empujá fuerte.','Caé en tijera con los brazos ya estirados.','Juntá primero el pie de adelante y después el de atrás.'],x:'Empujar con los brazos antes de extender las piernas.',d:'Es un ejercicio técnico: aprendelo con poco peso y con el profe presente.'},
+enviondb:{n:'Envión con tijera alternada',m:'Cuerpo completo: piernas y hombros',q:'Barra o mancuernas livianas',f:'envion',v:'KpE5v62Qnbk',p:['Llevá el peso a los hombros.','Flexión corta de rodillas y empujá hacia arriba.','Caé en tijera y volvé al centro.','Cambiá la pierna de adelante en cada repetición.'],x:'Perder la técnica por el apuro del tiempo. Usá peso liviano.'},
+cargada:{n:'Cargadas',m:'Cuerpo completo: piernas, glúteos y espalda',q:'Barra',f:'cargada',v:'YG8M_-11C2A',p:['Barra pegada a las canillas, espalda derecha.','Subila con las piernas y, al pasar las rodillas, extendé fuerte la cadera.','Metete debajo y recibila en los hombros con los codos adelante.'],x:'Tirar con los brazos antes de extender la cadera.',d:'Es un ejercicio técnico: aprendelo con poco peso y con el profe presente.'},
+jalontijera:{t:1,n:'Jalón con mega banda y tijeras alternadas',m:'Piernas, glúteos y espalda',q:'Mega banda',f:'jalontijera',v:'DOMDG212LiU',p:['Enganchá la banda adelante, a la altura del pecho.','En tijera, con los brazos estirados, tomá la banda.','Saltá cambiando de pierna y tirá de la banda a la vez.','Caé suave, con el tronco derecho.'],x:'Caer con la rodilla hacia adentro.'},
+salida:{n:'Salida frontal',m:'Aceleración',q:'Espacio libre y conos',f:'salida',v:'w4kDDcCjCto',p:['Posición de salida, un pie adelante y el tronco inclinado.','Empujá el piso con fuerza en los primeros pasos.','Subí el tronco de a poco y acelerá hasta la marca.'],x:'Enderezarse en el primer paso.'},
+giro:{t:3,n:'Giro de 180° y salida frontal',m:'Aceleración y cambio de dirección',q:'Espacio libre y conos',f:'giro',v:'J1F3McHichc',p:['Parate de espaldas a la dirección de carrera.','Girá rápido 180°, bajando la cadera.','Salí acelerando hasta la marca.'],x:'Girar parado derecho y perder tiempo.'},
+salidalat:{t:3,n:'Salida lateral',m:'Aceleración y cadera',q:'Espacio libre y conos',f:'salidalat',v:'1sbf6JS5GMw',p:['Parate de costado a la dirección de carrera.','Empujá con la pierna de afuera y cruzá el primer paso.','Acelerá hasta la marca. Repetí con el otro perfil.'],x:'Dar el primer paso hacia atrás.'},
+salidares:{t:3,n:'Salidas resistidas frontales y laterales',m:'Aceleración, glúteos y piernas',q:'Banda elástica y compañero o anclaje',f:'salidares',v:'kW3mLx54b5M',p:['Poné la banda en la cintura, con alguien sosteniendo atrás.','Salí empujando fuerte, con el tronco inclinado.','Hacelo de frente y después de costado.'],x:'Dejar que la banda te enderece.'},
+escalera:{n:'Frecuencia en escalera',m:'Coordinación y velocidad de pies',q:'Escalera de coordinación',f:'escalera',v:'6Rku0OK6Zpk',p:['Entrá de frente y marcá dos apoyos en cada espacio.','Usá la punta del pie y apoyos cortos.','Acompañá con los brazos.'],x:'Mirar los pies o pisar la escalera.'},
+rodtalon:{t:1,n:'4 y 4: rodilla y talón',m:'Coordinación y técnica de carrera',q:'Espacio libre',f:'rodtalon',v:'dulREzKvEb4',p:['Hacé cuatro apoyos subiendo las rodillas adelante.','Seguí con cuatro llevando el talón al glúteo.','Alterná sin cortar el ritmo.'],x:'Frenar en cada cambio.',d:'Lo tomé como cuatro rodillas altas y cuatro talones, alternando. Confirmalo con el profe.'},
+pogo:{n:'Pop: saltos de tobillo',m:'Pantorrillas y tobillos',q:'Sin material',f:'pogo',v:'j0nl5dWuqN4',p:['De pie, rodillas casi estiradas.','Rebotá usando solo los tobillos.','Tocá el piso el menor tiempo posible.'],x:'Doblar mucho las rodillas o apoyar los talones.',d:'La hoja dice solo «POP». Lo interpreté como saltos cortos de tobillo (pogo). Confirmalo con el profe.'},
+profundo:{t:3,n:'Salto profundo y reactivo a cajón a un pie',m:'Piernas y potencia',q:'Dos cajones',f:'profundo',v:'ABpSEjemluU',p:['Dejate caer del primer cajón, sin saltar.','Apenas tocás el piso, saltá hacia el segundo cajón.','Caé en un solo pie y quedate quieto un instante.'],x:'Quedarse mucho tiempo en el piso o caer con la rodilla hacia adentro.',d:'El video es del salto profundo a cajón en general. La hoja pide «unipodal»: preguntale al profe si el apoyo es a un pie en todo el salto.'},
+pliobaja:{n:'Pliometría baja frontal y lateral',m:'Pantorrillas y piernas',q:'Vallas bajas o conos',f:'pliobaja',v:'w2L-Hzl55K8',p:['Hacé saltos cortos hacia adelante sobre las vallas.','Después repetí de costado.','Buscá apoyos rápidos y silenciosos.'],x:'Caer pesado sobre los talones.'},
+dropjump:{n:'Drop jump',m:'Piernas y potencia',q:'Cajón',f:'dropjump',v:'LrZuW-sJPBo',p:['Parate en el borde del cajón y dejate caer.','Tocá el piso con los dos pies.','Saltá enseguida lo más alto posible y caé suave.'],x:'Hundirse en la caída: el contacto tiene que ser corto.'},
+arranquedb:{t:3,n:'Arranque unilateral',m:'Cuerpo completo: piernas, espalda y hombro',q:'Mancuerna',f:'arranquedb',v:'JX_jm0rS_aE',p:['Mancuerna entre los pies, espalda derecha.','Extendé piernas y cadera con fuerza, subiéndola pegada al cuerpo.','Recibila arriba con el brazo estirado.','Bajá con control y completá cada lado.'],x:'Levantarla solo con el hombro.'},
+estocada:{n:'Flexión de cadera y apertura lateral',m:'Glúteos, flexores de cadera y aductores',q:'Colchoneta',f:'estocadalat',v:'16rc1S0rQfA',p:['Primero, sentado en 90/90, inclinate sobre la pierna de adelante para estirar el glúteo.','Después, en media rodilla, abrí la pierna hacia el costado.','Llevá el peso hacia ese lado y volvé.'],x:'Redondear la espalda al inclinarse.',d:'En la hoja son dos fotos: estiramiento de glúteo sentado y apertura lateral en media rodilla. El dibujo muestra la apertura.'},
+pasorot:{n:'Paso al frente con rotación',m:'Cadera, isquios y espalda alta',q:'Colchoneta',f:'pasorot',v:'GVXKcSVcpO0',p:['Dá un paso largo al frente y apoyá las manos en el piso.','Llevá un brazo al techo girando el pecho.','Seguí la mano con la mirada, bajá y cambiá.'],x:'Dejar caer la rodilla de atrás o girar la cadera.'},
+planchaabre:{n:'Plancha frontal con apertura',m:'Abdomen y cadera',q:'Colchoneta',f:'planchaabre',v:'XQgYbMk6S2Q',p:['En plancha sobre los antebrazos, pies juntos.','Abrí y cerrá las piernas sin mover la cadera.','Respirá de forma pareja.'],x:'Subir y bajar la cola en cada apertura.'},
+lateralrot:{n:'Plancha lateral con rotación',m:'Oblicuos y hombro',q:'Colchoneta',f:'lateralrot',v:'yaiF53lSVHI',p:['En plancha lateral, estirá el brazo libre hacia el techo.','Pasalo por debajo del cuerpo girando el tronco.','Volvé a abrir. Completá y cambiá de lado.'],x:'Dejar caer la cadera al girar.'},
+bisagra:{n:'Bisagras alternadas',m:'Abdomen',q:'Colchoneta',f:'bisagra',v:'sUVyBDvqv0M',p:['Boca arriba, brazos estirados atrás.','Subí el tronco y una pierna, y tocá el pie con las manos.','Bajá con control y cambiá de pierna.'],x:'Subir con un tirón del cuello.'},
+arranquecajon:{n:'Arranque desde cajón',m:'Cuerpo completo: piernas, espalda y hombros',q:'Barra y cajón',f:'arranquecajon',v:'hWLOXxFDz9o',p:['Poné la barra elevada sobre los cajones, con agarre ancho.','Con la espalda derecha, extendé piernas y cadera con fuerza.','Subí la barra pegada al cuerpo y recibila arriba con los brazos estirados.'],x:'Alejar la barra del cuerpo.',d:'La hoja dice «arranque de peso muerto (cajón)». Lo interpreté como arranque desde cajones. Es técnico: confirmalo y aprendelo con el profe.'},
+saltolatmed:{t:3,n:'Saltos laterales con balón medicinal',m:'Glúteos, aductores y piernas',q:'Balón medicinal',f:'saltolatmed',v:'X5fDvyZ5KDk',p:['Sostené el balón contra el pecho.','Saltá de costado de una pierna a la otra.','Frená, estabilizá y volvé.'],x:'Caer con la rodilla hacia adentro.'},
+codosext:{n:'Elevación de brazos con codos extendidos',m:'Hombros y espalda alta',q:'Pared',f:'pared',v:'sPuvcb40DYM',p:['Parate derecho con los brazos estirados adelante.','Subilos hasta la altura máxima sin arquear la cintura.','Bajá despacio.'],x:'Compensar arqueando la espalda.',d:'La hoja dice «flexión codos extendidos» dentro de movilidad. Lo interpreté como elevación de hombros. Confirmalo con el profe.'},
+codosflex:{n:'Elevación de brazos con codos flexionados',m:'Hombros y omóplatos',q:'Pared',f:'paredsube',v:'gr3i4mU5kBc',p:['Apoyá antebrazos y manos en la pared, codos a 90°.','Deslizá hacia arriba manteniendo el contacto.','Bajá despacio hasta los 90°.'],x:'Subir los hombros a las orejas.',d:'La hoja dice «flexión de codos flexionados». Lo interpreté como deslizamiento en pared. Confirmalo con el profe.'},
+paloma:{t:1,n:'Pigeon (paloma)',m:'Glúteo y piriforme',q:'Colchoneta',f:'paloma',v:'WekaWL-7PZg',p:['Llevá una pierna doblada adelante y estirá la otra atrás.','Con la espalda larga, inclinate hacia adelante.','Respirá, volvé y cambiá de lado.'],x:'Caerse hacia un costado o forzar la rodilla.'},
+arrastrekb:{n:'Puente ventral con pesa cruzada',m:'Abdomen y hombros',q:'Pesa rusa',f:'arrastrekb',v:'uWn2uvYl-lY',p:['En plancha alta, con la pesa a un costado.','Con la mano contraria, arrastrala por debajo del cuerpo.','Apoyá, cambiá de mano y volvé.'],x:'Girar la cadera al arrastrar. Abrí más los pies.'},
+lateraldb:{n:'Puente lateral con arranque de mancuerna',m:'Oblicuos y hombro',q:'Mancuerna liviana',f:'lateraldb',v:'TmNoIBDfsYo',p:['En plancha lateral, mancuerna delante del cuerpo.','Subila hacia el techo hasta estirar el brazo.','Bajá con control. Completá y cambiá de lado.'],x:'Perder la línea del cuerpo por usar mucho peso.'},
+agrupado:{n:'Abdominales agrupados',m:'Abdomen y flexores de cadera',q:'Colchoneta',f:'agrupado',v:'vb6DC9_NDcE',p:['Boca arriba, brazos atrás y piernas estiradas.','Juntá rodillas y pecho a la vez, abrazando las piernas.','Volvé a estirarte sin apoyar del todo los talones.'],x:'Dejarse caer en la bajada.'},
+pasolat:{n:'Paso lateral con mini banda',m:'Glúteo medio',q:'Mini banda',f:'pasolat',v:'YHOCvSx8itM',p:['Poné la banda arriba de las rodillas o en los tobillos.','En media sentadilla, dá un paso al costado.','Acercá el otro pie sin perder la tensión.'],x:'Juntar los pies del todo o meter las rodillas.'},
+bound:{t:1,n:'Bound con estabilidad',m:'Glúteos y equilibrio',q:'Espacio libre',f:'bound',v:'4nTDP0G3nhc',p:['Parado en una pierna, saltá hacia el costado.','Caé sobre la otra pierna, con la rodilla floja.','Quedate quieto dos segundos antes de volver.'],x:'Apurar el salto sin estabilizar.'},
+stepcoord:{t:1,n:'Coordinación en step',m:'Coordinación y resistencia',q:'Step',f:'stepfrec',v:'w8sCpXzdNbI',p:['Parate frente al step.','Tocá el borde con una punta y cambiá rápido de pie.','Mantené el ritmo con los brazos.'],x:'Pisar fuerte o mirar el step.',d:'La hoja no dice qué secuencia usar. Puse el cambio de pies, que es la básica. Confirmalo con el profe.'},
+cajon:{t:3,n:'Saltos verticales al cajón con dos pies',m:'Piernas y potencia',q:'Cajón',f:'cajon',v:'bbFEYR3i8JU',p:['Parate a un paso del cajón y bajá la cadera.','Saltá con ayuda de los brazos.','Caé con todo el pie apoyado y bajá caminando.'],x:'Elegir un cajón muy alto y caer encogido.'},
+medpull:{n:'Lanzamiento de balón desde pull over',m:'Abdomen y dorsales',q:'Balón medicinal',f:'medpull',v:'FTuklsuhwDc',p:['Boca arriba, rodillas dobladas, balón atrás de la cabeza.','Subí el tronco y lanzá el balón adelante, a la pared o a un compañero.','Recibilo y bajá con control.'],x:'Lanzar solo con los brazos.'},
+curlalt:{t:1,n:'Bíceps alternados con mancuernas',m:'Bíceps',q:'Mancuernas',f:'curlalt',v:'iixND1P2lik',p:['De pie, una mancuerna en cada mano.','Subí una mientras la otra queda abajo.','Alterná sin balancear el cuerpo.'],x:'Usar la espalda para acelerar.'},
+bici:{n:'Bici intermitente 15 x 15',m:'Resistencia',q:'Bicicleta fija',f:'bici',v:'Rh8VswzWDow',p:['Pedaleá fuerte durante 15 segundos.','Bajá a ritmo suave los 15 segundos siguientes.','Repetí hasta completar los 8 minutos.'],x:'Salir al máximo en las primeras y no llegar al final.',d:'El video muestra cómo se hacen los intervalos en la bici. Los tiempos son los de la hoja: 15 segundos fuerte y 15 suave.'},
+hombrofms:{n:'Movilidad de hombro F.M.S.',m:'Hombros y espalda alta',q:'Sin material',f:'hombrofms',v:'EKiTmkgEFH4',p:['Cerrá los puños.','Llevá una mano por arriba del hombro y la otra por abajo, detrás de la espalda.','Acercalas sin forzar, volvé y cambiá.'],x:'Arquear la cintura para que las manos se acerquen.',d:'El video muestra este gesto como prueba de movilidad. Acá se repite como ejercicio.'},
+psoas:{n:'De psoas a isquio',m:'Flexores de cadera e isquios',q:'Colchoneta',f:'psoas',v:'dQcU_njLkOs',p:['En media rodilla, llevá la cadera hacia adelante.','Después andá hacia atrás estirando la pierna de adelante.','Apoyá el talón, con la punta del pie arriba.','Pasá de una posición a la otra sin apuro.'],x:'Arquear la cintura al ir adelante.'},
+palomabarra:{n:'Paloma en barra',m:'Glúteo y piriforme',q:'Barra o cajón a la altura de la cadera',f:'palomabarra',v:'UrBAdKjH2nE',p:['Apoyá la canilla de una pierna cruzada sobre la barra.','Con la espalda derecha, inclinate hacia adelante.','Hacé una pausa, volvé y cambiá.'],x:'Dejar que la rodilla quede en el aire y torcida.'},
+rollout:{n:'Roll out en fitball',m:'Abdomen completo',q:'Fitball',f:'rollout',v:'XYi3eE5m8Aw',p:['Arrodillado, apoyá las manos o antebrazos en la pelota.','Rodala hacia adelante con el abdomen apretado.','Volvé antes de que la cintura se arquee.'],x:'Ir más lejos de lo que aguanta el abdomen.'},
+pallof:{n:'Lift Pallof',m:'Abdomen y oblicuos',q:'Banda o polea',f:'pallof',v:'ZNKT-4HCPxg',p:['De costado al anclaje, agarrá la banda contra el pecho.','Estirá los brazos al frente sin dejar que te gire.','Subí los brazos por encima de la cabeza, bajá y volvé al pecho.'],x:'Dejar que la banda gire el tronco.'},
+pliostep:{n:'Frecuencia con pliometría baja en step',m:'Pantorrillas y coordinación',q:'Step',f:'stepfrec',v:'w4d1QySnQhw',p:['Parate frente al step.','Subí y bajá con saltos cortos y rápidos.','Caé en la punta del pie, con las rodillas flojas.'],x:'Caer pesado o con los talones.'},
+drills:{n:'Drills con mini banda',m:'Glúteos y cadera',q:'Mini banda',f:'pasolat',v:'1z0v3suOhOQ',p:['Banda arriba de las rodillas, en media sentadilla.','Caminá en diagonal hacia adelante y hacia atrás.','Mantené la tensión en todo momento.'],x:'Dejar que la banda cierre las rodillas.',d:'La hoja no dice qué drills. Puse la caminata en diagonal (monster walk). Confirmalo con el profe.'},
+angelitos:{t:3,n:'Angelitos',m:'Resistencia y cuerpo completo',q:'Sin material',f:'jack',v:'eFsbK8VinKI',p:['De pie, brazos al costado del cuerpo.','Saltá abriendo piernas y subiendo los brazos.','Volvé a cerrar con otro salto, sin parar.'],x:'Caer con las rodillas trabadas.',d:'Lo tomé como saltos de tijera (jumping jacks), por estar en el tabata. Confirmalo con el profe.'},
+frecpasos:{n:'Frecuencia de pasos',m:'Velocidad de pies y resistencia',q:'Sin material',f:'skipping',v:'eT5M1goPDhY',p:['Parate con las rodillas flojas y el peso adelante.','Hacé pasos cortos en el lugar, lo más rápido posible.','Mové los brazos al mismo ritmo.'],x:'Levantar mucho los pies y perder velocidad.'},
+skippingsb:{n:'Skipping alto resistido',m:'Flexores de cadera y resistencia',q:'Superbanda',f:'skippingsb',v:'E_AeXHY_-WQ',p:['Banda en la cintura, sostenida desde atrás.','Corré en el lugar con las rodillas a la altura de la cadera.','Mantené el tronco apenas inclinado.'],x:'Sentarse hacia atrás contra la banda.'},
+lagdespegue:{n:'Lagartijas con despegue',m:'Pecho, tríceps y potencia',q:'Colchoneta',f:'lagdespegue',v:'Y-uF4F3mQIs',p:['Bajá como en una lagartija normal.','Empujá fuerte hasta despegar las manos.','Caé con los codos flojos y seguí.'],x:'Caer con los brazos trabados. Podés hacerlas con rodillas apoyadas.'},
+gluteoaductor:{n:'Glúteo con salida de aductor',m:'Glúteos y aductores',q:'Sin material',f:'estocadalat',v:'nLNqEQ4B6XI',p:['Parate con las piernas bien abiertas.','Llevá el peso hacia un lado, sentándote en esa cadera.','La otra pierna queda estirada. Pasá al otro lado.'],x:'Levantar el talón de la pierna que se dobla.',d:'La hoja no trae foto. Lo interpreté como estocada lateral de movilidad (cossack). Confirmalo con el profe.'},
+carpa:{n:'Carpas',m:'Isquios, pantorrillas y hombros',q:'Colchoneta',f:'carpa',v:'u8eUdDxyAMg',p:['Empezá en plancha con los brazos estirados.','Llevá la cadera hacia arriba y atrás, armando una V invertida.','Acercá los talones al piso y volvé a la plancha.'],x:'Redondear la espalda. Si tira mucho, doblá un poco las rodillas.',d:'Lo tomé como pasar de plancha a V invertida. Confirmalo con el profe.'},
+piernarecta:{n:'Pierna recta',m:'Isquios y cadera',q:'Colchoneta',f:'piernarecta',v:'HOncH3JVzFo',p:['Boca arriba con las dos piernas estiradas.','Subí una sin doblar la rodilla, con la otra pegada al piso.','Bajá con control y cambiá.'],x:'Despegar o doblar la pierna de abajo.',d:'La hoja dice solo «pierna recta». Lo tomé como elevación de pierna boca arriba. Confirmalo con el profe.'},
+tobillocajon:{n:'Movilidad de tobillo en cajón',m:'Tobillo y pantorrilla',q:'Cajón',f:'tobillocajon',v:'d8L6huamTbI',p:['Apoyá un pie entero sobre el cajón.','Llevá la rodilla hacia adelante, por encima de la punta del pie.','Volvé sin despegar el talón y cambiá.'],x:'Levantar el talón para llegar más lejos.'},
+sentadilla:{n:'Sentadilla dinámica sin peso',m:'Piernas y glúteos',q:'Sin material',f:'sentadilla',v:'NGttLyYktTw',p:['Pies al ancho de hombros, puntas apenas abiertas.','Bajá llevando la cadera atrás, con el pecho alto.','Subí empujando con todo el pie, a ritmo continuo.'],x:'Meter las rodillas o despegar los talones.'},
+puente:{t:1,n:'Puente de glúteo',m:'Glúteos e isquios',q:'Colchoneta',f:'puente',v:'OUgsJ8-Vi0E',p:['Boca arriba, rodillas dobladas y pies apoyados.','Subí la cadera apretando los glúteos.','Hacé una pausa arriba y bajá despacio.'],x:'Arquear la cintura en lugar de usar el glúteo.'},
+avion:{n:'Paloma de estabilizadores',m:'Glúteo medio, isquios y equilibrio',q:'Sin material',f:'avion',v:'M15C3HhQpT4',p:['Parate en una pierna con la rodilla apenas floja.','Inclinate adelante mientras la otra pierna va hacia atrás.','Formá una línea recta, hacé una pausa y volvé.'],x:'Abrir la cadera hacia el costado.',d:'Lo tomé como equilibrio en una pierna con el cuerpo en T. Confirmalo con el profe.'},
+caminaatras:{n:'Caminata hacia atrás con mini banda',m:'Glúteos y cuádriceps',q:'Mini banda',f:'caminaatras',v:'7OGUR6Cdf4k',p:['Banda en los tobillos o arriba de las rodillas.','En media sentadilla, caminá hacia atrás con pasos cortos.','Mantené los pies separados y la banda tensa.'],x:'Enderezarse o juntar los pies.',d:'El video muestra la caminata hacia adelante y hacia atrás. La hoja pide solo hacia atrás.'},
+sentbarra:{t:1,n:'Sentadilla con barra',m:'Cuádriceps y glúteos',q:'Barra y soporte',f:'sentbarra',v:'dsCuiccYNGs',p:['Barra apoyada en la espalda alta, no en el cuello.','Tomá aire, apretá el abdomen y bajá con control.','Subí empujando el piso, rodillas hacia afuera.'],x:'Redondear la espalda o meter las rodillas.'},
+pm1:{t:3,n:'Peso muerto a un pie',m:'Isquios, glúteos y equilibrio',q:'Mancuernas o barra',f:'pm1',v:'lI8-igvsnVQ',p:['Parate en una pierna, rodilla apenas floja.','Bajá el peso llevando la otra pierna hacia atrás.','Volvé apretando el glúteo, con la espalda derecha.'],x:'Abrir la cadera o redondear la espalda.'},
+bulgara:{n:'Sentadilla búlgara',m:'Cuádriceps y glúteos',q:'Banco y mancuernas o barra',f:'bulgara',v:'K-6DG1hcHzU',t:3,p:['Apoyá el empeine de atrás en el banco.','Bajá derecho, con el peso en la pierna de adelante.','Subí empujando con todo el pie.'],x:'Pararse muy cerca del banco.'},
+hip:{n:'Hip thrust',m:'Glúteos',q:'Barra y banco',f:'hip',v:'14wE63cK26I',p:['Apoyá los omóplatos en el banco y la barra en la cadera.','Subí la cadera hasta alinear tronco y muslos.','Apretá glúteos arriba y bajá con control.'],x:'Arquear la cintura arriba. Llevá el mentón al pecho.'},
+subida:{n:'Subida al cajón',m:'Cuádriceps y glúteos',q:'Cajón y mancuernas o barra',f:'subida',v:'tLOhKheqPN8',p:['Apoyá todo el pie sobre el cajón.','Subí empujando con esa pierna.','Bajá lento y completá cada lado.'],x:'Impulsarse con el pie de abajo.'},
+pm2:{t:1,n:'Peso muerto con barra a dos pies',m:'Isquios, glúteos y espalda',q:'Barra',f:'pm2',v:'0XL4cZR2Ink',p:['Barra sobre la mitad del pie, espalda derecha.','Apretá el abdomen y empujá el piso.','Subí con la barra pegada a las piernas hasta quedar derecho.','Bajá llevando primero la cadera atrás.'],x:'Redondear la espalda o alejar la barra.'},
+nordico:{n:'Curl nórdico',m:'Isquios',q:'Apoyo para los pies o compañero',f:'nordico',v:'2DIg7IfiLQA',p:['Arrodillado, con los tobillos bien sujetos.','Bajá el cuerpo en línea, lo más lento posible.','Frená con las manos al final y volvé a subir.'],x:'Quebrar la cadera al bajar.'},
+split:{n:'Split con barra',m:'Cuádriceps y glúteos',q:'Barra',f:'split',v:'Ql8tY-0dZ3c',p:['Barra en la espalda alta, un pie adelante y otro atrás.','Bajá derecho hasta que la rodilla de atrás casi toque el piso.','Subí sin mover los pies. Completá y cambiá.'],x:'Pararse en línea recta y perder el equilibrio. Separá los pies.'},
+vallas2:{n:'Frecuencia en vallas a dos apoyos, frontal y lateral',m:'Coordinación y velocidad de pies',q:'Vallas bajas',f:'vallas',v:'w3VtH2HRUks',p:['Marcá dos apoyos rápidos entre valla y valla.','Primero pasalas de frente.','Después de costado, sin cruzar los pies.'],x:'Apoyar el talón o perder la postura.'},
+steplat:{n:'Frecuencia lateral sobre dos step',m:'Coordinación y velocidad de pies',q:'Dos step',f:'steplat',v:'gqyMBTnKx2o',p:['Parate de costado a los step.','Subí y bajá desplazándote de lado, con dos apoyos por nivel.','Al llegar al final, volvé hacia el otro lado.'],x:'Cruzar los pies o mirar hacia abajo.'},
+escin:{n:'Escalerita adentro y afuera con salida',m:'Coordinación y aceleración',q:'Escalera de coordinación',f:'escabre',v:'l2xL1A6p7_Q',p:['Entrá con los dos pies, uno y después el otro.','Salí con los dos pies, uno a cada lado.','Al terminar la escalera, salí acelerando.'],x:'Frenar antes de la salida.'},
+toques:{n:'Toques por espacio en los dos perfiles con salida',m:'Coordinación y aceleración',q:'Escalera de coordinación',f:'escalera',v:'-9WbULJ9Ktw',p:['Parate de costado a la escalera.','Tocá con los pies dentro de cada espacio, avanzando de lado.','Al final, salí acelerando. Repetí con el otro perfil.'],x:'Mirar los pies todo el tiempo.',d:'La hoja no dice cuántos toques. El video es de una variante parecida (Ali shuffle). Confirmalo con el profe.'},
+vallas3:{n:'Frecuencia en vallas a tres apoyos',m:'Coordinación y ritmo',q:'Vallas bajas',f:'vallas1',v:'909t-DpWcSw',p:['Marcá tres apoyos rápidos entre valla y valla.','Así cambia la pierna que pasa primero.','Mantené el tronco alto y los brazos activos.'],x:'Alargar los pasos y perder el ritmo.'},
+latele:{n:'Frecuencia lateral con giro de 90° en L',m:'Coordinación y cambio de dirección',q:'Vallas bajas o conos en L',f:'pasolat2',v:'2xV6XOscA9A',p:['Armá una L con las vallas o conos.','Recorré el primer tramo de costado con pasos rápidos.','Girá 90° en la esquina y hacé el segundo tramo, también de costado.'],x:'Levantarse al girar: mantené la cadera baja.',d:'El video es del desplazamiento lateral sobre vallas. El giro de 90° se agrega en la esquina.'},
+cuadrado:{t:3,n:'Frecuencia en cuadrado con salida',m:'Coordinación y aceleración',q:'Cuatro conos o marcas',f:'cuadrado',v:'HGI5cd_HEGE',p:['Marcá un cuadrado chico en el piso.','Recorré los cuatro lados con apoyos rápidos.','Al terminar, salí acelerando 3 metros.'],x:'Hacer saltos grandes en vez de apoyos cortos.'},
+escabre:{n:'Escalerita abro y cierro con salida',m:'Coordinación y aceleración',q:'Escalera de coordinación',f:'escabre',v:'feUidHeNTrg',p:['Saltá con los dos pies juntos adentro del espacio.','En el siguiente salto, abrí con un pie a cada lado.','Avanzá así y al final salí acelerando 3 metros.'],x:'Caer con los talones.'}
+};
+</script>
+<script>
+/* Las hojas tal cual. Cada renglon: [texto de la hoja, dosis, claves de ejercicio...]. 0 = espacio que la hoja deja entre renglones. */
+const AUTO=['Automasaje','','automasaje'];
+const FMS=[['HOMBRO F.M.S','5-5 reps','hombrofms'],['ROTACIONES TORAX','3-3 reps','rotrezo'],['PSOAS/ ISQUIO','5-5 reps','psoas'],['PALOMA EN BARRA','3-3 reps','palomabarra']];
+const ZM1=[['Puente ventral KB cruzado','5-5 rep','arrastrekb'],['Puente lateral + arranques c/mancuernas','5-5 rep','lateraldb'],['Abd agrupados','10 rep','agrupado']];
+const ZM2=[['CV CALAMBRE VENTRAL FITBALL','15 seg','fitplancha'],['ROLL OUT FITBALL','10 reps','rollout'],['SUPERMAN ALTERNADO','5-5 reps','supermanalt'],['LIFT PALL OF','5-5 reps','pallof']];
+const GA=[['Gluteo + salida aductor','10 rep','gluteoaductor'],['Cadera rotacion inter-exter 90/90','5-5 rep','noventa'],['carpas','10 rep','carpa'],['psoas isquio','5-5 rep','psoas']];
+const MICRO4=[['frecuencia ESCALERA','15 seg','escalera'],['carnavalito 2 APOYOS','5 rep','carioca2'],['4Y4 RODILLA TALON','5-5 rep','rodtalon'],['POP','10 repes','pogo']];
+const MACRO4=[['frecuencia vallas','15 seg','vallas'],['carnavalito','5 rep','carioca'],['recobro (marco talon)','5-5 rep','recobro'],['pata de palo','10 repes','patapalo']];
+const acel=x=>[[`SALIDA FRONTAL ${x}5 METROS`,'2','salida'],[`GIRO 180 + SALIDA FRONTAL ${x}10 METROS`,'2','giro'],[`SALIDA FRONTAL ${x}15 METROS`,'2','salida'],[`SALIDA LATERAL ${x}10 METROS 1X PERFIL`,'2','salidalat']];
+const SB=['SENTADILLAS CON BARRA','3-4 repes','sentbarra'],P1=['PESO MUERTO 1 PIE','3-4 repes','pm1'],BU=['BULGARAS','3-4 repes','bulgara'],HT=['HIP TRUST','3-4 repes','hip'],SC=['SUBIDA AL CAJON','3-4 repes','subida'],P2=['PESO MUERTO BARRA 2 PIES','3-4 repes','pm2'],CN=['CURL NORDICO','3-4 repes','nordico'],SP=['SPLIT CON BARRA','3-4 repes','split'];
+const PLANES=[
+{n:'Fuerza estructural superior',dias:[
+ {id:'estructural-1',t:'Día 1',s:'Empuje',b:[['Bloque 1: Automasaje','5 min',[AUTO]],
+  ['Bloque 2: Movilidad','2 rondas',[['Liberación Dorso-lumbar','5-5 reps','dorsorodar'],['rotaciones de torax','3-3 reps','rotrezo'],['Manguito rotador y serrato (SB)','5-5 reps','manguito'],['Movilidad hombro baston','3-3 reps','baston']]],
+  ['Bloque 3: Zona media','3 rondas',[['C.V calambre ventral en fitball','15 seg','fitplancha'],['Plancha Alta + toques','20 seg','planchatoques'],['Plancha lateral','20 seg','lateral']]],
+  ['Bloque 4: Fuerza estructural tren superior','3 series',[['Press pecho plano / Press mancuernas','10 rep','pressplano','pressmanc'],['fondos entre banco / lagartijas cerradas','10 rep','fondos','lagcerrada'],0,['press pecho inclinado / press inclinado mancuernas','10 rep','pressincl','pressinclmanc'],['Tríceps Disco tras Nuca / fondos entre bancos','10 rep','trasnuca','fondos'],0,['Apertura mancuerna / apertura trx','10 rep','apertura','aperturatrx'],['Press militar barra / press mancuerna (bosu)','10 rep','militar','pressbosu'],0,['Pull over','10 rep','pullover'],['vuelos laterales / remo menton','10 rep','vuelos','menton']]]]},
+ {id:'estructural-2',t:'Día 2',s:'Tracción',b:[['Bloque 1: Automasaje','5 min',[AUTO]],
+  ['Bloque 2: Movilidad','2 rondas',[['Rodilla al pecho','10 rep','rodpecho'],['Cadera rotacion inter-exter 90/90','10 rep','noventa'],['liberación lumbar','10 rep','tijerainv'],['Cruzo pierna-rotacion','10 rep','cruzo'],['rotaciones de torax','10 rep','rotrezo']]],
+  ['Bloque 3: Zona media','3 rondas',[['plancha frontal','20 seg','plancha'],['Superman','15+15 rep','superman'],['Bicho muerto','20 rep','bicho']]],
+  ['Bloque 4: Fuerza estructural tren superior','3 series',[['trx remo','10 rep','trxremo'],['dominadas prono','10 rep','domprono'],0,['dominadas supino / dominadas agarre paralelo','10 rep','domsupino','domparalelo'],['curl biceps mancuernas / biceps martillo','10 rep','curl','martillo'],0,['remo (parado con barra) / serrucho','10 rep','remobarra','serrucho'],['Vuelos dorsales / trx T (abro al subir)','10 rep','pajaros','trxt'],0,['Remo (horizontal) mega banda / remo invertido','10 rep','remobanda','remoinv'],['biceps con barra','10 rep','curlbarra']]]]}]},
+{n:'Fuerza explosiva 1',dias:[
+ {id:'explosiva1-macro',t:'Día 1',s:'Macro dosis',b:[['Bloque 1: Automasajes','5 min',[AUTO]],
+  ['Bloque 2: Movilidad','2 rondas',[['LOMO DE GATO','10 rep','gato'],['RANAS/ ROTACIONES DE TORAX','10 rep','ranas'],['DORSI-FLEXION TOBILLO','10 rep','tobillo'],['ADUCTORES SEMIARRODILLADOS','10 rep','aductor']]],
+  ['Bloque 3: Zona media','3 rondas',[['ABD cortos','15 rep','crunch'],['Twist Disco','15 reps','twist'],['isométrico Escuadra 1 pie','15 seg x pie','escuadra'],['Isométrico Lumbar','15 seg','isolumbar']]],
+  ['Bloque 4: Preparación del movimiento (técnica de carrera)','2 rondas',MACRO4],
+  ['Bloque 5: Fuerza explosiva','3 rondas',[['Slam Medicine (lanzamiento vertical)','4 rep','slam'],['Lanzamientos Medicine (lateral)','4 rep','medlat'],['Enviones tijeras (barra olímpica)','4 rep','envion'],['CARGADAS','4 rep','cargada'],['Jalón Mega banda + tijeras alternado','4 rep','jalontijera']]],
+  ['Bloque 6: Transferencias, aceleraciones','',acel('2X')]]},
+ {id:'explosiva1-micro',t:'Día 2',s:'Micro dosis',b:[['Bloque 1: Automasajes','5 min',[AUTO]],['Bloque 2: Movilidad','2 rondas',[]],['Bloque 3: Zona media','3 rondas',[]],
+  ['Bloque 4: Preparación del movimiento (técnica de carrera)','2 rondas',MICRO4],
+  ['Bloque 5: Fuerza explosiva','2 rondas',[['SALTO PROFUNDO + REACTIVO A CAJON UNIPODAL','3 c/p','profundo'],['PLIO BAJA FRONTAL Y LATERAL','3','pliobaja'],['DROP JUMP','3','dropjump'],['ARRANQUES UNILATERALES','3','arranquedb']]],
+  ['Bloque 6: Transferencias, aceleraciones','',acel('2X')]]}]},
+{n:'Fuerza explosiva 2',dias:[
+ {id:'explosiva2-macro',t:'Día 2',s:'Macro dosis',nota:'La hoja dice «Día 2» en las dos columnas de Fuerza explosiva 2.',b:[['Bloque 1: Automasajes','5 min',[AUTO]],
+  ['Bloque 2: Movilidad','2 rondas',[['Liberación Dorso- Lumbar','','dorsoabrazo'],['Cadera 90 90 acostado','','noventatumb'],['Cadera 90 90 sentado','','noventa'],['flexión cadera (est. glúteo) + apertura lateral','','estocada'],['paso + rotación','','pasorot']],'La hoja no indica repeticiones en este bloque.'],
+  ['Bloque 3: Zona media','3 rondas',[['plancha frontal + apertura','15 seg','planchaabre'],['plancha lateral + rotación','15','lateralrot'],['Bisagras alternadas','10 c/perfil','bisagra']]],
+  ['Bloque 4: Preparación del movimiento (técnica de carrera)','2 rondas',MACRO4],
+  ['Bloque 5: Fuerza explosiva','3 rondas',[['LANZAMIENTOS MED VERTICAL','4 rep','medvert'],['ARRANQUE DE PESO MUERTO (cajon)','4 rep','arranquecajon'],['SALTOS LATERALES MED','4 rep','saltolatmed'],['SALIDAS RESISTIDAS 5 METROS (frontal y lateral)','4 rep','salidares'],['Jalón Mega banda + tijeras alternado','4 rep','jalontijera']]],
+  ['Bloque 6: Transferencias, aceleraciones','',acel('')]]},
+ {id:'explosiva2-micro',t:'Día 2',s:'Micro dosis',nota:'La hoja dice «Día 2» en las dos columnas de Fuerza explosiva 2.',b:[['Bloque 1: Automasajes','5 min',[AUTO]],['Bloque 2: Movilidad','2 rondas',[]],['Bloque 3: Zona media','3 rondas',[]],
+  ['Bloque 4: Preparación del movimiento (técnica de carrera)','2 rondas',MICRO4],
+  ['Bloque 5: Fuerza explosiva','2 rondas',[['SALTO PROFUNDO + REACTIVO A CAJON UNIPODAL','3 c/p','profundo'],['PLIO BAJA FRONTAL Y LATERAL','2','pliobaja'],['DROP JUMP','2','dropjump'],['ARRANQUES UNILATERALES','3 c/p','arranquedb']]],
+  ['Bloque 6: Transferencias, aceleraciones','',acel('')]]}]},
+{n:'Grupo metabólico',dias:[
+ {id:'metabolico-1',t:'Día 1',s:'',b:[['Bloque 1: Automasaje','',[AUTO]],
+  ['Bloque 2: Movilidad','2 rondas',[['Flexion codos extendidos','10 rep','codosext'],['Cadera rotacion inter-exter 90/90','5-5 rep','noventa'],['Flexion de codos flexionados','10 rep','codosflex'],['Piegon','5-5 rep','paloma']]],
+  ['Bloque 3: Zona media','2 rondas',ZM1],
+  ['Bloque 4: Preparación del movimiento','2 rondas',[['frecuencia vallas','15 seg','vallas'],['Paso lateral mini banda','5-5 rep','pasolat'],['Bound + estabilidad','3-3 rep','bound']]],
+  ['Bloque 5: Tabata 20" x 20"','3 rondas',[['REMO INVERTIDO O REMO TRX','20 seg','remoinv','trxremo'],['COORDINACION STEP','20 seg','stepcoord'],['TIJERAS / JALON CON SUPERBAND','20 seg','jalontijera'],['TWIST CON DISCO','20 seg','twist'],['SALTOS BIPODALES VERTICALES CAJON','20 seg','cajon'],['LANZAMIENTOS MEDBALL DESDE PULL OVER','20 seg','medpull'],['BICEPS ALTERNADOS MANCUERNAS','20 seg','curlalt']]],
+  ['Bloque 6: Cambio de intensidades','',[['BICI INTERMITENTE 15X15','8 min','bici']]]]},
+ {id:'metabolico-2',t:'Día 2',s:'',b:[['Bloque 1: Automasaje','',[AUTO]],['Bloque 2: Movilidad','2 rondas',FMS],['Bloque 3: Zona media','2 rondas',ZM2],
+  ['Bloque 4: Preparación del movimiento','2 rondas',[['FRECUENCIA PLIOMETRIA BAJA STEP','5 reps','pliostep'],['DROP JUMP','2-2 reps','dropjump'],['DRILLS CON MINI BAND','3-3 reps','drills']]],
+  ['Bloque 5: Tabata 20" x 20"','3 rondas',[['ANGELITOS','20 seg','angelitos'],['ENVION TIJERA ALTERNADO','20 seg','enviondb'],['FRECUENCIA DE PASOS','20 seg','frecpasos'],['LANZAMIENTOS VERTICALES MEDBALL','20 seg','medvert'],['SKIPING ALTO RESISTIDOS (SB)','20 seg','skippingsb'],['LAGARTIJAS CON DESPEGUE','20 seg','lagdespegue']]],
+  ['Bloque 6: Cambio de intensidades','',[['BICI INTERMITENTE 15X15','8 min','bici']]]]}]},
+{n:'Grupo: fuerza tren inferior',nota:'En la hoja este grupo figura sin nombre.',dias:[
+ {id:'inferior-semana1',t:'Semana 1',s:'Principal',b:[['Bloque 1: Automasaje','',[AUTO]],['Bloque 2: Movilidad','2 rondas',GA],
+  ['Bloque 3: Zona media','2 rondas',[['Plancha frontal','20 seg','plancha'],['Puente lateral + rotaciones','10-10 rep','lateralrot'],['Abd agrupados','10 rep','agrupado']]],
+  ['Bloque 4: Preparación del movimiento','2 rondas',[['Sentadilla dinamica (sin peso)','10 rep','sentadilla'],['Paso lateral mini banda','5-5 rep','pasolat'],['Bound + estabilidad','3-3 rep','bound']]],
+  ['Bloque 5: Fuerza tren inferior','4 series',[SB,P1,0,BU,HT]]]},
+ {id:'inferior-semana1-micro',t:'Semana 1',s:'Micro dosis',b:[['Micro dosis','2 series',[SC,P2,0,CN,SP]]]},
+ {id:'inferior-semana2',t:'Semana 2',s:'Principal',b:[['Bloque 1: Automasaje','',[AUTO]],
+  ['Bloque 2: Movilidad','2 rondas',[['pierna recta','3-3 reps','piernarecta'],['psoas/ isquio','5-5 reps','psoas'],['paso al frente + rotacion','3-3 reps','pasorot'],['Movilidad de tobillo en cajon','5-5 reps','tobillocajon']]],
+  ['Bloque 3: Zona media','2 rondas',[['C.V calambre ventral en fitball','15 seg','fitplancha'],['Roll out fitball','10 reps','rollout'],['Superman alternado','5-5 reps','supermanalt']]],
+  ['Bloque 4: Preparación del movimiento','2 rondas',[['Puente de gluteo','10 reps','puente'],['Paloma estabilizadores','5-5 reps','avion'],['Caminata atrás MB','4 reps','caminaatras']]],
+  ['Bloque 5: Fuerza tren inferior','3 series',[SC,P2,0,CN,SP]]]},
+ {id:'inferior-semana2-micro',t:'Semana 2',s:'Micro dosis',b:[['Micro dosis','2 series',[SB,P1,0,BU,HT]]]}]},
+{n:'Grupo coordinación',dias:[
+ {id:'coordinacion-1',t:'Día 1',s:'',b:[['Bloque 1: Automasaje','',[AUTO]],['Bloque 2: Movilidad','2 rondas',GA],['Bloque 3: Zona media','2 rondas',ZM1],
+  ['Bloque 4: Preparación del movimiento','2 rondas',[['frecuencia vallas 2 apoyos (frontal y lateral)','10 seg','vallas2'],['frecuencia lateral sobre 2 step (abajo-arriba)','10 seg','steplat'],['escalerita adentro - afuera + salida','10 seg','escin'],['toques por espacio (ambos perfiles) + salida','10 seg','toques']]]]},
+ {id:'coordinacion-2',t:'Día 2',s:'',b:[['Bloque 1: Automasaje','',[AUTO]],['Bloque 2: Movilidad','2 rondas',FMS],['Bloque 3: Zona media','2 rondas',ZM2],
+  ['Bloque 4: Dinámicas coordinativas','4 rondas',[['Frecuencia vallas 3 apoyos (frontal)','10 seg','vallas3'],['frecuencia lateral, giro 90, frecuencia lateral ( L )','10 seg','latele'],['frecuencia cuadrado + salida 3 metros','10 seg','cuadrado'],['Escalerita abro-cierro + salida 3 metros','10 seg','escabre']]]]}]}
+];
+</script>
+<script>
+const VID={
+"K-6DG1hcHzU": [
+"Sentadilla Búlgara / Bulgarian Split Squat",
+"Karen Zárate"
+],
+"1sbf6JS5GMw": [
+"Lateral Start - Crossover",
+"SMC Strength"
+],
+"-9WbULJ9Ktw": [
+"Ali Shuffle",
+"XCELER8 Athletics"
+],
+"0XL4cZR2Ink": [
+"Cómo hacer el PESO MUERTO con seguridad (EN 5 PASOS)",
+"Julien LEPRETRE"
+],
+"14wE63cK26I": [
+"hip thrust con barra",
+"Priscilla_bc"
+],
+"16rc1S0rQfA": [
+"Movilidad de Cadera 90/90 en Estocada Lateral",
+"Fuerza de Calidad"
+],
+"1z0v3suOhOQ": [
+"Monster walk con mini band en las rodillas",
+"Instituto de Entrenamiento Personal"
+],
+"24z3h_bZ7Zo": [
+"Pájaros con Mancuernas para HOMBRO POSTERIOR |",
+"Manuel Escalera"
+],
+"2DIg7IfiLQA": [
+"Curl nórdico para isquiotibiales",
+"Healthy Fitness | Entrenador Personal y Nutricionista Madrid"
+],
+"2GPA-cjUFnA": [
+"Split Jerk | Olympic Weightlifting Exercise Library",
+"Catalyst Athletics"
+],
+"2xV6XOscA9A": [
+"How To Do The SPRINT LATERAL MINI HURDLE RUN DRILL | Exercise Demonstration Video and Guide",
+"Live Lean TV Daily Exercises"
+],
+"2yenA3JNh5Q": [
+"Stability Ball Plank",
+"Life FitnessTraining"
+],
+"34Z-0h_XQwE": [
+"Foam roller ejercicios para romboides o dorsalgia",
+"Marcos Sacristán | Fisioterapia a tu alcance"
+],
+"3uiWjik2yEQ": [
+"COMO HACER EL REMO CON BARRA (paso a paso) | TECNICAS GYMTOPZ",
+"Tecnicas Gymtopz"
+],
+"45t3tTcRcKE": [
+"PLANCHA LATERAL ISOMÉTRICA para ABDOMINALES | CÓMO SE HACE",
+"APTA Vital Sport"
+],
+"4nTDP0G3nhc": [
+"Lateral Bound with Stick",
+"ken whittier"
+],
+"6Rku0OK6Zpk": [
+"13 ejercicios de coordinación en escalera",
+"Gabriela Gamarra Fit Life"
+],
+"6sP06AxKAzU": [
+"REMO CON MANCUERNA",
+"Priscilla_bc"
+],
+"7Bz_S3mwlTg": [
+"Press inclinado con barra",
+"Priscilla_bc"
+],
+"7OGUR6Cdf4k": [
+"Monster Walk (forward/backward)",
+"FitLife Fitness, Aquatics and Physical Therapy"
+],
+"7o-EHYhFcl8": [
+"Plancha Tocando Hombros - Técnica Correcta / Galvistrainer",
+"Galvistrainer"
+],
+"8JpbSPIIk9g": [
+"Trx remo con explicación",
+"Mr. Fahrenheit"
+],
+"909t-DpWcSw": [
+"3 STEP  - MINI HURDLE SPEED DRILL",
+"King Sports"
+],
+"ABpSEjemluU": [
+"How To Do a Depth Jump to Box Jump",
+"Swift Movement Academy"
+],
+"AvvRaNQbblU": [
+"Adductor Rock Back - Movilidad de aductor en cuadrupedia",
+"met app"
+],
+"CEYAefegfVo": [
+"Carioca - Dynamic Warm-Up for Runners",
+"Therapeutic Associates Physical Therapy"
+],
+"DE92ODZS9gs": [
+"Alternating Superman",
+"SPARC Athens"
+],
+"DOMDG212LiU": [
+"Resistance Band Jump Lunge Row",
+"Chad Blair"
+],
+"DT8AmFY7lEQ": [
+"press en banco inclinado con mancuernas",
+"Priscilla_bc"
+],
+"DaYR0koIz64": [
+"Superman Hold // Tecnica y puntos clave",
+"Grizzly Performance Programming"
+],
+"DbIGb2cQGHw": [
+"SIT UP O CRUNCH ABDOMINAL",
+"Priscilla_bc"
+],
+"DkKpTBlx-ME": [
+"Dorsiflexión de tobillo a pared en posición caballero",
+"Athlos Training Center"
+],
+"EKiTmkgEFH4": [
+"How To Do The Apley Scratch Test For Shoulder Mobility | Exercise Demonstration Video and Guide",
+"Live Lean TV Daily Exercises"
+],
+"E_AeXHY_-WQ": [
+"Band resisted high knees",
+"Premier Fitness Systems"
+],
+"F1Lq9LnyvVc": [
+"How to do Close Grip Push ups | A Tricep Killer!",
+"Brian Moyle Fitness"
+],
+"FTuklsuhwDc": [
+"Med Ball Situp and Throw (Exercise Library)",
+"Horton Barbell"
+],
+"G2pUoaYnaZE": [
+"Bosu Ball Standing Dumbbell Shoulder Press",
+"FITASTIC"
+],
+"GUJ8lC8aA7w": [
+"Remo Invertido en Barra Baja / Ejercicio de espalda",
+"Zonapablo"
+],
+"GVXKcSVcpO0": [
+"Lunge Thoracic Rotation - Rotación torácica en zancada profunda",
+"met app"
+],
+"GaS6v-9Rs2k": [
+"Giros Rusos técnica correcta / Galvistrainer",
+"Galvistrainer"
+],
+"HGI5cd_HEGE": [
+"Phase One Drill: Four Square",
+"EfficientRunner"
+],
+"HOncH3JVzFo": [
+"Active Straight Leg Raise- Hamstring & Lumbar Mobility",
+"Champion Living Fitness"
+],
+"J1F3McHichc": [
+"180 degree Turn to Sprint",
+"Kari Schneider MSc"
+],
+"JX_jm0rS_aE": [
+"Snatch con Mancuerna / Dumbell Snatch",
+"Karen Zárate"
+],
+"KmpDowjBY2A": [
+"122. Remo con banda elastica sentado en el suelo",
+"Proet Ejercicio Terapéutico "
+],
+"Kov4i9E6S3M": [
+"How to Do High Scissors | Pilates Workout",
+"Howcast"
+],
+"KpE5v62Qnbk": [
+"The Dumbbell Split Jerk",
+"CrossFit"
+],
+"LrZuW-sJPBo": [
+"Drop Jump",
+"Champion Physical Therapy and Performance"
+],
+"M15C3HhQpT4": [
+"Peso muerto a una pierna sin peso",
+"Carlos Rodríguez Parejo"
+],
+"Mege8_sbT6M": [
+"742. Puente de glúteos con elevación de una pierna",
+"Proet Ejercicio Terapéutico "
+],
+"NGttLyYktTw": [
+"Air Squat Tutorial | Proper Form & Benefits | Squat Workout at Home | cult fit | @cult.official",
+"wearecult"
+],
+"NWL6Oo8VheA": [
+"SPRINT DRILLS - Straight Leg Bound",
+"Trackwired"
+],
+"OUgsJ8-Vi0E": [
+"How to Perform the Perfect Glute Bridge",
+"Airrosti Rehab Centers"
+],
+"OdoXnT4szpA": [
+"SPRINT TECHNIQUE - RUNNING BUTT KICKS - RUN FASTER",
+"King Sports"
+],
+"OrlXQdNwNwM": [
+"Aperturas de Pecho con Mancuernas en Banco Plano",
+"Zonapablo"
+],
+"PY9QylAMtyE": [
+"Como hacer curl de biceps (Paso a Paso) | TECNICAS GYMTOPZ",
+"Tecnicas Gymtopz"
+],
+"Ql8tY-0dZ3c": [
+"Sentadilla split con barra",
+"Instituto de Entrenamiento Personal"
+],
+"QxYhFwMd1Ks": [
+"How to Perform the Med Ball Slam",
+"CORE Strong Fitness"
+],
+"RJlykGcn5bo": [
+"Single Knee to Chest Exercise",
+"Coury & Buehler Physical Therapy"
+],
+"Rh8VswzWDow": [
+"How To Do A HIIT On An Exercise Bike | The Body Coach",
+"The Body Coach TV by Joe Wicks"
+],
+"SG_gvhrRokw": [
+"DOMINADAS SUPINAS | Técnica Correcta, Beneficios y Errores Comunes",
+"Alejo Marino"
+],
+"SzEJ5ubXTQc": [
+"🔝🔝 ROTACIÓN de CADERA sentado, 90/90 | SPORT LIFE",
+"Sport Life España"
+],
+"T7lDL4ZDcWA": [
+"RODILLAS AL PECHO (español)",
+"DeMaine Chiropractic and Rehab Centers"
+],
+"TmNoIBDfsYo": [
+"Plancha lateral mancuerna con giro | Dumbbell side plank with rotation",
+"Trainer Alex León "
+],
+"UrBAdKjH2nE": [
+"Elevated Pigeon Stretch - Loosen up your tight glutes and improve flexibility",
+"Rehab Hero"
+],
+"VeiB4nfSpeQ": [
+"TRX Chest Fly — (GREAT TRX CHEST WORKOUT)",
+"Fit Father Project - Fitness For Busy Fathers"
+],
+"Vlk9Mc6Cgw4": [
+"574. Plancha con apoyo de antebrazos",
+"Proet Ejercicio Terapéutico "
+],
+"WIdjSjzNS2A": [
+"Serratus Wall Slides",
+"The Active Life"
+],
+"WekaWL-7PZg": [
+"Estiramiento glúteos- Pose paloma modificada | Sweat4Success",
+"S4S - Preparación física"
+],
+"X5fDvyZ5KDk": [
+"How To: Lateral Bound w/ Medicine Ball",
+"Oak and Iron Fitness"
+],
+"XQgYbMk6S2Q": [
+"How To Do A FOREARM PLANK JACK | Exercise Demonstration Video and Guide",
+"Live Lean TV Daily Exercises"
+],
+"XYi3eE5m8Aw": [
+"Roll out con fitball de rodillas",
+"Instituto de Entrenamiento Personal"
+],
+"XkTtXA3-IqU": [
+"825. Dead bug o Bicho muerto",
+"Proet Ejercicio Terapéutico "
+],
+"Y-uF4F3mQIs": [
+"HOW TO: Plyometric Push Up",
+"Goodlife Health Clubs"
+],
+"YG8M_-11C2A": [
+"Power Clean | Olympic Weightlifting Exercise Library",
+"Catalyst Athletics"
+],
+"YHOCvSx8itM": [
+"830. Pasos laterales con banda elástica",
+"Proet Ejercicio Terapéutico "
+],
+"YwLa7igzt6U": [
+"ESCALERA DE COORDINACIÓN. CARIOCA",
+"HF ENTRENAMIENTOS"
+],
+"ZNKT-4HCPxg": [
+"Standing Cable Pallof Press + Overhead Reach",
+"Ratcliffe College Sport"
+],
+"ZZbQ8x9BW4U": [
+"Dominadas perfectas en 3 pasos",
+"Oswal Candela"
+],
+"bR9d6yRH3iA": [
+"Cómo Hacer Fondos En Banco / Bench Dips. RUTINA TRICEPS",
+"DrVíctorLópez"
+],
+"bbFEYR3i8JU": [
+"SALTO AL CAJÓN o BOX JUMP [técnica]",
+"VBN Fitness"
+],
+"bopiqkzI12U": [
+"DOMINADAS AGARRE NEUTRO",
+"Carlos Ruiz "
+],
+"d8L6huamTbI": [
+"Movilidad de tobillo en cajón",
+"Pablo_Valero_Capacity"
+],
+"dQcU_njLkOs": [
+"Half Kneeling Hip Flexor to Hamstring",
+"THE STANDARD - Brotherhood of Intentional Men"
+],
+"dlp3tVkBF1U": [
+"Tríceps Trasnuca con DISCO",
+"Zonapablo"
+],
+"dsCuiccYNGs": [
+"Cómo Hacer una Sentadilla con Barra Perfecta (1 MIN) ERRORES COMUNES",
+"Julien LEPRETRE"
+],
+"dulREzKvEb4": [
+"Coordinación para runners: Skipping + Taloneo",
+"LosTrotadores"
+],
+"eCu-wLNpdkk": [
+"How to Perform the TRX T Fly",
+"CORE Strong Fitness"
+],
+"eFsbK8VinKI": [
+"Jumping Jacks / Saltos de Tijera",
+"BAUTAN FITNESS"
+],
+"eT5M1goPDhY": [
+"How To Do FAST FEET | Exercise Demonstration Video and Guide",
+"Live Lean TV Daily Exercises"
+],
+"enThal66tUs": [
+"The Deep Squat Rotation (Mobility Exercise) By Squat University",
+"Squat University"
+],
+"feUidHeNTrg": [
+"Escalera: jumping jacks (saltos dentro-fuera) · Técnica y 2 opciones | Vane Trainer",
+"Vane Trainer | Entrenadora personal"
+],
+"fqsTgdTPRQU": [
+"CÓMO HACER PRESS de BANCA con BARRA CORRECTAMENTE | Ejercicios en 1 minuto",
+"Borja Yus "
+],
+"giVdHLHtsIw": [
+"La SENTADILLA BÚLGARA PERFECTA (Evita Estos Errores!)",
+"Squat University Español"
+],
+"gqyMBTnKx2o": [
+"Lateral box quick feet",
+"Timeout"
+],
+"gr3i4mU5kBc": [
+"FORTALECIMIENTO. Ejericicio WALL SLIDE en pared para hombro",
+"Paco The Fisio"
+],
+"gzrwD5BcHpg": [
+"How to Do the Rollover | Pilates Workout",
+"Howcast"
+],
+"hWLOXxFDz9o": [
+"Block Snatch | Olympic Weightlifting Exercise Library",
+"Catalyst Athletics"
+],
+"hgLpdwMtEEs": [
+"CÓMO HACER ELEVACIONES LATERALES | HAZLO ASÍ! en 1 minuto",
+"Jesús López Trainer"
+],
+"iWxGRsCGURM": [
+"868. Rotación torácica en cuadrupedia",
+"Proet Ejercicio Terapéutico "
+],
+"iixND1P2lik": [
+"Alternating Dumbbell Curl",
+"Renaissance Periodization"
+],
+"j0nl5dWuqN4": [
+"Pogo Jumps Tutorial - Proper Form and Technique",
+"Runna"
+],
+"jQjWlIwG4sI": [
+"Dumbbell Pullover",
+"Renaissance Periodization"
+],
+"jWnGhz1f5D4": [
+"Press de pecho con mancuernas en 2 minutos: la técnica correcta",
+"Gym Topz"
+],
+"kW3mLx54b5M": [
+"How To Do A PARTNER RESISTANCE BAND SPRINT | Exercise Demonstration Video and Guide",
+"Live Lean TV Daily Exercises"
+],
+"l2xL1A6p7_Q": [
+"Pasada por escalera dentro y fuera con pies alternados( dentro dentro - fuera fuera)",
+"Diego Blanco Neira"
+],
+"lI8-igvsnVQ": [
+"Dumbbell Single Leg RDL",
+"The Active Life"
+],
+"nLNqEQ4B6XI": [
+"Cossack Squat | Hip Mobilization Exercise",
+"Dr. Carl Baird"
+],
+"n_fE-6Xv2bM": [
+"EMPUJE- Lanzamiento vertical con balón medicinal",
+"Daniel Sánchez"
+],
+"o9BC7lgN1bo": [
+"How To Do A STANDING MEDICINE BALL ROTATIONAL THROW AGAINST A WALL | Exercise Demonstration Video",
+"Live Lean TV Daily Exercises"
+],
+"phzYLMOBxjc": [
+"Ejercicio gato camello",
+"AD Fisioterapia Valencia "
+],
+"rqrH1SuNLbg": [
+"Back Extension ISO Hold For Low Back Pain Relief",
+"Low Back Ability"
+],
+"rqy0oxx__sU": [
+"Curl de bíceps con mancuernas de pie",
+"Fitness real con el coach Emmanuel Navarro"
+],
+"sPuvcb40DYM": [
+"Elevación del hombro con la mano sostenida en la pared",
+"Cirugía de Hombro y Codo - Guido Fierro MD"
+],
+"sUVyBDvqv0M": [
+"Alternate V UPS - Abdominales Bisagra Alternados",
+"Entrenamiento y Fitness by Juan Esteban Sokol"
+],
+"tLOhKheqPN8": [
+"SUBIDAS EN  CAJÓN",
+"Priscilla_bc"
+],
+"u8eUdDxyAMg": [
+"Downward Dog to Plank",
+"React Physical Therapy"
+],
+"uWn2uvYl-lY": [
+"How To Kettlebell Plank Drag Through",
+"Third Space London"
+],
+"uXg7jO_mUJI": [
+"Lateral Shuffle to Crossover Sprint",
+"Champion Physical Therapy and Performance"
+],
+"ui1HviYWqHc": [
+"Movilidad hombros - Dislocaciones con palo",
+"FisioKenko"
+],
+"uxAXs2Vyc7k": [
+"Estiramiento en rotación lumbar",
+"Sanitas"
+],
+"vNDQzuDI1So": [
+"Supine Hip Rotations (Windshield Wipers)",
+"Mercy Sports Medicine"
+],
+"vb6DC9_NDcE": [
+"Tuck Up",
+"Functional Bodybuilding"
+],
+"w2L-Hzl55K8": [
+"💥4 Low Hurdle Hops for Plyometrics Training💥",
+"Marrero Performance Training"
+],
+"w3VtH2HRUks": [
+"How To Do The TWO STEP MINI HURDLE DRILL | Exercise Demonstration Video and Guide",
+"Live Lean TV Daily Exercises"
+],
+"w4d1QySnQhw": [
+"How To Do FAST FEET BOX JUMP TAPS | Exercise Demonstration Video and Guide",
+"Live Lean TV Daily Exercises"
+],
+"w4kDDcCjCto": [
+"SPRINT DRILLS: Acceleration Drills, 10 Meter 2 Leg Falling Start Stand",
+"Trackwired"
+],
+"w8sCpXzdNbI": [
+"Cambio de pies en step | Agilidad y Cardio",
+"HOW 2 TRAIN"
+],
+"xM2FGQuhZAY": [
+"Press Militar con Barra de Pie | PowerExplosive",
+"HSNstore.com"
+],
+"yaiF53lSVHI": [
+"Side Plank Thread the Needle",
+"Andy Vincent"
+],
+"yeEpuAVwPaU": [
+"EZ Bar Wide Grip Upright Row",
+"Nikkiey Stott"
+],
+"yjP-_KkLwys": [
+"BÍCEPS MARTILLO- ¿CÓMO HACERLO CORRECTAMENTE?",
+"Facu neyra "
+]
+};
+</script>
+<script>
+const CLIP={
+"sentbarra": [
+"Your Move",
+"https://commons.wikimedia.org/wiki/File:Barbell_back_squat_exercise_demonstration.webm",
+"Wikimedia Commons",
+"CC BY-SA 4.0"
+],
+"pressplano": [
+"Your Move",
+"https://commons.wikimedia.org/wiki/File:Barbell_bench_press_exercise_demonstration.webm",
+"Wikimedia Commons",
+"CC BY-SA 4.0"
+],
+"remobarra": [
+"FitnessScape",
+"https://commons.wikimedia.org/wiki/File:Bent-over_row_-_exercise_demonstration_video.webm",
+"Wikimedia Commons",
+"CC BY 3.0"
+],
+"pm2": [
+"FitnessScape",
+"https://commons.wikimedia.org/wiki/File:Deadlift_-_exercise_demonstration_video.webm",
+"Wikimedia Commons",
+"CC BY 3.0"
+],
+"pressincl": [
+"FitnessScape",
+"https://commons.wikimedia.org/wiki/File:Incline_press_-_exercise_demonstration_video.webm",
+"Wikimedia Commons",
+"CC BY 3.0"
+],
+"domprono": [
+"FitnessScape",
+"https://commons.wikimedia.org/wiki/File:Pull-ups_-_exercise_demonstration_video.webm",
+"Wikimedia Commons",
+"CC BY 3.0"
+],
+"militar": [
+"FitnessScape",
+"https://commons.wikimedia.org/wiki/File:Shoulder_press_-_exercise_demonstration_video.webm",
+"Wikimedia Commons",
+"CC BY 3.0"
+],
+"curlbarra": [
+"Colossus Fitness",
+"https://commons.wikimedia.org/wiki/File:Video_of_EZ_Bar_Curl_and_Straight_Bar_Curl.webm",
+"Wikimedia Commons",
+"CC BY 3.0"
+],
+"pressmanc": [
+"Gantner626",
+"https://commons.wikimedia.org/wiki/File:Video_showing_how_to_perform_the_dumbbell_bench_press_and_the_dumbbell_incline_bench_press.webm",
+"Wikimedia Commons",
+"CC BY-SA 4.0"
+],
+"hip": [
+"FitnessScape",
+"https://commons.wikimedia.org/wiki/File:Using_a_Power_Rack_in_bodybuilding,_powerlifting,_strength_training,_resistance_exercise.webm",
+"Wikimedia Commons",
+"CC BY 3.0"
+],
+"domsupino": [
+"FitnessScape",
+"https://commons.wikimedia.org/wiki/File:Using_a_Power_Rack_in_bodybuilding,_powerlifting,_strength_training,_resistance_exercise.webm",
+"Wikimedia Commons",
+"CC BY 3.0"
+]
+};
+</script>
+<script>
+/* Tramo que se muestra de cada video de YouTube: [desde, hasta] en segundos, 15 como maximo. */
+const TRAMO={automasaje:[31,46],
+dorsorodar:[74,89],
+dorsoabrazo:[43,58],
+manguito:[13,28],
+baston:[7,22],
+rodpecho:[18,33],
+noventa:[13,28],
+noventatumb:[14,29],
+tijerainv:[34,49],
+cruzo:[4,19],
+fitplancha:[0,15],
+planchatoques:[14,29],
+lateral:[6,21],
+superman:[4,19],
+bicho:[0,15],
+fondos:[19,34],
+lagcerrada:[53,62],
+pressinclmanc:[32,47],
+trasnuca:[14,29],
+apertura:[34,49],
+aperturatrx:[86,101],
+vuelos:[29,44],
+menton:[4,19],
+trxremo:[20,34],
+domparalelo:[6,21],
+curl:[66,81],
+martillo:[9,24],
+serrucho:[26,41],
+pajaros:[12,27],
+trxt:[20,35],
+remobanda:[0,15],
+remoinv:[43,58],
+ranas:[8,23],
+tobillo:[9,24],
+aductor:[3,18],
+crunch:[45,60],
+twist:[8,23],
+escuadra:[1,16],
+isolumbar:[3,10],
+vallas:[14,29],
+carioca:[11,19],
+carioca2:[1,16],
+recobro:[17,32],
+patapalo:[9,24],
+slam:[13,28],
+medvert:[6,15],
+medlat:[18,33],
+envion:[44,57],
+enviondb:[18,33],
+cargada:[27,38],
+salida:[10,25],
+salidalat:[30,45],
+salidares:[10,25],
+escalera:[4,19],
+rodtalon:[4,17],
+pogo:[9,24],
+profundo:[34,49],
+dropjump:[3,18],
+arranquedb:[16,31],
+pasorot:[8,23],
+planchaabre:[10,25],
+lateralrot:[9,24],
+arranquecajon:[43,58],
+saltolatmed:[9,24],
+codosext:[5,20],
+codosflex:[18,33],
+paloma:[4,13],
+arrastrekb:[1,16],
+lateraldb:[1,16],
+pasolat:[0,15],
+bound:[4,19],
+stepcoord:[0,13],
+cajon:[0,11],
+medpull:[22,37],
+bici:[60,75],
+hombrofms:[8,23],
+rollout:[4,19],
+pliostep:[5,20],
+drills:[6,21],
+frecpasos:[10,25],
+lagdespegue:[17,32],
+gluteoaductor:[47,62],
+carpa:[26,41],
+piernarecta:[10,25],
+tobillocajon:[34,49],
+sentadilla:[36,50],
+puente:[63,78],
+avion:[12,27],
+caminaatras:[86,101],
+pm1:[9,23],
+bulgara:[8,23],
+subida:[34,49],
+split:[23,38],
+vallas2:[14,29],
+steplat:[27,42],
+escin:[9,24],
+toques:[57,71],
+vallas3:[14,29],
+latele:[13,28],
+cuadrado:[8,23],
+escabre:[3,18],
+rotrezo:[0,14],
+plancha:[0,14],
+supermanalt:[0,13],
+pressbosu:[0,8],
+pullover:[0,14],
+gato:[0,13],
+jalontijera:[0,11],
+giro:[0,5],
+pliobaja:[0,14],
+estocada:[0,13],
+bisagra:[0,10],
+agrupado:[0,14],
+curlalt:[0,14],
+psoas:[0,15],
+palomabarra:[0,15],
+pallof:[0,13],
+angelitos:[0,11],
+skippingsb:[0,9],
+nordico:[0,12]};
+</script>
+<script>
+/* Reloj digital. reloj(elemento, fases, pie): cada fase es [texto, segundos, descanso?]. */
+const reloj=(()=>{
+let tic=0,luz=null,son=null;
+const S=['5,2 21,2 18,6 8,6','22,3 22,22 18,20 18,7','22,24 22,43 18,39 18,26','8,40 18,40 21,44 5,44','4,24 8,26 8,39 4,43','4,3 8,7 8,20 4,22','6,23 9,21 17,21 20,23 17,25 9,25'];
+const N=['1111110','0110000','1101101','1111001','0110011','1011011','1011111','1110000','1111111','1111011'];
+const cifra=`<svg viewBox="0 0 26 46" aria-hidden="true">${S.map(p=>`<polygon points="${p}"/>`).join('')}</svg>`,dos='<svg class="dp" viewBox="0 0 8 46" aria-hidden="true"><rect x="2" y="13" width="4" height="5"/><rect x="2" y="28" width="4" height="5"/></svg>';
+const pita=(hz,ms)=>{try{const o=son.createOscillator(),g=son.createGain();o.type='square';o.frequency.value=hz;const h=son.currentTime,z=h+ms/1000;g.gain.setValueAtTime(.2,h);g.gain.setValueAtTime(.2,Math.max(h,z-.04));g.gain.linearRampToValueAtTime(0,z);o.connect(g);g.connect(son.destination);o.start();o.stop(son.currentTime+ms/1000)}catch{}};
+const prender=async()=>{try{son=son||new(window.AudioContext||window.webkitAudioContext)();son.resume()}catch{}try{luz=await navigator.wakeLock.request('screen');if(!tic){luz.release();luz=null}}catch{}};
+const apagar=()=>{clearInterval(tic);tic=0;if(luz){luz.release().catch(()=>{});luz=null}};
+const armar=(el,fases,pie='')=>{
+ const F=[['Preparate',5,1],...fases];let i=0,queda=F[0][1]*1000,fin=0,ult=0,estado='listo';
+ el.className='reloj'+(pie?' con':'');
+ el.innerHTML=`<div class="fase" aria-live="polite"></div><div class="num" role="timer">${cifra}${cifra}${dos}${cifra}${cifra}</div><div class="pie2"></div><div class="rb"><button class="ini"></button><button class="cero">Reiniciar</button></div>`;
+ const q=s=>el.querySelector(s),C=[...el.querySelectorAll('.num svg:not(.dp)')],anda=()=>estado=='anda';
+ const pinta=()=>{
+  const s=estado=='listo'?F[1][1]:estado=='fin'?0:Math.ceil(queda/1000),t=String(s/60|0).padStart(2,'0')+String(s%60).padStart(2,'0');
+  C.forEach((c,n)=>[...c.children].forEach((p,m)=>p.classList.toggle('on',N[t[n]][m]=='1')));
+  q('.num').setAttribute('aria-label',`${t.slice(0,2)}:${t.slice(2)}`);
+  const f=estado=='listo'?F[1][0]:estado=='fin'?'Terminado':F[i][0];if(q('.fase').textContent!=f)q('.fase').textContent=f;
+  const sig=F[i+1];q('.pie2').textContent=estado=='fin'?'':estado=='listo'?pie:i&&F[i][2]&&sig?`Sigue: ${sig[0]}`:F[i][3]||'';
+  q('.ini').textContent=anda()?'Pausa':estado=='pausa'?'Seguir':estado=='fin'?'Otra vez':'Empezar';
+  el.dataset.e=estado=='fin'?'fin':estado!='listo'&&F[i][2]?'desc':'trab'};
+ const paso=()=>{
+  queda=fin-Date.now();
+  while(queda<=0){i++;ult=0;if(i>=F.length){estado='fin';apagar();pita(1320,700);try{navigator.vibrate&&navigator.vibrate([200,100,400])}catch{}pinta();return}
+   fin+=F[i][1]*1000;queda=fin-Date.now();if(queda>0){F[i][2]?pita(660,400):pita(1760,800);try{navigator.vibrate&&navigator.vibrate(150)}catch{}}}
+  const s=Math.ceil(queda/1000);if(s<=3&&s!=ult){ult=s;pita(880,150)}
+  pinta()};
+ const cero=()=>{if(anda())apagar();i=0;queda=F[0][1]*1000;ult=0;estado='listo';pinta()};
+ q('.ini').onclick=()=>{
+  if(anda()){apagar();queda=Math.max(1,fin-Date.now());estado='pausa';pinta();return}
+  if(estado=='fin')cero();
+  if(tic){apagar();if(armar.otro)armar.otro()}
+  armar.otro=()=>{queda=Math.max(1,fin-Date.now());estado='pausa';pinta()};
+  estado='anda';fin=Date.now()+queda;tic=setInterval(paso,100);prender();pinta()};
+ q('.cero').onclick=cero;pinta()};
+armar.parar=()=>{apagar();armar.otro=null};
+return armar})();
+</script>
 <script>{
 const $=document.getElementById('app'),foto=(e,q='mq')=>CLIP[e.k]?`clips/${e.k}.jpg`:`https://i.ytimg.com/vi/${e.v}/${q}${e.t||2}.jpg`;
 const E=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
