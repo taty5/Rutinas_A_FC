@@ -66,7 +66,232 @@ nav .bs{display:grid;grid-template-columns:58px 1fr 58px;gap:10px}nav .bs>*{disp
 @media(hover:hover){.dd:hover::before{background:rgba(5,10,22,.55)}.fila:hover,.arr a:hover,.lin:hover,nav .bs a:hover{background:#2b3b59}.sigd:hover,nav .bs button:not(.fin):not(.sal):hover,.rb .ini:hover{background:#004fd6}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style></head><body><main id="app"></main>
-<script src="ejercicios.js"></script><script src="rutinas.js"></script><script src="videos.js"></script><script src="tramos.js"></script><script src="reloj.js"></script>
+<script>
+const EJ={
+"gato":{"n":"Lomo de gato","m":"Toda la columna","q":"Colchoneta","v":"phzYLMOBxjc","p":["En cuatro apoyos, manos debajo de los hombros.","Soltá el aire y redondeá la espalda hacia el techo.","Tomá aire y hundí la espalda levantando la mirada."],"x":"Mover solo el cuello. Tiene que moverse toda la espalda."},
+"hombrofms":{"n":"Movilidad de hombros por la espalda","m":"Hombros y espalda alta","q":"Sin material","v":"EKiTmkgEFH4","p":["Cerrá los puños.","Llevá una mano por arriba del hombro y la otra por abajo, detrás de la espalda.","Acercalas sin forzar, volvé y cambiá."],"x":"Arquear la cintura para que las manos se acerquen."},
+"rotrezo":{"n":"Rotación de tórax arrodillado","m":"Espalda alta y dorsales","q":"Colchoneta","v":"iWxGRsCGURM","p":["Ponete en cuatro apoyos y llevá la cadera un poco hacia atrás.","Estirá un brazo adelante y pasá el otro por debajo del cuerpo.","Bajá el hombro hacia el piso, girando el pecho y no la cintura.","Volvé al centro y cambiá de lado."],"x":"Girar desde la cadera en vez de la espalda alta.","d":"También podés llevar el brazo hacia el techo, como en el video."},
+"codosext":{"n":"Elevación de brazos en la pared","m":"Hombros y espalda alta","q":"Pared","v":"sPuvcb40DYM","p":["Parate derecho con los brazos estirados adelante.","Subilos hasta la altura máxima sin arquear la cintura.","Bajá despacio."],"x":"Compensar arqueando la espalda."},
+"angelitos":{"t":3,"n":"Saltos de tijera","m":"Resistencia y cuerpo completo","q":"Sin material","v":"eFsbK8VinKI","p":["De pie, brazos al costado del cuerpo.","Saltá abriendo piernas y subiendo los brazos.","Volvé a cerrar con otro salto, sin parar."],"x":"Caer con las rodillas trabadas."},
+"lagartija":{"n":"Lagartijas","m":"Pecho, tríceps y hombros","q":"Colchoneta","v":"JyCG_5l3XLk","t":"default","p":["En plancha alta, poné las manos apenas más abiertas que los hombros.","Bajá en bloque hasta que el pecho quede cerca del piso.","Empujá el piso y subí sin que se hunda la cintura."],"x":"Abrir los codos en cruz o dejar caer la cadera.","d":"Más fácil: con las manos en una silla firme contra la pared. Más difícil: con los pies arriba de la silla."},
+"trxpecho":{"n":"Press de pecho en TRX","m":"Pecho, tríceps y abdomen","q":"TRX","v":"i_45-JMoXg4","t":2,"p":["De espaldas al anclaje, agarrá las manijas e inclinate hacia adelante con los brazos estirados.","Doblá los codos y bajá el pecho entre las manos.","Empujá hasta estirar los brazos, con el cuerpo en línea."],"x":"Arquear la cintura o dejar que las correas rocen los brazos.","d":"Más fácil: pies más adelante, cuerpo más parado. Más difícil: pies más atrás."},
+"pica":{"n":"Lagartija en pica","m":"Hombros y tríceps","q":"Colchoneta","v":"XckEEwa1BPI","t":2,"p":["Desde la plancha alta, acercá los pies y subí la cadera, en V invertida.","Doblá los codos y llevá la cabeza hacia el piso, un poco adelante de las manos.","Empujá hasta estirar los brazos."],"x":"Bajar la cadera y convertirla en una lagartija común.","d":"Más fácil: bajá solo la mitad. Más difícil: con los pies arriba de una silla firme."},
+"plancha":{"n":"Plancha frontal","m":"Abdomen completo","q":"Colchoneta","v":"Vlk9Mc6Cgw4","p":["Apoyá los antebrazos con los codos debajo de los hombros.","Estirá las piernas y levantá la cadera.","Apretá abdomen y glúteos, y respirá normal."],"x":"Hundir la cintura o levantar demasiado la cola."},
+"lagcerrada":{"t":1,"n":"Lagartijas cerradas","m":"Tríceps y pecho","q":"Colchoneta","v":"F1Lq9LnyvVc","p":["En plancha alta, poné las manos a menos del ancho de hombros.","Bajá con los codos pegados al cuerpo.","Empujá manteniendo el cuerpo en línea."],"x":"Abrir los codos o hundir la cadera.","d":"Más fácil: con las rodillas apoyadas."},
+"trxtriceps":{"n":"Tríceps en TRX","m":"Tríceps y abdomen","q":"TRX","v":"VKqhVPiLh00","t":1,"p":["De espaldas al anclaje, brazos estirados al frente y cuerpo inclinado.","Doblá solo los codos y llevá las manos hacia la frente.","Estirá los brazos para volver."],"x":"Abrir los codos hacia los costados.","d":"Más fácil: cuerpo más parado. Más difícil: pies más atrás."},
+"planchatoques":{"n":"Plancha alta con toques","m":"Abdomen y hombros","q":"Colchoneta","v":"7o-EHYhFcl8","p":["Ponete en plancha con los brazos estirados y los pies separados.","Levantá una mano y tocá el hombro contrario.","Apoyala y repetí con la otra.","Que la cadera quede quieta todo el tiempo."],"x":"Balancear la cadera. Abrí más los pies para estabilizarte.","d":"Más fácil: separá más los pies."},
+"escalador":{"n":"Escaladores","m":"Abdomen, hombros y piernas","q":"Colchoneta","v":"ruQ4ZwncXBg","t":2,"p":["En plancha alta, manos debajo de los hombros.","Llevá una rodilla hacia el pecho.","Cambiá de pierna a ritmo continuo, con la cadera baja."],"x":"Levantar la cola o adelantar los hombros de más.","d":"Más fácil: al paso, sin saltar."},
+"pectoral":{"n":"Estiramiento de pecho en la puerta","m":"Pecho y hombros","q":"Marco de una puerta","v":"M850sCj9LHQ","t":2,"p":["Apoyá los antebrazos en el marco, con los codos a la altura de los hombros.","Adelantá un pie y llevá el pecho hacia adelante.","Quedate ahí, respirando, sin arquear la cintura."],"x":"Subir los hombros o hacer rebotes."},
+"nino":{"n":"Postura del niño","m":"Espalda, hombros y cadera","q":"Colchoneta","v":"_ZX_zTOBgp8","t":3,"p":["Arrodillado, sentate sobre los talones.","Inclinate hacia adelante y estirá los brazos en el piso.","Dejá caer el pecho y respirá hondo."],"x":"Forzar la cola contra los talones si molesta la rodilla."},
+"cruzo":{"n":"Cruzo de pierna con rotación","m":"Zona lumbar, glúteos y espalda alta","q":"Colchoneta","v":"uxAXs2Vyc7k","p":["Boca arriba, brazos en cruz.","Doblá una pierna y cruzala por encima de la otra.","Dejá que la rodilla baje hacia el piso girando la cintura.","Mirá hacia el lado contrario, volvé y cambiá."],"x":"Despegar el hombro contrario para que la rodilla llegue al piso."},
+"dorsoabrazo":{"n":"Rodillas al pecho y descarga de espalda","m":"Zona lumbar y glúteos","q":"Colchoneta","v":"T7lDL4ZDcWA","p":["Boca arriba, llevá las dos rodillas al pecho y abrazalas.","Después hacé lo mismo con una sola pierna, dejando la otra estirada. Cambiá.","Terminá arrodillado, sentado sobre los talones, con los brazos estirados adelante."],"x":"Tirar de golpe o levantar los hombros del piso."},
+"carpa":{"n":"Carpas","m":"Isquios, pantorrillas y hombros","q":"Colchoneta","v":"u8eUdDxyAMg","p":["Empezá en plancha con los brazos estirados.","Llevá la cadera hacia arriba y atrás, armando una V invertida.","Acercá los talones al piso y volvé a la plancha."],"x":"Redondear la espalda. Si tira mucho, doblá un poco las rodillas."},
+"pasorot":{"n":"Paso al frente con rotación","m":"Cadera, isquios y espalda alta","q":"Colchoneta","v":"GVXKcSVcpO0","p":["Dá un paso largo al frente y apoyá las manos en el piso.","Llevá un brazo al techo girando el pecho.","Seguí la mano con la mirada, bajá y cambiá."],"x":"Dejar caer la rodilla de atrás o girar la cadera."},
+"trxremo":{"n":"Remo en TRX","m":"Espalda y bíceps","q":"TRX","v":"8JpbSPIIk9g","p":["Agarrá las manijas e inclinate hacia atrás con el cuerpo en línea.","Tirá llevando los codos hacia atrás, pegados al cuerpo.","Juntá los omóplatos y volvé despacio."],"x":"Quebrar la cadera o subir los hombros.","d":"Más fácil: cuerpo más parado. Más difícil: pies más adelante, hasta quedar casi acostado."},
+"trxbiceps":{"n":"Bíceps en TRX","m":"Bíceps y espalda","q":"TRX","v":"mL0mZQDUwaU","t":2,"p":["De frente al anclaje, inclinate hacia atrás con las palmas hacia arriba.","Doblá los codos y llevá las manos a la frente, sin bajar los codos.","Volvé despacio hasta estirar los brazos."],"x":"Tirar con la cadera o dejar caer los codos.","d":"Más fácil: cuerpo más parado. Más difícil: pies más adelante."},
+"pullapart":{"n":"Apertura con banda al frente","m":"Espalda alta y hombro posterior","q":"Banda elástica","v":"bYsgk9SrJ48","t":2,"p":["De pie, banda al frente a la altura del pecho, brazos casi estirados.","Separá las manos hasta que la banda llegue al pecho.","Juntá los omóplatos y volvé despacio."],"x":"Subir los hombros hacia las orejas.","d":"Para graduar: manos más separadas, más fácil; más juntas, más difícil."},
+"superman":{"n":"Superman","m":"Zona lumbar, glúteos y espalda","q":"Colchoneta","v":"DaYR0koIz64","p":["Boca abajo, estirá los brazos adelante.","Levantá brazos, pecho y piernas a la vez, unos centímetros.","Hacé una pausa corta arriba y bajá con control."],"x":"Subir con impulso o mirar hacia adelante tensando el cuello."},
+"trxt":{"n":"Apertura en T en TRX","m":"Hombro posterior y espalda alta","q":"TRX","v":"eCu-wLNpdkk","p":["Inclinate hacia atrás con los brazos estirados adelante.","Abrí los brazos en T: el cuerpo sube mientras abrís.","Volvé despacio a la posición inicial."],"x":"Doblar los codos y convertirlo en un remo.","d":"Más fácil: cuerpo más parado. Más difícil: pies más adelante."},
+"remobanda":{"n":"Remo horizontal con mega banda","m":"Espalda y bíceps","q":"Banda elástica","v":"KmpDowjBY2A","p":["Sentado, piernas estiradas y banda enganchada adelante.","Con la espalda derecha, llevá las manos al abdomen.","Volvé sin que la banda te tire los hombros."],"x":"Tirarse hacia atrás con el tronco."},
+"bicho":{"n":"Bicho muerto","m":"Abdomen profundo","q":"Colchoneta","v":"XkTtXA3-IqU","p":["Boca arriba, brazos al techo y rodillas a 90°.","Pegá la zona lumbar al piso.","Bajá un brazo hacia atrás y estirá la pierna contraria.","Volvé y cambiá de lado."],"x":"Despegar la cintura del piso. Si pasa, bajá menos."},
+"hollow":{"n":"Plancha hueca (hollow)","m":"Abdomen completo","q":"Colchoneta","v":"jLxtFNO0r50","t":2,"p":["Boca arriba, pegá la zona lumbar al piso.","Levantá los hombros y las piernas, con los brazos estirados atrás.","Aguantá sin que la cintura se despegue del piso."],"x":"Arquear la cintura: si pasa, subí las piernas.","d":"Más fácil: doblá las rodillas. Más difícil: bajá más las piernas."},
+"rodpecho":{"n":"Rodilla al pecho","m":"Glúteos y zona lumbar","q":"Colchoneta","v":"RJlykGcn5bo","p":["Acostate boca arriba con las piernas estiradas.","Llevá una rodilla al pecho y ayudate con las manos.","Mantené la otra pierna apoyada en el piso.","Soltá despacio y cambiá de pierna."],"x":"Levantar la cabeza y tensar el cuello."},
+"noventa":{"n":"Rotación de cadera 90/90 sentado","m":"Cadera: rotación interna y externa","q":"Colchoneta","v":"SzEJ5ubXTQc","p":["Sentate con las rodillas dobladas a 90° y las manos atrás.","Dejá caer las dos rodillas hacia un lado.","Sin mover los pies de lugar, pasalas al otro lado.","Mantené el pecho alto durante todo el giro."],"x":"Tirarse para atrás o mover los pies para llegar al piso."},
+"psoas":{"n":"De psoas a isquio","m":"Flexores de cadera e isquios","q":"Colchoneta","v":"dQcU_njLkOs","p":["En media rodilla, llevá la cadera hacia adelante.","Después andá hacia atrás estirando la pierna de adelante.","Apoyá el talón, con la punta del pie arriba.","Pasá de una posición a la otra sin apuro."],"x":"Arquear la cintura al ir adelante."},
+"tobillo":{"n":"Dorsiflexión de tobillo","m":"Tobillo y pantorrilla","q":"Pared","v":"DkKpTBlx-ME","p":["Poné un pie adelante, cerca de la pared.","Llevá la rodilla hacia la pared sin despegar el talón.","Volvé y repetí. Después cambiá de pie."],"x":"Levantar el talón o meter la rodilla hacia adentro."},
+"ranas":{"n":"Rana con rotación de tórax","m":"Cadera, tobillos y espalda alta","q":"Sin material","v":"enThal66tUs","p":["Bajá a una sentadilla profunda con los talones apoyados.","Apoyá una mano en el piso, por dentro del pie.","Llevá el otro brazo al techo y seguilo con la mirada.","Cambiá de lado sin levantarte."],"x":"Despegar los talones o cerrar las rodillas."},
+"sentadilla":{"n":"Sentadilla dinámica sin peso","m":"Piernas y glúteos","q":"Sin material","v":"NGttLyYktTw","p":["Pies al ancho de hombros, puntas apenas abiertas.","Bajá llevando la cadera atrás, con el pecho alto.","Subí empujando con todo el pie, a ritmo continuo."],"x":"Meter las rodillas o despegar los talones."},
+"trxpistola":{"n":"Sentadilla a una pierna con TRX","m":"Cuádriceps y glúteos","q":"TRX","v":"sbfGAAQNeyI","t":2,"p":["De frente al anclaje, agarrá las manijas y levantá una pierna adelante.","Sentate hacia atrás con la otra, hasta donde controles.","Subí empujando con todo el pie. El TRX solo acompaña."],"x":"Dejar que la rodilla se vaya hacia adentro.","d":"Más fácil: apoyá apenas el talón de la otra pierna. Más difícil: tirá menos del TRX."},
+"estatras":{"n":"Estocada hacia atrás","m":"Cuádriceps y glúteos","q":"Sin material","v":"bB1Jye7cxKY","t":2,"p":["De pie, dá un paso largo hacia atrás.","Bajá hasta que la rodilla de atrás quede cerca del piso.","Empujá con la pierna de adelante, volvé y cambiá de pierna."],"x":"Dar el paso corto y que se despegue el talón de adelante."},
+"trxfemoral":{"n":"Curl de isquios en TRX","m":"Isquios y glúteos","q":"TRX","v":"KbdehYrIqgY","t":2,"p":["Boca arriba, talones en las manijas y piernas estiradas.","Subí la cadera y llevá los talones hacia la cola.","Estirá las piernas despacio, sin apoyar la cadera."],"x":"Dejar caer la cadera al estirar las piernas.","d":"Más fácil: apoyá la cadera entre repeticiones."},
+"pantorrilla":{"n":"Elevación de talones","m":"Pantorrillas","q":"Silla firme o pared","v":"nnPGrBLNlaw","t":2,"p":["De pie, apoyá las manos en una silla o en la pared.","Subí los talones lo más alto que puedas.","Hacé una pausa y bajá despacio."],"x":"Rebotar sin completar el recorrido.","d":"Más difícil: con un solo pie, la mitad del tiempo con cada uno."},
+"trxsplit":{"n":"Estocada con un pie en TRX","m":"Cuádriceps y glúteos","q":"TRX","v":"BnLkbAGE4b4","t":2,"p":["De espaldas al anclaje, poné el empeine de atrás en las dos manijas juntas.","Bajá llevando la rodilla de atrás hacia el piso.","Subí con la fuerza de la pierna de adelante."],"x":"Apoyar el peso en la pierna de atrás.","d":"Más fácil: agarrate de una pared o una silla. Más difícil: bajá en tres tiempos."},
+"puenteuno":{"n":"Puente de glúteo a una pierna","m":"Glúteos e isquios","q":"Colchoneta","v":"AVAXhy6pl7o","t":2,"p":["Boca arriba, un pie apoyado y la otra pierna estirada en el aire.","Subí la cadera empujando con el talón apoyado.","Hacé una pausa arriba y bajá con control."],"x":"Que la cadera se incline hacia un lado.","d":"Más fácil: con los dos pies apoyados."},
+"sillapared":{"n":"Silla en la pared","m":"Cuádriceps","q":"Pared","v":"cWTZ8Am1Ee0","t":2,"p":["Apoyá la espalda en la pared y adelantá los pies.","Bajá hasta quedar como sentado, con las rodillas a 90°.","Aguantá respirando normal, sin apoyar las manos en las piernas."],"x":"Aguantar la respiración o dejar los pies muy cerca de la pared.","d":"Más fácil: quedate un poco más arriba."},
+"lateral":{"n":"Plancha lateral","m":"Oblicuos y cadera","q":"Colchoneta","v":"45t3tTcRcKE","p":["De costado, apoyá el antebrazo con el codo debajo del hombro.","Levantá la cadera hasta quedar en línea recta.","Mantené el tiempo indicado y cambiá de lado."],"x":"Dejar caer la cadera o adelantarla.","d":"Más fácil: con la rodilla de abajo apoyada. Más difícil: con la pierna de arriba levantada."},
+"paloma":{"t":1,"n":"Pigeon (paloma)","m":"Glúteo y piriforme","q":"Colchoneta","v":"WekaWL-7PZg","p":["Llevá una pierna doblada adelante y estirá la otra atrás.","Con la espalda larga, inclinate hacia adelante.","Respirá, volvé y cambiá de lado."],"x":"Caerse hacia un costado o forzar la rodilla."},
+"piernarecta":{"n":"Elevación de pierna recta","m":"Isquios y cadera","q":"Colchoneta","v":"HOncH3JVzFo","p":["Boca arriba con las dos piernas estiradas.","Subí una sin doblar la rodilla, con la otra pegada al piso.","Bajá con control y cambiá."],"x":"Despegar o doblar la pierna de abajo."},
+"aductor":{"n":"Aductores semiarrodillado","m":"Aductores","q":"Colchoneta","v":"AvvRaNQbblU","p":["En cuatro apoyos, estirá una pierna hacia el costado.","Con la espalda derecha, llevá la cadera hacia atrás.","Hacé una pausa al sentir el estiramiento y volvé."],"x":"Redondear la espalda al ir hacia atrás."},
+"puente":{"t":1,"n":"Puente de glúteo","m":"Glúteos e isquios","q":"Colchoneta","v":"OUgsJ8-Vi0E","p":["Boca arriba, rodillas dobladas y pies apoyados.","Subí la cadera apretando los glúteos.","Hacé una pausa arriba y bajá despacio."],"x":"Arquear la cintura en lugar de usar el glúteo."},
+"supermanalt":{"n":"Superman alternado","m":"Zona lumbar, glúteos y hombros","q":"Colchoneta","v":"DE92ODZS9gs","p":["Boca abajo con los brazos estirados adelante.","Levantá un brazo y la pierna contraria.","Bajá y repetí con el otro lado."],"x":"Girar la cadera para subir más la pierna."},
+"noventatumb":{"n":"Cadera 90/90 acostado","m":"Cadera: rotación interna y externa","q":"Colchoneta","v":"vNDQzuDI1So","p":["Boca arriba, brazos en cruz, rodillas dobladas y pies más abiertos que la cadera.","Dejá caer las dos rodillas hacia un lado.","Hacé una pausa, volvé al centro y andá al otro lado."],"x":"Despegar los hombros del piso."},
+"sentsalto":{"n":"Sentadilla con salto","m":"Piernas y potencia","q":"Sin material","v":"dkS9j0GJw5E","t":2,"p":["Bajá a una sentadilla con el pecho alto.","Saltá estirando todo el cuerpo.","Caé suave, con las rodillas flojas, y seguí."],"x":"Caer con las piernas duras o las rodillas hacia adentro.","d":"Más fácil: en lugar de saltar, subí rápido hasta la punta de los pies."},
+"trxrodillas":{"n":"Rodillas al pecho en TRX","m":"Abdomen y hombros","q":"TRX","v":"t6ApZApHeNw","t":2,"p":["Poné los empeines en las manijas y quedá en plancha alta.","Llevá las rodillas hacia el pecho, subiendo apenas la cadera.","Estirá las piernas despacio hasta volver a la plancha."],"x":"Dejar que se hunda la cintura al estirar las piernas.","d":"Más fácil: aguantá la plancha sin mover las piernas."},
+"bisagra":{"n":"Bisagras alternadas","m":"Abdomen","q":"Colchoneta","v":"sUVyBDvqv0M","p":["Boca arriba, brazos estirados atrás.","Subí el tronco y una pierna, y tocá el pie con las manos.","Bajá con control y cambiá de pierna."],"x":"Subir con un tirón del cuello."},
+"burpee":{"n":"Burpees","m":"Cuerpo entero","q":"Colchoneta","v":"G2hv_NYhM-A","t":"default","p":["Agachate y apoyá las manos en el piso.","Llevá los pies atrás y bajá el pecho.","Traé los pies, parate y saltá con los brazos arriba."],"x":"Caer con las rodillas duras o dejar hundir la cintura.","d":"Más fácil: llevá los pies de a uno y terminá parado, sin saltar."},
+"rodillasaltas":{"n":"Rodillas altas en el lugar","m":"Corazón, abdomen y piernas","q":"Sin material","v":"VGb_fJ81yWc","t":3,"p":["De pie, corré en el lugar subiendo las rodillas a la altura de la cadera.","Acompañá con los brazos.","Apoyá la punta del pie y caé suave."],"x":"Tirar el cuerpo hacia atrás.","d":"Más fácil: marchá sin saltar."},
+"lagdespegue":{"n":"Lagartijas con despegue","m":"Pecho, tríceps y potencia","q":"Colchoneta","v":"Y-uF4F3mQIs","p":["Bajá como en una lagartija normal.","Empujá fuerte hasta despegar las manos.","Caé con los codos flojos y seguí."],"x":"Caer con los brazos trabados. Podés hacerlas con rodillas apoyadas.","d":"Más fácil: hacé la lagartija común, subiendo rápido."}
+};
+</script>
+<script>
+/* Bloque: [nombre, duracion, ejercicios, nota, [trabajo, descanso]]. Cada dia suma 30 minutos justos. */
+const PLANES=[{n:"Tu semana",dias:[
+{"id":"dia-1","t":"Día 1","s":"Empuje","q":"Pecho, hombros y tríceps","tapa":"lagartija","b":[["Calentamiento","5 min",[["","1 min","gato"],["","30 seg por lado","hombrofms"],["","30 seg por lado","rotrezo"],["","1 min","codosext"],["","1 min","angelitos"]],"",[60,0]],["Circuito 1","3 rondas",[["","40 seg","lagartija"],["","40 seg","trxpecho"],["","40 seg","pica"],["","40 seg","plancha"]],"40 segundos de trabajo y 20 de descanso.",[40,20]],["Circuito 2","2 rondas",[["","40 seg","lagcerrada"],["","40 seg","trxtriceps"],["","40 seg","planchatoques"],["","40 seg","escalador"]],"40 segundos de trabajo y 20 de descanso.",[40,20]],["Estiramiento","5 min",[["","1 min","pectoral"],["","1 min","nino"],["","30 seg por lado","cruzo"],["","1 min","dorsoabrazo"],["","1 min","carpa"]],"",[60,0]]]},
+{"id":"dia-2","t":"Día 2","s":"Tracción","q":"Espalda y bíceps","tapa":"trxremo","b":[["Calentamiento","5 min",[["","1 min","gato"],["","30 seg por lado","rotrezo"],["","30 seg por lado","hombrofms"],["","1 min","pasorot"],["","1 min","angelitos"]],"",[60,0]],["Circuito 1","3 rondas",[["","40 seg","trxremo"],["","40 seg","trxbiceps"],["","40 seg","pullapart"],["","40 seg","superman"]],"40 segundos de trabajo y 20 de descanso.",[40,20]],["Circuito 2","2 rondas",[["","40 seg","trxt"],["","40 seg","remobanda"],["","40 seg","bicho"],["","40 seg","hollow"]],"40 segundos de trabajo y 20 de descanso.",[40,20]],["Estiramiento","5 min",[["","1 min","nino"],["","30 seg por lado","cruzo"],["","1 min","dorsoabrazo"],["","30 seg por lado","rodpecho"],["","1 min","pectoral"]],"",[60,0]]]},
+{"id":"dia-3","t":"Día 3","s":"Piernas","q":"Cuádriceps, glúteos e isquios","tapa":"trxsplit","b":[["Calentamiento","5 min",[["","1 min","noventa"],["","30 seg por lado","psoas"],["","30 seg por lado","tobillo"],["","1 min","ranas"],["","1 min","sentadilla"]],"",[60,0]],["Circuito 1","3 rondas",[["","20 seg por lado","trxpistola"],["","40 seg","estatras"],["","40 seg","trxfemoral"],["","40 seg","pantorrilla"]],"40 segundos de trabajo y 20 de descanso.",[40,20]],["Circuito 2","2 rondas",[["","20 seg por lado","trxsplit"],["","20 seg por lado","puenteuno"],["","40 seg","sillapared"],["","20 seg por lado","lateral"]],"40 segundos de trabajo y 20 de descanso.",[40,20]],["Estiramiento","5 min",[["","30 seg por lado","paloma"],["","1 min","piernarecta"],["","30 seg por lado","aductor"],["","30 seg por lado","rodpecho"],["","30 seg por lado","cruzo"]],"",[60,0]]]},
+{"id":"dia-4","t":"Día 4","s":"Abdomen y movilidad","q":"Día suave","tapa":"bicho","b":[["Movilidad","10 min",[["","1 min","gato"],["","30 seg por lado","rotrezo"],["","30 seg por lado","hombrofms"],["","1 min","ranas"],["","1 min","noventa"],["","1 min","pasorot"],["","30 seg por lado","psoas"],["","30 seg por lado","tobillo"],["","30 seg por lado","aductor"],["","1 min","carpa"]],"",[60,0]],["Zona media","3 rondas",[["","30 seg","bicho"],["","15 seg por lado","lateral"],["","30 seg","puente"],["","30 seg","supermanalt"]],"30 segundos de trabajo y 30 de descanso.",[30,30]],["Estiramiento","8 min",[["","1 min","nino"],["","30 seg por lado","paloma"],["","30 seg por lado","cruzo"],["","1 min","dorsoabrazo"],["","30 seg por lado","rodpecho"],["","1 min","noventatumb"],["","1 min","pectoral"],["","1 min","piernarecta"]],"",[60,0]]]},
+{"id":"dia-5","t":"Día 5","s":"Cuerpo entero","q":"Fuerza de arriba y de abajo","tapa":"trxrodillas","b":[["Calentamiento","5 min",[["","1 min","angelitos"],["","1 min","sentadilla"],["","1 min","pasorot"],["","30 seg por lado","hombrofms"],["","1 min","gato"]],"",[60,0]],["Circuito 1","3 rondas",[["","40 seg","lagartija"],["","40 seg","trxremo"],["","40 seg","sentsalto"],["","40 seg","trxrodillas"]],"40 segundos de trabajo y 20 de descanso.",[40,20]],["Circuito 2","2 rondas",[["","40 seg","pica"],["","40 seg","trxbiceps"],["","40 seg","estatras"],["","40 seg","bisagra"]],"40 segundos de trabajo y 20 de descanso.",[40,20]],["Estiramiento","5 min",[["","1 min","nino"],["","30 seg por lado","paloma"],["","1 min","carpa"],["","30 seg por lado","cruzo"],["","1 min","pectoral"]],"",[60,0]]]},
+{"id":"dia-6","t":"Día 6","s":"Resistencia","q":"Para el corazón","tapa":"burpee","b":[["Calentamiento","5 min",[["","1 min","angelitos"],["","30 seg por lado","tobillo"],["","30 seg por lado","psoas"],["","1 min","pasorot"],["","1 min","ranas"]],"",[60,0]],["Circuito 1","3 rondas",[["","40 seg","burpee"],["","40 seg","escalador"],["","40 seg","rodillasaltas"],["","40 seg","sentadilla"]],"40 segundos de trabajo y 20 de descanso.",[40,20]],["Circuito 2","2 rondas",[["","40 seg","trxremo"],["","40 seg","lagdespegue"],["","20 seg por lado","puenteuno"],["","40 seg","plancha"]],"40 segundos de trabajo y 20 de descanso.",[40,20]],["Estiramiento","5 min",[["","30 seg por lado","paloma"],["","30 seg por lado","rodpecho"],["","30 seg por lado","aductor"],["","1 min","nino"],["","1 min","dorsoabrazo"]],"",[60,0]]]},
+{"id":"dia-7","t":"Día 7","s":"Recuperación","q":"Movilidad suave","tapa":"paloma","b":[["Espalda y hombros","10 min",[["","1 min","gato"],["","30 seg por lado","rotrezo"],["","30 seg por lado","hombrofms"],["","1 min","codosext"],["","1 min","nino"],["","1 min","pectoral"],["","1 min","dorsoabrazo"],["","30 seg por lado","cruzo"],["","30 seg por lado","rodpecho"],["","1 min","noventatumb"]],"",[60,0]],["Cadera y piernas","10 min",[["","1 min","noventa"],["","30 seg por lado","psoas"],["","1 min","ranas"],["","30 seg por lado","aductor"],["","30 seg por lado","paloma"],["","1 min","piernarecta"],["","30 seg por lado","tobillo"],["","1 min","pasorot"],["","1 min","carpa"],["","1 min","puente"]],"",[60,0]],["Para terminar","10 min",[["","1 min","noventatumb"],["","30 seg por lado","cruzo"],["","30 seg por lado","rodpecho"],["","30 seg por lado","paloma"],["","30 seg por lado","psoas"],["","30 seg por lado","hombrofms"],["","1 min","pectoral"],["","1 min","gato"],["","1 min","dorsoabrazo"],["","1 min","nino"]],"",[60,0]]]}
+]}];
+</script>
+<script>
+const VID={
+"phzYLMOBxjc":["Ejercicio gato camello","AD Fisioterapia Valencia "],
+"EKiTmkgEFH4":["How To Do The Apley Scratch Test For Shoulder Mobility | Exercise Demonstration Video and Guide","Live Lean TV Daily Exercises"],
+"iWxGRsCGURM":["868. Rotación torácica en cuadrupedia","Proet Ejercicio Terapéutico "],
+"sPuvcb40DYM":["Elevación del hombro con la mano sostenida en la pared","Cirugía de Hombro y Codo - Guido Fierro MD"],
+"eFsbK8VinKI":["Jumping Jacks / Saltos de Tijera","BAUTAN FITNESS"],
+"JyCG_5l3XLk":["Cómo hacer flexiones correctamente | Entrenamiento en el gimnasio","Howcast"],
+"i_45-JMoXg4":["TRX Chest Press","TRXtraining"],
+"XckEEwa1BPI":["How to do a Pike Push-Up","National Academy of Sports Medicine (NASM)"],
+"Vlk9Mc6Cgw4":["574. Plancha con apoyo de antebrazos","Proet Ejercicio Terapéutico "],
+"F1Lq9LnyvVc":["How to do Close Grip Push ups | A Tricep Killer!","Brian Moyle Fitness"],
+"VKqhVPiLh00":["TRX Tricep Extension","Kyle Arsenault"],
+"7o-EHYhFcl8":["Plancha Tocando Hombros - Técnica Correcta / Galvistrainer","Galvistrainer"],
+"ruQ4ZwncXBg":["Marines Force Fitness-Mountain Climbers","U.S. Forces Fitness"],
+"M850sCj9LHQ":["How to Do a Doorway Pec Stretch Exercise | 90 Degrees Abduction | MedBridge","Medbridge"],
+"_ZX_zTOBgp8":["How to do a Child's Pose Stretch | Proper Form & Technique | NASM","National Academy of Sports Medicine (NASM)"],
+"uxAXs2Vyc7k":["Estiramiento en rotación lumbar","Sanitas"],
+"T7lDL4ZDcWA":["RODILLAS AL PECHO (español)","DeMaine Chiropractic and Rehab Centers"],
+"u8eUdDxyAMg":["Downward Dog to Plank","React Physical Therapy"],
+"GVXKcSVcpO0":["Lunge Thoracic Rotation - Rotación torácica en zancada profunda","met app"],
+"8JpbSPIIk9g":["Trx remo con explicación","Mr. Fahrenheit"],
+"mL0mZQDUwaU":["TRX Biceps Curl Level 2","Олег Башаров"],
+"bYsgk9SrJ48":["How to Do Band Pull Aparts: A Guide from Physical Therapists","Hinge Health"],
+"DaYR0koIz64":["Superman Hold // Tecnica y puntos clave","Grizzly Performance Programming"],
+"eCu-wLNpdkk":["How to Perform the TRX T Fly","CORE Strong Fitness"],
+"KmpDowjBY2A":["122. Remo con banda elastica sentado en el suelo","Proet Ejercicio Terapéutico "],
+"XkTtXA3-IqU":["825. Dead bug o Bicho muerto","Proet Ejercicio Terapéutico "],
+"jLxtFNO0r50":["How to Do a Hollow Hold: A Guide from Physical Therapists","Hinge Health"],
+"RJlykGcn5bo":["Single Knee to Chest Exercise","Coury & Buehler Physical Therapy"],
+"SzEJ5ubXTQc":["🔝🔝 ROTACIÓN de CADERA sentado, 90/90 | SPORT LIFE","Sport Life España"],
+"dQcU_njLkOs":["Half Kneeling Hip Flexor to Hamstring","THE STANDARD - Brotherhood of Intentional Men"],
+"DkKpTBlx-ME":["Dorsiflexión de tobillo a pared en posición caballero","Athlos Training Center"],
+"enThal66tUs":["The Deep Squat Rotation (Mobility Exercise) By Squat University","Squat University"],
+"NGttLyYktTw":["Air Squat Tutorial | Proper Form & Benefits | Squat Workout at Home | cult fit | @cult.official","wearecult"],
+"sbfGAAQNeyI":["TRX Single Leg Squats","My PT Hub"],
+"bB1Jye7cxKY":["Bodyweight Reverse Lunge","Avid Fitness"],
+"KbdehYrIqgY":["TRX Hamstring Curl Progressions","Anthony Mayatt"],
+"nnPGrBLNlaw":["Elevaciones de pantorrillas","MGHOrthopaedics"],
+"BnLkbAGE4b4":["TRX Bulgarian Split Squat","Jennifer Van Barneveld-Pe"],
+"AVAXhy6pl7o":["Strengthening Exercise for ACL: Single Leg Bridge","MedStar Health"],
+"cWTZ8Am1Ee0":["How to Do a Wall Sit Exercise | 30 Seconds | MedBridge","Medbridge"],
+"45t3tTcRcKE":["PLANCHA LATERAL ISOMÉTRICA para ABDOMINALES | CÓMO SE HACE","APTA Vital Sport"],
+"WekaWL-7PZg":["Estiramiento glúteos- Pose paloma modificada | Sweat4Success","S4S - Preparación física"],
+"HOncH3JVzFo":["Active Straight Leg Raise- Hamstring & Lumbar Mobility","Champion Living Fitness"],
+"AvvRaNQbblU":["Adductor Rock Back - Movilidad de aductor en cuadrupedia","met app"],
+"OUgsJ8-Vi0E":["How to Perform the Perfect Glute Bridge","Airrosti Rehab Centers"],
+"DE92ODZS9gs":["Alternating Superman","SPARC Athens"],
+"vNDQzuDI1So":["Supine Hip Rotations (Windshield Wipers)","Mercy Sports Medicine"],
+"dkS9j0GJw5E":["Jump Squats Tutorial | Build Strength & Power In Your Legs! Great Bodyweight Cardio Exercise","FitFx Training"],
+"t6ApZApHeNw":["TRX Plank with Knee Tuck","Vitality Performance & Physical Therapy"],
+"sUVyBDvqv0M":["Alternate V UPS - Abdominales Bisagra Alternados","Entrenamiento y Fitness by Juan Esteban Sokol"],
+"G2hv_NYhM-A":["Cómo hacer burpees con la forma correcta","BuiltLean®"],
+"VGb_fJ81yWc":["High Knee Run","ExperienceLifeMag"],
+"Y-uF4F3mQIs":["HOW TO: Plyometric Push Up","Goodlife Health Clubs"]
+};
+</script>
+<script>
+const TRAMO={
+"gato":[0,13],
+"hombrofms":[8,23],
+"rotrezo":[0,14],
+"codosext":[5,20],
+"angelitos":[0,11],
+"lagartija":[36,49],
+"trxpecho":[43,58],
+"pica":[0,15],
+"plancha":[0,14],
+"lagcerrada":[53,62],
+"trxtriceps":[12,27],
+"planchatoques":[14,29],
+"escalador":[8,21],
+"pectoral":[12,27],
+"nino":[0,15],
+"cruzo":[4,19],
+"dorsoabrazo":[43,58],
+"carpa":[26,41],
+"pasorot":[8,23],
+"trxremo":[20,34],
+"trxbiceps":[9,24],
+"pullapart":[25,40],
+"superman":[4,19],
+"trxt":[20,35],
+"remobanda":[0,15],
+"bicho":[0,15],
+"hollow":[18,33],
+"rodpecho":[18,33],
+"noventa":[13,28],
+"psoas":[0,15],
+"tobillo":[9,24],
+"ranas":[8,23],
+"sentadilla":[36,50],
+"trxpistola":[1,10],
+"estatras":[18,33],
+"trxfemoral":[32,47],
+"pantorrilla":[7,22],
+"trxsplit":[6,21],
+"puenteuno":[6,21],
+"sillapared":[8,22],
+"lateral":[6,21],
+"paloma":[4,13],
+"piernarecta":[10,25],
+"aductor":[3,18],
+"puente":[63,78],
+"supermanalt":[0,13],
+"noventatumb":[14,29],
+"sentsalto":[9,22],
+"trxrodillas":[7,22],
+"bisagra":[0,10],
+"burpee":[23,38],
+"rodillasaltas":[0,8],
+"lagdespegue":[17,32]
+};
+</script>
+<script>
+/* Reloj digital. reloj(elemento, fases, pie): cada fase es [texto, segundos, descanso?]. */
+const reloj=(()=>{
+let tic=0,luz=null,son=null;
+const S=['5,2 21,2 18,6 8,6','22,3 22,22 18,20 18,7','22,24 22,43 18,39 18,26','8,40 18,40 21,44 5,44','4,24 8,26 8,39 4,43','4,3 8,7 8,20 4,22','6,23 9,21 17,21 20,23 17,25 9,25'];
+const N=['1111110','0110000','1101101','1111001','0110011','1011011','1011111','1110000','1111111','1111011'];
+const cifra=`<svg viewBox="0 0 26 46" aria-hidden="true">${S.map(p=>`<polygon points="${p}"/>`).join('')}</svg>`,dos='<svg class="dp" viewBox="0 0 8 46" aria-hidden="true"><rect x="2" y="13" width="4" height="5"/><rect x="2" y="28" width="4" height="5"/></svg>';
+const pita=(hz,ms)=>{try{const o=son.createOscillator(),g=son.createGain();o.type='square';o.frequency.value=hz;const h=son.currentTime,z=h+ms/1000;g.gain.setValueAtTime(.2,h);g.gain.setValueAtTime(.2,Math.max(h,z-.04));g.gain.linearRampToValueAtTime(0,z);o.connect(g);g.connect(son.destination);o.start();o.stop(son.currentTime+ms/1000)}catch{}};
+const prender=async()=>{try{son=son||new(window.AudioContext||window.webkitAudioContext)();son.resume()}catch{}try{luz=await navigator.wakeLock.request('screen');if(!tic){luz.release();luz=null}}catch{}};
+const apagar=()=>{clearInterval(tic);tic=0;if(luz){luz.release().catch(()=>{});luz=null}};
+const armar=(el,fases,pie='',g)=>{
+ const F=[['Preparate',5,1],...fases];let pri=g?g.desde+1:1,i=0,queda=F[0][1]*1000,fin=0,ult=0,estado='listo';
+ el.className='reloj'+(pie?' con':'');
+ el.innerHTML=`<div class="fase" aria-live="polite"></div><div class="num" role="timer">${cifra}${cifra}${dos}${cifra}${cifra}</div><div class="pie2"></div><div class="rb"><button class="ini"></button><button class="cero">Reiniciar</button></div>`;
+ const q=s=>el.querySelector(s),C=[...el.querySelectorAll('.num svg:not(.dp)')],anda=()=>estado=='anda';
+ const pinta=()=>{
+  const s=estado=='listo'?F[pri][1]:estado=='fin'?0:Math.ceil(queda/1000),t=String(s/60|0).padStart(2,'0')+String(s%60).padStart(2,'0');
+  C.forEach((c,n)=>[...c.children].forEach((p,m)=>p.classList.toggle('on',N[t[n]][m]=='1')));
+  q('.num').setAttribute('aria-label',`${t.slice(0,2)}:${t.slice(2)}`);
+  const f=estado=='listo'?F[pri][0]:estado=='fin'?'Terminado':F[i][0];if(q('.fase').textContent!=f)q('.fase').textContent=f;
+  const sig=i?F[i+1]:F[pri];q('.pie2').textContent=estado=='fin'?'':estado=='listo'?pie:i&&F[i][2]&&sig?`Sigue: ${sig[0]}`:F[i][3]||'';
+  q('.ini').textContent=anda()?'Pausa':estado=='pausa'?'Seguir':estado=='fin'?'Otra vez':'Empezar';
+  el.dataset.e=estado=='fin'?'fin':estado!='listo'&&F[i][2]?'desc':'trab';
+  if(g)g.al(estado,estado=='fin'?fases.length:i?i-1:pri-1,i?queda/1000:F[pri][1])};
+ const paso=()=>{
+  queda=fin-Date.now();
+  while(queda<=0){if(g&&i)g.fin(i-1);i=i?i+1:pri;ult=0;if(i>=F.length){estado='fin';apagar();pita(1320,700);try{navigator.vibrate&&navigator.vibrate([200,100,400])}catch{}pinta();return}
+   fin+=F[i][1]*1000;queda=fin-Date.now();if(queda>0){F[i][2]?pita(660,400):pita(1760,800);try{navigator.vibrate&&navigator.vibrate(150)}catch{}}}
+  const s=Math.ceil(queda/1000);if(s<=3&&s!=ult){ult=s;pita(880,150)}
+  pinta()};
+ const cero=()=>{if(anda())apagar();i=0;queda=F[0][1]*1000;ult=0;estado='listo';pinta()};
+ q('.ini').onclick=()=>{
+  if(anda()){apagar();queda=Math.max(1,fin-Date.now());estado='pausa';pinta();return}
+  if(estado=='fin')cero();
+  if(tic){apagar();if(armar.otro)armar.otro()}
+  armar.otro=()=>{queda=Math.max(1,fin-Date.now());estado='pausa';pinta()};
+  estado='anda';fin=Date.now()+queda;tic=setInterval(paso,100);prender();pinta()};
+ el.ir=j=>{i=j+1;ult=0;queda=F[i][1]*1000;fin=Date.now()+queda;if(!anda())estado='pausa';pinta()};
+ q('.cero').onclick=cero;pinta()};
+armar.parar=()=>{apagar();armar.otro=null};
+return armar})();
+</script>
+
 <script>{
 const CLIP={};const $=document.getElementById('app'),foto=(e,q='mq')=>CLIP[e.k]?`clips/${e.k}.jpg`:`https://i.ytimg.com/vi/${e.v}/${q}${e.t||2}.jpg`;
 const E=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
