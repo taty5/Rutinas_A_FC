@@ -45,5 +45,5 @@ armar.descanso=(el,seg,alFin)=>{apagar();if(armar.otro)armar.otro();armar.otro=n
   const s=Math.ceil(queda/1000);if(s<=3&&s!=ult){ult=s;pita(880,150)}pinta()};
  const arr=()=>{fin=Date.now()+queda;tic=setInterval(paso,100);prender()};
  arr();pita(660,400);pinta();
- return{pausa:()=>{if(tic){apagar();queda=Math.max(1,fin-Date.now());pinta();return false}arr();pinta();return true},mas:x=>{queda+=x*1000;seg+=x;if(tic)fin+=x*1000;pinta()}}};
+ return{pausa:()=>{if(tic){apagar();queda=Math.max(1,fin-Date.now());pinta();return false}arr();pinta();return true},mas:x=>{if(tic)queda=fin-Date.now();queda=Math.max(1000,queda+x*1000);seg=Math.max(seg+x,Math.ceil(queda/1000));if(tic)fin=Date.now()+queda;pinta()}}};
 return armar})();

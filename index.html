@@ -73,7 +73,7 @@ nav{position:fixed;inset:auto 0 0;z-index:5;transform:translateZ(0);background:v
 .des{position:fixed;inset:0;z-index:20;background:var(--bg);overflow-y:auto;padding:calc(20px + env(safe-area-inset-top,0px)) 0 calc(24px + env(safe-area-inset-bottom,0px))}.des .in{display:flex;flex-direction:column;min-height:100%;gap:14px}
 .des .reloj{margin:8px 0 0}.des p{margin:0;text-align:center;color:var(--soft)}
 .prox{display:flex;gap:12px;background:var(--sup);border-radius:18px;padding:10px;align-items:center}.prox img{flex:none;width:110px;height:82px;object-fit:cover;border-radius:12px}.prox span{display:grid;line-height:1.2}.prox small{color:var(--soft);font-size:14px}.prox b{font:700 25px/1.1 "Barlow Condensed","Arial Narrow",sans-serif}.prox em{font-style:normal;color:var(--ce);font-weight:600}
-.db{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:auto}.db button{min-height:54px;border-radius:27px;background:var(--sup2);font:600 16px "Plus Jakarta Sans",system-ui,sans-serif}.db .ya2{grid-column:1/-1;background:var(--c)}
+.db{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-top:auto}.db button{min-height:54px;border-radius:27px;background:var(--sup2);font:600 16px "Plus Jakarta Sans",system-ui,sans-serif}.db .ya2{grid-column:1/-1;background:var(--c)}
 nav .bs{display:grid;grid-template-columns:58px 1fr 58px;gap:10px}nav .bs>*{display:grid;place-items:center;height:58px;border-radius:29px;background:var(--sup2)}nav .bs button{background:var(--c);font-size:18px}nav .bs button.fin{background:#1b8048}nav .no{visibility:hidden}
 @media(hover:hover){.dd:hover::before{background:rgba(5,10,22,.55)}.fila:hover,.arr a:hover,.lin:hover,nav .bs a:hover,.cu button:not(.on):hover,.cu.f button:hover,.sg .an:hover,.sig:not(.act):hover,.db button:hover{background:#2b3b59}.sigd:hover,nav .bs button:not(.fin):hover,.rb .ini:hover,.sig.act:hover,.db .ya2:hover{background:#004fd6}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
@@ -1060,7 +1060,7 @@ armar.descanso=(el,seg,alFin)=>{apagar();if(armar.otro)armar.otro();armar.otro=n
   const s=Math.ceil(queda/1000);if(s<=3&&s!=ult){ult=s;pita(880,150)}pinta()};
  const arr=()=>{fin=Date.now()+queda;tic=setInterval(paso,100);prender()};
  arr();pita(660,400);pinta();
- return{pausa:()=>{if(tic){apagar();queda=Math.max(1,fin-Date.now());pinta();return false}arr();pinta();return true},mas:x=>{queda+=x*1000;seg+=x;if(tic)fin+=x*1000;pinta()}}};
+ return{pausa:()=>{if(tic){apagar();queda=Math.max(1,fin-Date.now());pinta();return false}arr();pinta();return true},mas:x=>{if(tic)queda=fin-Date.now();queda=Math.max(1000,queda+x*1000);seg=Math.max(seg+x,Math.ceil(queda/1000));if(tic)fin=Date.now()+queda;pinta()}}};
 return armar})();
 </script>
 <script>{
@@ -1118,9 +1118,9 @@ const tramo=(f,a,z)=>{const di=o=>f.contentWindow&&f.contentWindow.postMessage(J
  addEventListener('message',oir)};
 const DESC=60;let esperaD=0,arranca=0;
 const descanso=(d,s)=>{if($.querySelector('.des'))return;clearTimeout(esperaD);const e=EJ[s.r[2]],w=document.createElement('div'),va=()=>{arranca=1;location.hash='#'+d.id+'-'+s.k};w.className='des';w.setAttribute('role','dialog');w.setAttribute('aria-label','Descanso');
- w.innerHTML=`<div class="in"><div id="dr"></div><p>Respirá y prepará lo que sigue.</p><div class="prox"><img src="${foto(e,'hq')}" alt=""><span><small>Sigue</small><b>${E(nom(s.r))}</b><em>${E(s.r[1]||s.b[1])}</em></span></div><div class="db"><button id="dp">Pausa</button><button id="dm">+15 segundos</button><button class="ya2" id="ds">Saltar el descanso</button></div></div>`;
+ w.innerHTML=`<div class="in"><div id="dr"></div><p>Respirá y prepará lo que sigue.</p><div class="prox"><img src="${foto(e,'hq')}" alt=""><span><small>Sigue</small><b>${E(nom(s.r))}</b><em>${E(s.r[1]||s.b[1])}</em></span></div><div class="db"><button id="dn" aria-label="Restar 15 segundos">−15 seg</button><button id="dp">Pausa</button><button id="dm" aria-label="Sumar 15 segundos">+15 seg</button><button class="ya2" id="ds">Saltar el descanso</button></div></div>`;
  $.append(w);const c=reloj.descanso(w.querySelector('#dr'),DESC,va);
- w.querySelector('#dp').onclick=ev=>{ev.currentTarget.textContent=c.pausa()?'Pausa':'Seguir'};w.querySelector('#dm').onclick=()=>c.mas(15);w.querySelector('#ds').onclick=()=>{parar();va()}};
+ w.querySelector('#dp').onclick=ev=>{ev.currentTarget.textContent=c.pausa()?'Pausa':'Seguir'};w.querySelector('#dm').onclick=()=>c.mas(15);w.querySelector('#dn').onclick=()=>c.mas(-15);w.querySelector('#ds').onclick=()=>{parar();va()}};
 const ficha=(d,i)=>{const f=d.filas[i],ks=f.r.slice(2),e=EJ[ks[opcion]||ks[0]],v=e.v&&VID[e.v],do_=f.r[1],ant=d.filas[i-1],sig=d.filas[i+1],cr=deBloque(f.b,f.r)||deFila(f);
  
  $.innerHTML=`${arriba(d.id,1)}<div class="in fi">
