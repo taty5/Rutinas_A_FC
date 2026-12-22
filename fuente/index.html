@@ -98,7 +98,7 @@ const avance=(el,d,k,alCambiar)=>{const b=de(d,k).b,n=tot(b),v=van(d,k),[U]=uni(
 const explica=x=>/^(\d+)-\1\b/.test(x)?`${x.split('-')[0]} de cada lado`:/^3-4/.test(x)?'entre 3 y 4 repeticiones':/c\/p$/.test(x)?'con cada pierna':/c\/perfil/.test(x)?'de cada lado':/x pie/.test(x)?'con cada pie':/^\d+$/.test(x)?'la hoja pone solo el número':'';
 const titulo=d=>d.t+(d.s?': '+d.s[0].toLowerCase()+d.s.slice(1):'');
 let opcion=0;
-const parar=()=>reloj.parar(),nom=r=>r.slice(2).map(x=>EJ[x].n).join(' o ');
+const parar=()=>{reloj.parar();clearTimeout(esperaD)},nom=r=>r.slice(2).map(x=>EJ[x].n).join(' o ');
 const deFila=f=>{const x=f.r[1]||f.b[1],m=/^(\d+) (seg|min)/.exec(x);if(!m)return;const s=m[1]*(m[2]=='min'?60:1);
  if(/15X15/.test(f.r[0]))return[Array.from({length:s/15},(_,i)=>[i%2?'Suave':'Fuerte',15,i%2,`Vuelta ${(i>>1)+1} de ${s/30}`]),'8 minutos: 15 s fuerte y 15 s suave'];
  if(/x pie/.test(x))return[[['Primer pie',s],['Cambiá de pie',5,1],['Segundo pie',s]],`${s} segundos con cada pie`];
@@ -132,8 +132,8 @@ const tramo=(f,a,z)=>{const di=o=>f.contentWindow&&f.contentWindow.postMessage(J
  oir=m=>{if(m.origin!=YT||m.source!=f.contentWindow)return;let x;try{x=JSON.parse(m.data).info}catch{return}
   if(x&&(x.playerState===0||x.currentTime>=z)&&Date.now()-ult>1500){ult=Date.now();orden('seekTo',a,true);orden('playVideo')}};
  addEventListener('message',oir)};
-const DESC=60;
-const descanso=(d,s)=>{const e=EJ[s.r[2]],w=document.createElement('div'),va=()=>location.hash='#'+d.id+'-'+s.k;w.className='des';w.setAttribute('role','dialog');w.setAttribute('aria-label','Descanso');
+const DESC=60;let esperaD=0,arranca=0;
+const descanso=(d,s)=>{if($.querySelector('.des'))return;clearTimeout(esperaD);const e=EJ[s.r[2]],w=document.createElement('div'),va=()=>{arranca=1;location.hash='#'+d.id+'-'+s.k};w.className='des';w.setAttribute('role','dialog');w.setAttribute('aria-label','Descanso');
  w.innerHTML=`<div class="in"><div id="dr"></div><p>Respirá y prepará lo que sigue.</p><div class="prox"><img src="${foto(e,'hq')}" alt=""><span><small>Sigue</small><b>${E(nom(s.r))}</b><em>${E(s.r[1]||s.b[1])}</em></span></div><div class="db"><button id="dp">Pausa</button><button id="dm">+15 segundos</button><button class="ya2" id="ds">Saltar el descanso</button></div></div>`;
  $.append(w);const c=reloj.descanso(w.querySelector('#dr'),DESC,va);
  w.querySelector('#dp').onclick=ev=>{ev.currentTarget.textContent=c.pausa()?'Pausa':'Seguir'};w.querySelector('#dm').onclick=()=>c.mas(15);w.querySelector('#ds').onclick=()=>{parar();va()}};
@@ -156,12 +156,13 @@ const ficha=(d,i)=>{const f=d.filas[i],ks=f.r.slice(2),e=EJ[ks[opcion]||ks[0]],v
  $.querySelectorAll('[data-v]').forEach(b=>b.onclick=()=>{ir.k=f.k});
  $.querySelectorAll('[data-o]').forEach(b=>b.onclick=()=>{opcion=+b.dataset.o;parar();ficha(d,i)});
  const av=document.getElementById('av'),sg=document.getElementById('sig'),n=tot(f.b),nv=$.querySelector('nav');
- new ResizeObserver(()=>document.documentElement.style.setProperty('--nav',nv.offsetHeight+'px')).observe(nv);
- const ver=listo=>{const v=van(d,f.k)==n;sg.classList.toggle('act',v);sg.querySelector('small').textContent=v?(sig?'Seguir con':'Listo el ejercicio'):(sig?'Después sigue':'Es el último del día');
-  if(listo){sg.classList.remove('pul');void sg.offsetWidth;sg.classList.add('pul');try{navigator.vibrate&&navigator.vibrate(60)}catch{}}};
- avance(av,d,f.k,ver);ver();
+ const alto=()=>document.documentElement.style.setProperty('--nav',nv.offsetHeight+'px');if(ficha.ro)ficha.ro.disconnect();(ficha.ro=new ResizeObserver(alto)).observe(nv);
+ const ver=listo=>{clearTimeout(esperaD);const v=van(d,f.k)==n;sg.classList.toggle('act',v);sg.querySelector('small').textContent=v?(sig?'Seguir con':'Listo el ejercicio'):(sig?'Después sigue':'Es el último del día');
+  if(listo){sg.classList.remove('pul');void sg.offsetWidth;sg.classList.add('pul');try{navigator.vibrate&&navigator.vibrate(60)}catch{}
+   const aca=location.hash;if(sig)esperaD=setTimeout(()=>{if(location.hash==aca&&van(d,f.k)==n)descanso(d,sig)},700)}};
+ avance(av,d,f.k,ver);ver();alto();
  sg.onclick=ev=>{if(!sig||van(d,f.k)<n)return;ev.preventDefault();descanso(d,sig)};
- if(cr)reloj(document.getElementById('cr'),...cr)};
+ if(cr)reloj(document.getElementById('cr'),...cr);const ya=arranca;arranca=0;if(ya&&cr)document.getElementById('cr').arrancar()};
 
 const ir=()=>{parar();const h=location.hash.slice(1),m=/^(.+?)-(b\d+-\d+)(?:-([vo])(\d))?$/.exec(h);opcion=m&&m[4]?+m[4]:0;
  if(m&&DIA[m[1]]){const d=DIA[m[1]],i=d.filas.findIndex(f=>f.k==m[2]);i<0?dia(d):ficha(d,i)}else if(DIA[h])dia(DIA[h]);else inicio();

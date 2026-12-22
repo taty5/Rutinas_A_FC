@@ -32,6 +32,7 @@ const armar=(el,fases,pie='')=>{
   if(tic){apagar();if(armar.otro)armar.otro()}
   armar.otro=()=>{queda=Math.max(1,fin-Date.now());estado='pausa';pinta()};
   estado='anda';fin=Date.now()+queda;tic=setInterval(paso,100);prender();pinta()};
+ el.arrancar=()=>{if(tic){apagar();if(armar.otro)armar.otro()}armar.otro=()=>{queda=Math.max(1,fin-Date.now());estado='pausa';pinta()};i=1;ult=0;queda=F[1][1]*1000;estado='anda';fin=Date.now()+queda;tic=setInterval(paso,100);prender();pinta()};
  q('.cero').onclick=cero;pinta()};
 armar.parar=()=>{apagar();armar.otro=null};
 /* Descanso entre ejercicios: arranca solo, sin preparación, y al terminar llama a alFin. */
